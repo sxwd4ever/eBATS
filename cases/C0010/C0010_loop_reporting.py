@@ -1,4 +1,4 @@
-"""C0009 reporting and MATLAB verification only; experiments remain in notebooks."""
+"""C0010 complete-loop reporting and MATLAB verification only; experiments remain in notebooks."""
 import hashlib
 import json
 from pathlib import Path
@@ -7,16 +7,16 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-sys.pycache_prefix = str(ROOT / 'out' / 'C0009' / 'cache')
+sys.pycache_prefix = str(ROOT / 'out' / 'C0010' / 'cache')
 import numpy as np
 from scipy.io import loadmat
 from lib.BTMS_model import radiator_step
 
-PREFIX = 'C0009R02_PARK25_LC_1D_EVAL_LOOP'
-INPUT = ROOT / 'data' / 'C0009' / 'reference' / 'C0009R02_inputs.json'
+PREFIX = 'C0010R03_PARK25_LC_LOOP'
+INPUT = ROOT / 'data' / 'C0010' / 'reference' / 'C0009R02_inputs.json'
 REFERENCE = INPUT.with_name('C0009R02_MATLAB_REFERENCE.mat')
-DATA = ROOT / 'data' / 'C0009'
-OUT = ROOT / 'out' / 'C0009'
+DATA = ROOT / 'data' / 'C0010'
+OUT = ROOT / 'out' / 'C0010'
 METRIC_NAMES = ['NextTmax_C', 'NextSpread_K', 'MixedInlet_C', 'PlateOutlet_C',
                 'RadiatorOutlet_C', 'AirOutlet_C', 'PlateHeat_W', 'RadiatorHeat_W',
                 'RadiatorAirDP_Pa', 'RadiatorLiquidDP_Pa', 'Pump_W', 'Fan_W',
@@ -61,7 +61,7 @@ def export_loop_results(result, case, make_plots=True, verify=True, runtime_s=No
     metrics = result.metrics
     dt = np.diff(result.time)
     energy = np.sum(metrics[:-1, [10, 11, 13]] * dt[:, None], axis=0)
-    summary = dict(caseRevision='C0009R02', duration_s=float(result.time[-1]), runtime_s=seconds,
+    summary = dict(caseRevision='C0010R03', duration_s=float(result.time[-1]), runtime_s=seconds,
                    maxTemperature_C=float(state[:, :20].max()),
                    maxSpread_K=float(np.ptp(state[:, :20], axis=1).max()),
                    pumpEnergy_J=float(energy[0]), fanEnergy_J=float(energy[1]),
@@ -71,7 +71,8 @@ def export_loop_results(result, case, make_plots=True, verify=True, runtime_s=No
                    maxPressureResidual_Pa=float(np.max(abs(metrics[:, 16]))),
                    matlabVerified=False, installedBTMSMass_kg=None,
                    energyFeedback=False, mechanismAssessed=False,
-                   sourceInputsSha256=hashlib.sha256(INPUT.read_bytes()).hexdigest(),
+                   sourceInputsSha256=hashlib.sha256(json.dumps(case, sort_keys=True,
+                       default=lambda value: value.tolist() if hasattr(value, 'tolist') else vars(value)).encode()).hexdigest(),
                    referenceSha256=hashlib.sha256(REFERENCE.read_bytes()).hexdigest() if verify else None)
     assert summary['maxEnergyResidual_J'] < 1e-7 and summary['maxPressureResidual_Pa'] < 1e-8
     summary['paperThermalLimitsPass_45C_5K'] = summary['maxTemperature_C'] <= 45 and summary['maxSpread_K'] <= 5
@@ -113,7 +114,7 @@ def export_loop_results(result, case, make_plots=True, verify=True, runtime_s=No
 
 def write_report(summary):
     comparison = summary.get('comparison', {})
-    lines = ['# C0009R02 full-loop verification', '',
+    lines = ['# C0010R03 full-loop evaluation', '',
              'Fixed-flow C0009 coldplate + nominal liquid-air radiator + two-position outlet.',
              'The Python thermal states and outlet schedule are calculated independently.', '',
              '| Metric | Python |', '|---|---:|',
@@ -132,13 +133,13 @@ def write_report(summary):
              'Paper limits are 45 degC / 5 K; the separate MPC limit is 2 K.',
              'The existing radiator still falls below the 1631.740 W design target at 0.045 kg/s.',
              'Properties remain frozen at 25 degC. TIM resistance, installed mass, mechanism costs and energy feedback are not newly modeled.',
-             'The original C0009 Excel heat is retained; MATLAB replays that same mission. The heat model itself was not revalidated here.', '',
+             'The original Excel heat is retained. The old MATLAB reference applies to the original geometry; a new selected-geometry replay is not claimed unless matlabVerified is true.', '',
              'States are logged at integer times. Coolant nodes and NextTmax are same-interval quasi-steady/next-state diagnostics.',
              'The terminal diagnostic row is excluded from task-energy integration.', '',
              f'![Comparison]({PREFIX}_COMPARE.png)',
              f'![Battery nodes]({PREFIX}_BATTERY_NODES.png)',
              f'![Node differences]({PREFIX}_NODE_ERRORS.png)']
-    (OUT / 'C0009R02_validation.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    (OUT / 'C0010R03_loop_validation.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
 def plot_saved_case():

@@ -13,13 +13,13 @@ from types import SimpleNamespace
 from lib.BTMS_model import radiator_step, air_supply, LiquidAirRadiator
 from lib.lc_loop_full import (load_liquid_loop_case, simulate_liquid_loop,
     loop_step, loop_power, OutletAreaController)
-from cases.C0009.C0009_reporting import compare_matlab
+from cases.C0010.C0010_loop_reporting import compare_matlab
 
 
 class CompleteLiquidLoopTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.inputs = load_liquid_loop_case(ROOT / 'data/C0009/reference/C0009R02_inputs.json')
+        cls.inputs = load_liquid_loop_case(ROOT / 'data/C0010/reference/C0009R02_inputs.json')
         cls.config = cls.inputs.config
 
     def test_complete_flight_against_independent_simulink(self):

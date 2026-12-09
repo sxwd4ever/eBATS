@@ -1,0 +1,34 @@
+{
+  "caseRevision": "C0010R03",
+  "duration_s": 1920.0,
+  "runtime_s": 0.17844030004926026,
+  "maxTemperature_C": 39.03041508713641,
+  "maxSpread_K": 2.7927778852988894,
+  "pumpEnergy_J": 729.3552157239612,
+  "fanEnergy_J": 36685.13713436595,
+  "propulsionEnergy_J": 41497.71984748234,
+  "pumpFanEnergy_J": 37414.49235008991,
+  "totalEnergy_J": 78912.21219757225,
+  "switchTimes_s": [
+    24.0,
+    1717.0
+  ],
+  "maxEnergyResidual_J": 6.211564596014796e-11,
+  "maxPressureResidual_Pa": 2.8705926524708048e-12,
+  "matlabVerified": false,
+  "installedBTMSMass_kg": null,
+  "energyFeedback": false,
+  "mechanismAssessed": false,
+  "sourceInputsSha256": "f03c7c897c219b679895fa6ce1c47f97e6ed4cb9aece01e441db4c5fce7d75bc",
+  "referenceSha256": null,
+  "paperThermalLimitsPass_45C_5K": true,
+  "mpcThermalLimitsPass_45C_2K": false,
+  "radiatorDesignHeat_W": 1549.4445251983573,
+  "radiatorDesignCapacityPass": false,
+  "scope": "Fixed-flow two-position complete loop; constant reference properties; no MPC, TIM addition or aircraft energy feedback",
+  "sourceHashes": {
+    "cases/C0010/C0010_loop_reporting.py": "0a7fd365be85e7c1de466fc6e3d77a5936cb24a102f160676ab80e00201eb10e",
+    "lib/BTMS_model.py": "a29b8313055871621a1b923b83a8be779d73f276bf3deea9cf14bd39ec38e75f",
+    "lib/lc_loop_full.py": "8cc85347a07fc66c34c26c44ada6f3bd8e4735fd36a000f56eaf87face52311e"
+  }
+}
