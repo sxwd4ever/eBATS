@@ -975,7 +975,8 @@ def air_supply(aircraft_speed_m_s, air_inlet_temperature_C, parameters):
 
     # Core-face air velocity (m/s).
     v_face = air_mass_flow_kg_s / (parameters.rhoAir * parameters.width * parameters.height)
-    T_a_in = air_inlet_temperature_C + max(0, aircraft_speed_m_s ** 2 - v_face ** 2) / (2 * parameters.cpAir)
+    # Prescribed inlet temperature, shared with the AC boundary; no recovery correction.
+    T_a_in = air_inlet_temperature_C
     return (air_mass_flow_kg_s, T_a_in, SimpleNamespace(fanSpeedFraction=n_rel, fanPressure=pressure_path.fan))
 
 

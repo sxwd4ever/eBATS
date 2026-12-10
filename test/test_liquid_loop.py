@@ -19,7 +19,7 @@ from cases.C0010.C0010_loop_reporting import compare_matlab
 class CompleteLiquidLoopTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.inputs = load_liquid_loop_case(ROOT / 'data/C0010/reference/C0009R02_inputs.json')
+        cls.inputs = load_liquid_loop_case(ROOT / 'data/C0010/reference/C0010R04_inputs.json')
         cls.config = cls.inputs.config
 
     def test_complete_flight_against_independent_simulink(self):
@@ -27,7 +27,7 @@ class CompleteLiquidLoopTests(unittest.TestCase):
         report, nodes = compare_matlab(result, self.config)
         self.assertTrue(report['passed'])
         self.assertEqual(nodes.shape, (40, 4))
-        self.assertEqual(result.schedule.switch_times_s.tolist(), [24, 1717])
+        self.assertEqual(result.schedule.switch_times_s.tolist(), [24, 1718])
         self.assertLess(np.max(abs(result.metrics[:, 15])), 1e-7)
         self.assertLess(np.max(abs(result.metrics[:, 16])), 1e-8)
 
@@ -51,6 +51,8 @@ class CompleteLiquidLoopTests(unittest.TestCase):
         c = self.config
         mass, air, details = air_supply(c.cruiseSpeed, 25, c)
         self.assertEqual(details.fanSpeedFraction, 0)
+        self.assertEqual(air, 25.0)
+        self.assertEqual(air_supply(0, 25, c)[1], 25.0)
         rad = radiator_step(45, air, c.liquidFlow, mass, c)
         self.assertGreater(loop_power(c.liquidFlow, mass, c.cruiseSpeed, rad, c).propulsionW, 0)
         powers = []

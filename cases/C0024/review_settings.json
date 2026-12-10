@@ -1,0 +1,27 @@
+{
+  "source_case": "data/C0010/C0010R03_G9x3x380_CASE.json",
+  "design_heat_W": 1594.8061414601923,
+  "liquid_inlet_C": 45.0,
+  "air_inlet_C": 25.0,
+  "original_coldplate_width_m": 0.01,
+  "selected_coldplate_width_m": 0.009,
+  "load_basis": "peak module battery heat, multiplied by 1.20",
+  "heat_margin_fraction": 0.2,
+  "width_scale_bounds": [
+    0.8,
+    1.2
+  ],
+  "layer_scale_bounds": [
+    0.8,
+    1.2
+  ],
+  "depth_scale_bounds": [
+    0.5,
+    1.5
+  ],
+  "width_samples": 5,
+  "depth_increment_m": 0.001,
+  "max_radiator_mass_ratio": 1.2,
+  "max_air_pressure_ratio": 1.2,
+  "max_liquid_pressure_ratio": 1.2
+}

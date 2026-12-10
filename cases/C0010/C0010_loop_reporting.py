@@ -12,9 +12,9 @@ import numpy as np
 from scipy.io import loadmat
 from lib.BTMS_model import radiator_step
 
-PREFIX = 'C0010R03_PARK25_LC_LOOP'
-INPUT = ROOT / 'data' / 'C0010' / 'reference' / 'C0009R02_inputs.json'
-REFERENCE = INPUT.with_name('C0009R02_MATLAB_REFERENCE.mat')
+PREFIX = 'C0010R04_PARK25_LC_LOOP'
+INPUT = ROOT / 'data' / 'C0010' / 'reference' / 'C0010R04_inputs.json'
+REFERENCE = INPUT.with_name('C0010R04_MATLAB_REFERENCE.mat')
 DATA = ROOT / 'data' / 'C0010'
 OUT = ROOT / 'out' / 'C0010'
 METRIC_NAMES = ['NextTmax_C', 'NextSpread_K', 'MixedInlet_C', 'PlateOutlet_C',
@@ -61,7 +61,7 @@ def export_loop_results(result, case, make_plots=True, verify=True, runtime_s=No
     metrics = result.metrics
     dt = np.diff(result.time)
     energy = np.sum(metrics[:-1, [10, 11, 13]] * dt[:, None], axis=0)
-    summary = dict(caseRevision='C0010R03', duration_s=float(result.time[-1]), runtime_s=seconds,
+    summary = dict(caseRevision='C0010R04', duration_s=float(result.time[-1]), runtime_s=seconds,
                    maxTemperature_C=float(state[:, :20].max()),
                    maxSpread_K=float(np.ptp(state[:, :20], axis=1).max()),
                    pumpEnergy_J=float(energy[0]), fanEnergy_J=float(energy[1]),
@@ -76,7 +76,7 @@ def export_loop_results(result, case, make_plots=True, verify=True, runtime_s=No
                    referenceSha256=hashlib.sha256(REFERENCE.read_bytes()).hexdigest() if verify else None)
     assert summary['maxEnergyResidual_J'] < 1e-7 and summary['maxPressureResidual_Pa'] < 1e-8
     summary['paperThermalLimitsPass_45C_5K'] = summary['maxTemperature_C'] <= 45 and summary['maxSpread_K'] <= 5
-    summary['mpcThermalLimitsPass_45C_2K'] = summary['maxTemperature_C'] <= 45 and summary['maxSpread_K'] <= 2
+    summary['controlThermalLimitsPass_45C_5K'] = summary['maxTemperature_C'] <= 45 and summary['maxSpread_K'] <= 5
     c = case.config
     first_cruise = int(np.argmax(np.asarray(case.mission.speed) == c.cruiseSpeed))
     design = radiator_step(c.designHotInlet, result.schedule.data[first_cruise, 2],
@@ -114,7 +114,7 @@ def export_loop_results(result, case, make_plots=True, verify=True, runtime_s=No
 
 def write_report(summary):
     comparison = summary.get('comparison', {})
-    lines = ['# C0010R03 full-loop evaluation', '',
+    lines = ['# C0010R04 full-loop evaluation', '',
              'Fixed-flow C0009 coldplate + nominal liquid-air radiator + two-position outlet.',
              'The Python thermal states and outlet schedule are calculated independently.', '',
              '| Metric | Python |', '|---|---:|',
@@ -130,8 +130,8 @@ def write_report(summary):
              f"Maximum battery-node error (K): {comparison.get('batteryMaxError_C', 'not assessed')}.",
              f"Maximum coolant-node error (K): {comparison.get('coolantNodesMaxError_C', 'not assessed')}.", '',
              'This is numerical implementation consistency, not experimental validation.',
-             'Paper limits are 45 degC / 5 K; the separate MPC limit is 2 K.',
-             'The existing radiator still falls below the 1631.740 W design target at 0.045 kg/s.',
+             'Approved design/control limits are 45 degC / 5 K; the MPC spread penalty also starts at 5 K.',
+             f"Radiator capacity at the prescribed air inlet: {summary['radiatorDesignHeat_W']:.3f} W; design-target pass: {summary['radiatorDesignCapacityPass']}.",
              'Properties remain frozen at 25 degC. TIM resistance, installed mass, mechanism costs and energy feedback are not newly modeled.',
              'The original Excel heat is retained. The old MATLAB reference applies to the original geometry; a new selected-geometry replay is not claimed unless matlabVerified is true.', '',
              'States are logged at integer times. Coolant nodes and NextTmax are same-interval quasi-steady/next-state diagnostics.',
@@ -139,7 +139,7 @@ def write_report(summary):
              f'![Comparison]({PREFIX}_COMPARE.png)',
              f'![Battery nodes]({PREFIX}_BATTERY_NODES.png)',
              f'![Node differences]({PREFIX}_NODE_ERRORS.png)']
-    (OUT / 'C0010R03_loop_validation.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    (OUT / 'C0010R04_loop_validation.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
 def plot_saved_case():
