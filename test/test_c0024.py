@@ -7,14 +7,15 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from lib.lc_loop_full import load_liquid_loop_case
+from lib.config_io import load_case, to_plain
 from lib.BTMS_model import radiator_step, radiator_geometry
 
 
 class RadiatorDesignTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.case = load_liquid_loop_case(ROOT / 'cases/C0024/selected_loop_case.json')
-        cls.settings = json.loads((ROOT / 'cases/C0024/review_settings.json').read_text())
+        cls.case = load_liquid_loop_case(ROOT / 'cases/C0024/exchange')
+        cls.settings = to_plain(load_case(ROOT,'cases/C0024/case.json').settings.sizing)
 
     def test_heat_basis_and_component_conservation(self):
         c = self.case.config
@@ -35,9 +36,14 @@ class RadiatorDesignTests(unittest.TestCase):
         self.assertEqual(c.liquidFlow, .045)
 
     def test_matlab_frozen_config_is_identical(self):
-        path = ROOT.parent / 'eBATSC/lib/matlab/config/C0024R01_selected.json'
-        if not path.is_file():
+        path = ROOT.parent / 'eBATSC/lib/matlab/config/C0024'
+        if not path.is_dir():
             self.skipTest('Sibling MATLAB project is not installed.')
-        python = json.loads((ROOT / 'cases/C0024/selected_loop_case.json').read_text())['config']
-        matlab = json.loads(path.read_text())['config']
+        python = vars(self.case.config).copy()
+        matlab = vars(load_liquid_loop_case(path).config).copy()
+        python['coldplate'] = vars(python['coldplate'])
+        matlab['coldplate'] = vars(matlab['coldplate'])
         self.assertEqual(python, matlab)
+        for name in ('thermal_case.json', 'thermal_case.schema.json', 'manifest.json'):
+            self.assertEqual((ROOT / 'cases/C0024/exchange' / name).read_bytes(),
+                             (path / name).read_bytes())

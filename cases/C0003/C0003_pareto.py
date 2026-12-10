@@ -10,6 +10,12 @@ import json
 
 import numpy as np
 import pandas as pd
+import sys
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
+from lib.config_io import load_case
 
 ROOT = Path(__file__).resolve().parents[2]
 PREFIX = 'C0003R05_PARK25_LC_1D_SCAN'
@@ -40,8 +46,11 @@ def nondominated_mask(F):
     return keep
 
 
-def analyse_group(table, T_lim=45.0, dT_lim=5.0):
+def analyse_group(table, T_lim=None, dT_lim=None):
     """Thermal feasibility followed by two- and four-objective sample fronts."""
+    limits = load_case(ROOT, 'cases/C0003/case.json').objects.evaluation
+    T_lim = limits.maximum_temperature_C if T_lim is None else T_lim
+    dT_lim = limits.maximum_spread_K if dT_lim is None else dT_lim
     table = table.copy().reset_index(drop=True)
     table['geometry_id'] = [f'G{w:g}x{h:g}x{l:g}' for w, h, l in
                             zip(table.W_channel_mm, table.H_channel_mm, table.L_channel_mm)]
@@ -175,7 +184,10 @@ def plot_fronts(table, output):
     plt.close(fig)
 
 
-def run_analysis(input_path=None, output_dir=None, T_lim=45.0, dT_lim=5.0, plots=True):
+def run_analysis(input_path=None, output_dir=None, T_lim=None, dT_lim=None, plots=True):
+    limits = load_case(ROOT, 'cases/C0003/case.json').objects.evaluation
+    T_lim = limits.maximum_temperature_C if T_lim is None else T_lim
+    dT_lim = limits.maximum_spread_K if dT_lim is None else dT_lim
     if not np.isfinite([T_lim, dT_lim]).all() or dT_lim <= 0:
         raise ValueError('Use finite thermal limits and a positive spread limit.')
     input_path = Path(input_path) if input_path else ROOT / 'data/C0003' / f'{PREFIX}.xlsx'
@@ -509,8 +521,8 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path)
     parser.add_argument('--output', type=Path)
-    parser.add_argument('--temperature-limit', type=float, default=45.0)
-    parser.add_argument('--spread-limit', type=float, default=5.0)
+    parser.add_argument('--temperature-limit', type=float, default=None)
+    parser.add_argument('--spread-limit', type=float, default=None)
     parser.add_argument('--no-plots', action='store_true')
     args = parser.parse_args()
     _, metadata = run_analysis(args.input, args.output, args.temperature_limit,

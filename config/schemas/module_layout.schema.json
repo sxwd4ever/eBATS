@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "object_type": {
+      "type": "string",
+      "minLength": 1,
+      "const": "module_layout"
+    },
+    "object_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "flow_segments": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "unit": "1"
+        },
+        "transverse_cells": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "unit": "1"
+        }
+      },
+      "required": [
+        "flow_segments",
+        "transverse_cells"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_id",
+    "parameters"
+  ],
+  "additionalProperties": false
+}

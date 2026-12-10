@@ -1,0 +1,79 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "object_type": {
+      "type": "string",
+      "minLength": 1,
+      "const": "fluid_reference"
+    },
+    "object_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "fluid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference_temperature_C": {
+          "type": "number",
+          "unit": "degC"
+        },
+        "pressure_Pa": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "Pa"
+        },
+        "density_kg_m3": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "kg/m3"
+        },
+        "viscosity_Pa_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "Pa*s"
+        },
+        "specific_heat_J_kg_K": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "J/(kg*K)"
+        },
+        "conductivity_W_m_K": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "W/(m*K)"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "fluid",
+        "reference_temperature_C",
+        "pressure_Pa",
+        "density_kg_m3",
+        "viscosity_Pa_s",
+        "specific_heat_J_kg_K",
+        "conductivity_W_m_K",
+        "source"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_id",
+    "parameters"
+  ],
+  "additionalProperties": false
+}

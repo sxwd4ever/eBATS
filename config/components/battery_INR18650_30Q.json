@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "object_type": "battery",
+  "object_id": "INR18650-30Q-R01",
+  "parameters": {
+    "mass_kg": 0.048,
+    "specific_heat_J_kg_K": 830.0,
+    "diameter_m": 0.018,
+    "height_m": 0.065
+  }
+}

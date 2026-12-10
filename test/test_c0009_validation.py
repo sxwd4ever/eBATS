@@ -5,21 +5,26 @@ from pathlib import Path
 import tempfile
 import unittest
 from cases.C0009.C0009_validation import cfd_status
+from lib.thermal_exchange import sync_exchange
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class CFDAlignmentTests(unittest.TestCase):
     def test_old_geometry_and_missing_metadata_are_blocked(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            sync_exchange(ROOT/'cases/C0024/exchange',root/'exchange')
             (root / 'out').mkdir()
             self.assertFalse(cfd_status(root).aligned)
 
     def test_aligned_source_clears_marker_and_stale_hash_blocks(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            sync_exchange(ROOT/'cases/C0024/exchange',root/'exchange')
             (root / 'out').mkdir()
             data = root / 'data/C0009'
-            data.mkdir(parents=True)
+            data.mkdir(parents=True,exist_ok=True)
             for name in ('max-rfile.out', 'min-rfile.out'):
                 (data / name).write_text('0 298.15 0')
             source = dict(width_mm=10., height_mm=3., length_mm=380., channels=32,

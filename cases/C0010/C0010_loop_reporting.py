@@ -87,8 +87,15 @@ def export_loop_results(result, case, make_plots=True, verify=True, runtime_s=No
         summary['comparison'], node_errors = compare_matlab(result, c, case.mission)
         summary['matlabVerified'] = True
     summary['scope'] = 'Fixed-flow two-position complete loop; constant reference properties; no MPC, TIM addition or aircraft energy feedback'
+    summary['exchangeManifest'] = json.loads((ROOT / 'cases/C0024/exchange/manifest.json').read_text(encoding='utf-8'))
     summary['sourceHashes'] = {str(path.relative_to(ROOT)).replace(chr(92), '/'): hashlib.sha256(path.read_bytes()).hexdigest()
-                               for path in [Path(__file__), ROOT / 'lib' / 'BTMS_model.py', ROOT / 'lib' / 'lc_loop_full.py']}
+                               for path in [Path(__file__), ROOT / 'lib' / 'BTMS_model.py', ROOT / 'lib' / 'lc_loop_full.py',
+                                            ROOT / 'lib' / 'thermal_exchange.py',
+                                            ROOT / 'lib' / 'mission_io.py', ROOT / 'lib' / 'config_io.py', ROOT / 'lib' / 'case_inputs.py',
+                                            ROOT / 'data/missions/PARK25_1920s.json',
+                                            ROOT / 'cases/C0024/exchange/thermal_case.json',
+                                            ROOT / 'cases/C0024/exchange/thermal_case.schema.json',
+                                            ROOT / 'cases/C0024/exchange/manifest.json']}
     DATA.mkdir(exist_ok=True)
     OUT.mkdir(exist_ok=True)
     np.savez_compressed(DATA / f'{PREFIX}.npz', time=result.time, states=state,

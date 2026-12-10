@@ -215,6 +215,17 @@ def load_liquid_loop_case(path):
     import json
     from pathlib import Path
 
+    if Path(path).is_dir():
+        from .thermal_exchange import read_exchange_case
+        return read_exchange_case(path)
+
+    header = json.loads(Path(path).read_text(encoding='utf-8'))
+    if 'objects' in header and 'settings_schema' in header:
+        from .thermal_exchange import read_loop_profile
+        from .config_io import project_root
+        root = project_root(Path(path).parent)
+        return read_loop_profile(root, Path(path).resolve().relative_to(root).as_posix())
+
     document = json.loads(Path(path).read_text(encoding='utf-8'),
                           object_hook=lambda fields: SimpleNamespace(**fields))
     document.mission.time = np.asarray(document.mission.time, dtype=float)

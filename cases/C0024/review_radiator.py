@@ -16,29 +16,27 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from lib.BTMS_model import LiquidAirRadiator, radiator_geometry, air_supply
+from lib.config_io import load_case
 from lib.lc_loop_full import load_liquid_loop_case, simulate_liquid_loop
 
 
 def review():
-    settings_path = Path(__file__).with_name('review_settings.json')
-    settings = json.loads(settings_path.read_text(encoding='utf-8'),
-                          object_hook=lambda fields: SimpleNamespace(**fields))
-    selected = Path(__file__).with_name('selected_loop_case.json')
-    source = selected if selected.is_file() else ROOT / settings.source_case
+    settings = load_case(ROOT, 'cases/C0024/case.json').settings.sizing
+    source = Path(__file__).with_name('exchange')
     case = load_liquid_loop_case(source)
     c = case.config
-    component = LiquidAirRadiator(c).evaluate(settings.liquid_inlet_C, settings.air_inlet_C,
+    component = LiquidAirRadiator(c).evaluate(c.designHotInlet, c.ambientTemperature,
                                               c.liquidFlow, c.airFlow)
-    Q_l = c.liquidFlow * c.cpLiquid * (settings.liquid_inlet_C - component.liquidOut)
-    Q_a = c.airFlow * c.cpAir * (component.airOut - settings.air_inlet_C)
+    Q_l = c.liquidFlow * c.cpLiquid * (c.designHotInlet - component.liquidOut)
+    Q_a = c.airFlow * c.cpAir * (component.airOut - c.ambientTemperature)
     assert np.isclose(Q_l, component.heatW) and np.isclose(Q_a, component.heatW)
-    ma_cruise, T_a_cruise, _ = air_supply(c.cruiseSpeed, settings.air_inlet_C, c)
-    cruise = LiquidAirRadiator(c).evaluate(settings.liquid_inlet_C, T_a_cruise,
+    ma_cruise, T_a_cruise, _ = air_supply(c.cruiseSpeed, c.ambientTemperature, c)
+    cruise = LiquidAirRadiator(c).evaluate(c.designHotInlet, T_a_cruise,
                                          c.liquidFlow, ma_cruise)
     geometry = radiator_geometry(c)
     runs = []
-    for label, width in [('original', settings.original_coldplate_width_m),
-                         ('selected', settings.selected_coldplate_width_m)]:
+    for label, width in [('original', load_case(ROOT,'cases/LC_G10_history/case.json').objects.coldplate.channel_width_m),
+                         ('selected', c.coldplate.channelWidth)]:
         local = copy(case)
         local.config = copy(c)
         local.config.coldplate = copy(c.coldplate)
@@ -58,14 +56,15 @@ def review():
                          radiator_heat_J=float(np.sum(m[:, 7] * dt))))
     assert runs[0]['generated_heat_J'] == runs[1]['generated_heat_J']
     report = dict(source_case=str(source.relative_to(ROOT)),
-                  source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
-                  target_heat_W=settings.design_heat_W,
+                  source_sha256=hashlib.sha256((source / 'thermal_case.json').read_bytes()).hexdigest(),
+                  exchange_manifest=json.loads((source / 'manifest.json').read_text(encoding='utf-8')),
+                  target_heat_W=c.designHeatW,
                   static_component_capacity_W=float(component.heatW),
                   cruise_air_inlet_C=float(T_a_cruise),
                   cruise_air_flow_kg_s=float(ma_cruise),
                   cruise_design_capacity_W=float(cruise.heatW),
-                  meets_cruise_design_target=bool(cruise.heatW >= settings.design_heat_W),
-                  cruise_capacity_shortfall_W=float(max(0, settings.design_heat_W-cruise.heatW)),
+                  meets_cruise_design_target=bool(cruise.heatW >= c.designHeatW),
+                  cruise_capacity_shortfall_W=float(max(0, c.designHeatW-cruise.heatW)),
                   design_air_pressure_drop_Pa=float(component.airPressureDrop),
                   design_liquid_pressure_drop_Pa=float(component.liquidPressureDrop),
                   radiator_dry_mass_kg=float(geometry.dryMass),

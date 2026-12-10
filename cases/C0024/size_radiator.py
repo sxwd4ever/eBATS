@@ -12,21 +12,40 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from lib.BTMS_model import radiator_geometry, radiator_step, radiator_coefficients
+from lib.config_io import load_case, read_json
 from lib.lc_loop_full import simulate_liquid_loop, load_liquid_loop_case
+from lib.thermal_exchange import write_exchange_case, read_loop_profile
 from cases.C0003.C0003_pareto import nondominated_mask
 
 
 def size_radiator():
     folder = Path(__file__).parent
-    settings = json.loads((folder / 'review_settings.json').read_text(),
-                          object_hook=lambda fields: SimpleNamespace(**fields))
-    case = load_liquid_loop_case(ROOT / settings.source_case)
-    old = case.config
-    target = float(np.max(case.mission.heat[:-1]) * old.coldplate.numSegments
-                   * old.coldplate.transverseCells * (1 + settings.heat_margin_fraction))
-    assert np.isclose(target, settings.design_heat_W)
+    profile = load_case(ROOT, 'cases/C0024/case.json')
+    settings = profile.settings.sizing
+    limits = profile.objects.evaluation
+    case = read_loop_profile(ROOT, 'cases/C0024/case.json')
+    reference = read_loop_profile(ROOT, settings.source_case)
+    # Retain the original radiator bounds, evaluated with the current shared
+    # coldplate, fluid and mission rather than an archived result's parameters.
+    old = copy(case.config)
+    contract = read_json(ROOT / 'config/schemas/loop_runtime.schema.json')
+    for field in contract['properties']['radiator']['properties'].values():
+        key = field['runtime_field']
+        setattr(old, key, getattr(reference.config, key))
+    old.airFlow = old.rhoAir * old.width * old.height * old.faceVelocity
+    target = float(np.max(case.mission.heat[:-1]) * case.config.coldplate.numSegments
+                   * case.config.coldplate.transverseCells * (1 + settings.heat_margin_fraction))
     g_old = radiator_geometry(old)
     z_old = radiator_coefficients(old.liquidFlow, old.airFlow, old)
+    available = old.inletPressureRecovery * old.rhoAir * old.cruiseSpeed ** 2 / 2
+    loss = z_old.airPressureDrop + old.ductLossK * old.rhoAir * old.faceVelocity ** 2 / 2
+    assert available > loss
+    old.exitArea = old.airFlow / (old.rhoAir * math.sqrt(2 * (available-loss) / old.rhoAir))
+    old.coolantInventory = ((g_old.liquidVoid + g_old.headerLiquidVolume
+                            + math.pi * old.pipeDiameter ** 2 / 4 * old.pipeLength)
+                           * old.rhoLiquid + settings.inventory_offset_kg)
+    baseline = copy(case)
+    baseline.config = old
     candidates = []
     rows = []
     widths = np.linspace(old.width * settings.width_scale_bounds[0],
@@ -35,7 +54,7 @@ def size_radiator():
                    math.floor(old.layers * settings.layer_scale_bounds[1]) + 1)
     for W in widths:
         for N in layers:
-            c = copy(old)
+            c = copy(case.config)
             c.width = float(W)
             c.layers = N
             c.height = radiator_geometry(c).height
@@ -46,7 +65,7 @@ def size_radiator():
 
             def capacity(L):
                 c.depth = L
-                return radiator_step(settings.liquid_inlet_C, settings.air_inlet_C,
+                return radiator_step(c.designHotInlet, c.ambientTemperature,
                                      c.liquidFlow, c.airFlow, c).heatW
 
             try:
@@ -67,7 +86,7 @@ def size_radiator():
                     continue
                 g = radiator_geometry(c)
                 z = radiator_coefficients(c.liquidFlow, c.airFlow, c)
-                Q = radiator_step(settings.liquid_inlet_C, settings.air_inlet_C,
+                Q = radiator_step(c.designHotInlet, c.ambientTemperature,
                                   c.liquidFlow, c.airFlow, c).heatW
                 assert Q >= target - 1e-7
                 if (g.wetMass > g_old.wetMass * settings.max_radiator_mass_ratio
@@ -84,18 +103,18 @@ def size_radiator():
                 c.exitArea = c.airFlow / (c.rhoAir * v_out)
                 c.coolantInventory = ((g.liquidVoid + g.headerLiquidVolume
                                       + math.pi * c.pipeDiameter ** 2 / 4 * c.pipeLength)
-                                     * c.rhoLiquid + .1)
+                                     * c.rhoLiquid + settings.inventory_offset_kg)
                 c.designSized = True
-                c.modelVersion = 'C0024R01-prescribed-air-T-G9x3x380'
-                c.source = 'C0024R01 bounded conceptual sizing; inherited core correlations'
-                c.assumptions = 'Prescribed air inlet; constant properties; two-position outlet; no aircraft energy feedback; inventory offset 0.1 kg retained'
+                c.modelVersion = profile.objects.system.model_context.model_version
+                c.source = profile.objects.system.model_context.source
+                c.assumptions = profile.objects.system.model_context.assumptions
                 trial = copy(case)
                 trial.config = c
                 result = simulate_liquid_loop(trial)
                 E = float(np.sum(result.metrics[:-1, 14] * np.diff(result.time)))
                 Tmax = float(result.states[:, :20].max())
                 spread = float(np.ptp(result.states[:, :20], axis=1).max())
-                if Tmax > 45 or spread > 5:
+                if Tmax > limits.maximum_temperature_C or spread > limits.maximum_spread_K:
                     continue
                 candidates.append(c)
                 rows.append(dict(width_m=c.width, height_m=c.height, depth_m=c.depth,
@@ -121,11 +140,11 @@ def size_radiator():
         row['selected'] = i == selected
     chosen = copy(case)
     chosen.config = candidates[selected]
-    chosen.caseRevision = 'C0024R01'
+    chosen.caseRevision = profile.objects.system.design_id
     design_dir = ROOT / 'cases/C0024'
-    path = design_dir / 'selected_loop_case.json'
-    path.write_text(json.dumps(chosen, indent=2,
-        default=lambda value: value.tolist() if hasattr(value, 'tolist') else vars(value)), encoding='utf-8')
+    package = design_dir / 'exchange'
+    write_exchange_case(chosen, package)
+    path = package / 'thermal_case.json'
     import csv
     out = ROOT / 'out/C0024'
     out.mkdir(parents=True, exist_ok=True)
@@ -135,9 +154,9 @@ def size_radiator():
         writer.writerows(rows)
     summary = dict(target_heat_W=target, selected=rows[selected], feasible_candidates=len(rows),
                    pareto_candidates=int(front.sum()), selection='Normalized minimax of radiator wet mass and complete mission modeled energy on sampled Pareto front',
-                   limits='Tmax <=45 C, spread <=5 K, mass/side pressure <=1.2 times original; declared geometric bounds',
+                   limits=f'Tmax <={limits.maximum_temperature_C:g} C, spread <={limits.maximum_spread_K:g} K; declared mass/pressure/geometric bounds',
                    case_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
-    summary['mission_comparison'] = compare_designs(case, chosen)
+    summary['mission_comparison'] = compare_designs(baseline, chosen)
     (out / 'radiator_sizing_summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     print(json.dumps(summary, indent=2))
     return chosen, summary
