@@ -1,0 +1,98 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "object_type": {
+      "type": "string",
+      "minLength": 1,
+      "const": "coldplate"
+    },
+    "object_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "design_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nominal_flow_kg_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "kg/s"
+        },
+        "parallel_channels": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "unit": "1"
+        },
+        "channel_width_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "m"
+        },
+        "channel_height_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "m"
+        },
+        "channel_length_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "m"
+        },
+        "plate_thickness_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "m"
+        },
+        "plate_conductivity_W_m_K": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "unit": "W/(m*K)"
+        },
+        "plate_density_kg_m3": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "kg/m3"
+        },
+        "minimum_spacing_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "m"
+        },
+        "cover_plate_in_mass": {
+          "type": "boolean",
+          "const": false
+        }
+      },
+      "required": [
+        "design_revision",
+        "nominal_flow_kg_s",
+        "parallel_channels",
+        "channel_width_m",
+        "channel_height_m",
+        "channel_length_m",
+        "plate_thickness_m",
+        "plate_conductivity_W_m_K",
+        "plate_density_kg_m3",
+        "minimum_spacing_m",
+        "cover_plate_in_mass"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_id",
+    "parameters"
+  ],
+  "additionalProperties": false
+}

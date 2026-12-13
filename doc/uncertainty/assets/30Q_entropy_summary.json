@@ -1,0 +1,48 @@
+{
+  "repository": "ARTS-Laboratory/Dataset-electro-thermal-mechanical-characterization-for-Samsung-30Q",
+  "revision": "464547e199a87e7e1266f90c02244b3d3ab83563",
+  "downloaded_files": 27,
+  "processed_columns": [
+    "current",
+    "voltage",
+    "temperature",
+    "soc"
+  ],
+  "time_column_present": false,
+  "minimum_rest_rows": 1000,
+  "rest_duration_verified": false,
+  "valid_for_production_replacement": false,
+  "reason": "Processed HPPC has no time; equilibrium and SOC alignment accuracy are unverified. Slopes are exploratory only.",
+  "heat_source_sha256": "fce495285b46ca7e2d775152769400ffda086db6409a4f6cb75ad7c3a7ea4d79",
+  "heat_source_headers": [
+    "qbat(W/m^3)",
+    "H(高度)",
+    "D(直径)",
+    "V(体积)",
+    "Qbat(W)",
+    "Qpack(W)",
+    "60s均值",
+    "Qpack(W-320ge)",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None",
+    "None"
+  ],
+  "nominal_heat_sum_J_cell_at_1s": 1290.2285968307942,
+  "nominal_peak_W_cell": 4.153140993385917,
+  "apparent_beta_range_mV_K": [
+    -0.19225853072767488,
+    2.554160612895062
+  ],
+  "max_abs_tail_drift_mV": 0.9100000000001884,
+  "interpretation": "No confidence interval or physical entropy uncertainty inferred; do not propagate unvalidated slopes into AC/LC conclusions.",
+  "max_pulse_protocol_spread_mV_K": 2.1390906342003
+}

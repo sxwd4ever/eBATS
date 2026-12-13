@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "object_type": "mission_stages",
+  "object_id": "PARK25-1920s-STAGES",
+  "parameters": {
+    "stages": [
+      {
+        "name": "takeoff",
+        "start_s": 0.0,
+        "end_s": 6.0
+      },
+      {
+        "name": "climb",
+        "start_s": 6.0,
+        "end_s": 36.0
+      },
+      {
+        "name": "transition1",
+        "start_s": 36.0,
+        "end_s": 180.0
+      },
+      {
+        "name": "cruise",
+        "start_s": 180.0,
+        "end_s": 1560.0
+      },
+      {
+        "name": "transition2",
+        "start_s": 1560.0,
+        "end_s": 1704.0
+      },
+      {
+        "name": "descent",
+        "start_s": 1704.0,
+        "end_s": 1734.0
+      },
+      {
+        "name": "hover",
+        "start_s": 1734.0,
+        "end_s": 1914.0
+      },
+      {
+        "name": "landing",
+        "start_s": 1914.0,
+        "end_s": 1920.0
+      }
+    ],
+    "cooling_start_s": 180.0,
+    "cooling_end_s": 1560.0
+  }
+}

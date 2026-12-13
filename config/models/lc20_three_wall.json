@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "object_type": "lc_model",
+  "object_id": "LC20-THREE-WALL-R01",
+  "parameters": {
+    "nusselt_id": "QuMudawar2003-Eq11-three-wall",
+    "heated_walls": 3,
+    "temperature_rise_limit_K": 300.0,
+    "time_step_s": 1.0,
+    "energy_feedback": false
+  }
+}

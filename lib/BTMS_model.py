@@ -774,3 +774,252 @@ def cal_air_bottom_plate_mass(D_bat, s_gap, N_c, N_r, t_plate=2.0e-3, rho_plate=
     m_plate = rho_plate * V_plate
 
     return m_plate
+
+# Component-level liquid-air radiator, air path and coldplate recurrence.
+from types import SimpleNamespace
+import math
+from scipy.optimize import brentq
+
+
+def radiator_geometry(parameters):
+
+    # Layer-pair count N and overall core dimensions (m).
+    N = parameters.layers
+    assert N == round(N) and N >= 2
+    geometry = SimpleNamespace()
+    geometry.height = N * (parameters.airFinHeight + parameters.liquidFinHeight) + (2 * N + 1) * parameters.wallThickness
+    geometry.volume = parameters.width * parameters.depth * geometry.height
+
+    # Fin counts, actual pitches and clearances (m).
+    geometry.airFinCount = max(1, math.floor(parameters.width / parameters.airFinPitch))
+    geometry.liquidFinCount = max(1, math.floor(parameters.depth / parameters.liquidFinPitch))
+    geometry.airPitch = parameters.width / geometry.airFinCount
+    geometry.liquidPitch = parameters.depth / geometry.liquidFinCount
+    geometry.airClear = geometry.airPitch - parameters.airFinThickness
+    geometry.liquidClear = geometry.liquidPitch - parameters.liquidFinThickness
+    assert geometry.airClear > 0 and geometry.liquidClear > 0
+
+    # Air-fin symbols: clearance s, height h, length l, thickness t (m).
+    s_a = geometry.airClear
+    h_a = parameters.airFinHeight
+    l_a = parameters.airFinLength
+    t_a = parameters.airFinThickness
+
+    # Free-flow areas (m2) and hydraulic diameters (m).
+    geometry.airFreeArea = N * h_a * s_a * geometry.airFinCount
+    geometry.liquidFreeArea = N * parameters.liquidFinHeight * geometry.liquidClear * geometry.liquidFinCount
+    geometry.airDh = 4 * s_a * h_a * l_a / (2 * (s_a * l_a + h_a * l_a + t_a * h_a) + t_a * s_a)
+    geometry.liquidDh = 2 * geometry.liquidClear * parameters.liquidFinHeight / (geometry.liquidClear + parameters.liquidFinHeight)
+
+    # Heat-transfer areas (m2).
+    geometry.wallArea = (2 * N - 1) * parameters.width * parameters.depth
+    geometry.airFinArea = 2 * N * geometry.airFinCount * h_a * parameters.depth
+    geometry.liquidFinArea = 2 * N * geometry.liquidFinCount * parameters.liquidFinHeight * parameters.width
+    geometry.airBaseArea = geometry.wallArea * (1 - t_a / geometry.airPitch)
+    geometry.liquidBaseArea = geometry.wallArea * (1 - parameters.liquidFinThickness / geometry.liquidPitch)
+
+    # Void and solid volumes (m3).
+    geometry.airVoid = geometry.airFreeArea * parameters.depth
+    geometry.liquidVoid = geometry.liquidFreeArea * parameters.width
+    geometry.solidVolume = geometry.volume - geometry.airVoid - geometry.liquidVoid
+    assert geometry.solidVolume > 0
+
+    # Header volume and dry/wet mass (kg).
+    geometry.headerLiquidVolume = 2 * parameters.headerLength * parameters.depth * geometry.height * parameters.headerVoidFraction
+    geometry.headerMass = 4 * parameters.headerThickness * (parameters.headerLength * parameters.depth + parameters.headerLength * geometry.height + parameters.depth * geometry.height) * parameters.solidDensity
+    geometry.coreDryMass = geometry.solidVolume * parameters.solidDensity
+    geometry.dryMass = geometry.coreDryMass + geometry.headerMass
+    geometry.wetMass = geometry.dryMass + (geometry.liquidVoid + geometry.headerLiquidVolume) * parameters.rhoLiquid
+    return geometry
+
+
+
+def radiator_coefficients(liquid_mass_flow_kg_s, air_mass_flow_kg_s, parameters):
+    assert liquid_mass_flow_kg_s > 0 and air_mass_flow_kg_s > 0
+    geometry = radiator_geometry(parameters)
+
+    # Mass flux G (kg/(m2 s)) and Re; a: air, l: liquid.
+    G_a = air_mass_flow_kg_s / geometry.airFreeArea
+    G_l = liquid_mass_flow_kg_s / geometry.liquidFreeArea
+    Re_a = G_a * geometry.airDh / parameters.muAir
+    Re_l = G_l * geometry.liquidDh / parameters.muLiquid
+
+    # Fin ratios: alpha=s/h, delta=t/l, gamma=t/s.
+    alpha = geometry.airClear / parameters.airFinHeight
+    delta = parameters.airFinThickness / parameters.airFinLength
+    gamma = parameters.airFinThickness / geometry.airClear
+    assert 0.134 <= alpha <= 0.997 and 0.012 <= delta <= 0.048 and (0.041 <= gamma <= 0.121)
+    assert 120 <= Re_a <= 10000 and Re_l < 2000
+
+    # Air-side Colburn j and Fanning friction factor f.
+    j_a = (
+        0.6522 * Re_a ** (-0.5403) * alpha ** (-0.1541) * delta ** 0.1499 * gamma ** (-0.0678)
+        * (1 + 5.269e-05 * Re_a ** 1.34 * alpha ** 0.504 * delta ** 0.456 * gamma ** (-1.055)) ** 0.1
+    )
+    f_a = (
+        9.6243 * Re_a ** (-0.7422) * alpha ** (-0.1856) * delta ** 0.3053 * gamma ** (-0.2659)
+        * (1 + 7.669e-08 * Re_a ** 4.429 * alpha ** 0.92 * delta ** 3.767 * gamma ** 0.236) ** 0.1
+    )
+
+    # Air-side Pr and heat-transfer coefficient h (W/(m2 K)).
+    Pr_a = parameters.muAir * parameters.cpAir / parameters.kAir
+    h_a = j_a * G_a * parameters.cpAir / Pr_a ** (2 / 3)
+
+    # Liquid-channel aspect ratio beta, Nu and Darcy friction factor f_D.
+    beta = min(geometry.liquidClear, parameters.liquidFinHeight) / max(geometry.liquidClear, parameters.liquidFinHeight)
+    Nu_l = 7.541 * (1 - 2.61 * beta + 4.97 * beta ** 2 - 5.119 * beta ** 3 + 2.702 * beta ** 4 - 0.548 * beta ** 5)
+    h_l = Nu_l * parameters.kLiquid / geometry.liquidDh
+    f_D_l = 96 / Re_l * (1 - 1.3553 * beta + 1.9467 * beta ** 2 - 1.7012 * beta ** 3 + 0.9564 * beta ** 4 - 0.2537 * beta ** 5)
+
+    # Fin parameter mh and efficiency eta.
+    mh_a = math.sqrt(2 * h_a / (parameters.wallConductivity * parameters.airFinThickness)) * parameters.airFinHeight / 2
+    mh_l = math.sqrt(2 * h_l / (parameters.wallConductivity * parameters.liquidFinThickness)) * parameters.liquidFinHeight / 2
+    eta_a = math.tanh(mh_a) / mh_a
+    eta_l = math.tanh(mh_l) / mh_l
+
+    # Effective areas (m2) and overall conductance UA (W/K).
+    A_eff_a = geometry.airBaseArea + eta_a * geometry.airFinArea
+    A_eff_l = geometry.liquidBaseArea + eta_l * geometry.liquidFinArea
+    UA = 1 / (1 / (h_a * A_eff_a) + parameters.wallThickness / (parameters.wallConductivity * geometry.wallArea) + 1 / (h_l * A_eff_l))
+    return SimpleNamespace(
+        UA=UA,
+        airPressureDrop=G_a ** 2 / (2 * parameters.rhoAir) * (parameters.Kair + 4 * f_a * parameters.depth / geometry.airDh),
+        liquidPressureDrop=G_l ** 2 / (2 * parameters.rhoLiquid) * (parameters.Kliquid + parameters.headerLossK + f_D_l * parameters.width / geometry.liquidDh),
+        ReAir=Re_a,
+        ReLiquid=Re_l,
+        airFinEfficiency=eta_a,
+        liquidFinEfficiency=eta_l,
+        geometry=geometry,
+    )
+
+
+
+def radiator_step(liquid_inlet_temperature_C, air_inlet_temperature_C, liquid_mass_flow_kg_s, air_mass_flow_kg_s, parameters):
+    coefficients = radiator_coefficients(liquid_mass_flow_kg_s, air_mass_flow_kg_s, parameters)
+
+    # Heat-capacity rates C (W/K); l: liquid, a: air.
+    C_l = liquid_mass_flow_kg_s * parameters.cpLiquid
+    C_a = air_mass_flow_kg_s * parameters.cpAir
+    C_min = min(C_l, C_a)
+    C_r = C_min / max(C_l, C_a)
+
+    # Crossflow, both fluids unmixed: NTU and effectiveness eps.
+    NTU = coefficients.UA / C_min
+    eps = -math.expm1(NTU ** 0.22 / C_r * math.expm1(-C_r * NTU ** 0.78))
+
+    # Heat Q (W), positive from liquid to air.
+    Q = eps * C_min * (liquid_inlet_temperature_C - air_inlet_temperature_C)
+    return SimpleNamespace(
+        UA=coefficients.UA,
+        airPressureDrop=coefficients.airPressureDrop,
+        liquidPressureDrop=coefficients.liquidPressureDrop,
+        ReAir=coefficients.ReAir,
+        ReLiquid=coefficients.ReLiquid,
+        airFinEfficiency=coefficients.airFinEfficiency,
+        liquidFinEfficiency=coefficients.liquidFinEfficiency,
+        geometry=coefficients.geometry,
+        heatW=Q,
+        liquidOut=liquid_inlet_temperature_C - Q / C_l,
+        airOut=air_inlet_temperature_C + Q / C_a,
+        effectiveness=eps,
+        NTU=NTU,
+    )
+
+
+
+def air_path(air_mass_flow_kg_s, aircraft_speed_m_s, parameters):
+    coefficients = radiator_coefficients(parameters.liquidFlow, air_mass_flow_kg_s, parameters)
+
+    # Core-face air velocity (m/s).
+    v_face = air_mass_flow_kg_s / (parameters.rhoAir * parameters.width * parameters.height)
+    v_out = air_mass_flow_kg_s / (parameters.rhoAir * parameters.exitArea)
+
+    # Pressure budget dp (Pa): recovered ram, path loss and exit head.
+    dp_ram = parameters.inletPressureRecovery * parameters.rhoAir * aircraft_speed_m_s ** 2 / 2
+    dp_loss = coefficients.airPressureDrop + parameters.ductLossK * parameters.rhoAir * v_face ** 2 / 2
+    dp_exit = parameters.rhoAir * v_out ** 2 / 2
+    dp_req = dp_loss + dp_exit
+
+    # Required fan pressure rise (Pa).
+    dp_fan = max(0, dp_req - dp_ram)
+    return SimpleNamespace(
+        ram=dp_ram,
+        loss=dp_loss,
+        exitHead=dp_exit,
+        required=dp_req,
+        fan=dp_fan,
+        exitVelocity=v_out,
+        residual=dp_ram + dp_fan - dp_req,
+    )
+
+
+
+def air_supply(aircraft_speed_m_s, air_inlet_temperature_C, parameters):
+
+    # Target air mass flow mdot (kg/s) and required pressure.
+    mdot_design = parameters.airFlow
+    pressure_path = air_path(mdot_design, aircraft_speed_m_s, parameters)
+    air_mass_flow_kg_s = mdot_design
+    if pressure_path.ram > pressure_path.required * (1 + 1e-10):
+        mdot_upper = mdot_design * 1.25
+        while air_path(mdot_upper, aircraft_speed_m_s, parameters).required < pressure_path.ram:
+            mdot_upper = mdot_upper * 1.25
+        air_mass_flow_kg_s = brentq(lambda m: air_path(m, aircraft_speed_m_s, parameters).required - pressure_path.ram, mdot_design, mdot_upper, xtol=1e-14)
+    pressure_path = air_path(air_mass_flow_kg_s, aircraft_speed_m_s, parameters)
+
+    # Relative fan speed; zero when ram pressure supplies the flow.
+    n_rel = 0.0
+    if pressure_path.fan > 1e-08:
+        n_rel = math.sqrt(pressure_path.fan / parameters.fanShutoffPressure + (air_mass_flow_kg_s / (parameters.fanFreeFlowRatio * mdot_design)) ** 2)
+    assert n_rel <= 1
+
+    # Core-face air velocity (m/s).
+    v_face = air_mass_flow_kg_s / (parameters.rhoAir * parameters.width * parameters.height)
+    # Prescribed inlet temperature, shared with the AC boundary; no recovery correction.
+    T_a_in = air_inlet_temperature_C
+    return (air_mass_flow_kg_s, T_a_in, SimpleNamespace(fanSpeedFraction=n_rel, fanPressure=pressure_path.fan))
+
+
+
+def coldplate_step(battery_temperature_C, cell_heat_generation_W, total_liquid_mass_flow_kg_s, segment_inlet_temperature_C, parameters):
+    coldplate = parameters.coldplate
+
+    # Segment heat capacity C_b (J/K) and channel capacity rate C_l (W/K).
+    N = coldplate.numSegments
+    n_cell = coldplate.transverseCells / coldplate.numParallelChannels
+    C_b = coldplate.cellMass * n_cell * coldplate.cellSpecificHeat
+    C_l = total_liquid_mass_flow_kg_s / coldplate.numParallelChannels * coldplate.coolantSpecificHeat
+
+    # Coldplate Nu, D_h (m), U (W/(m2 K)) and UA (W/K).
+    Nu = liquid_nusselt_number_rect_channel(coldplate.channelWidth, coldplate.channelHeight)
+    D_h = 2 * coldplate.channelWidth * coldplate.channelHeight / (coldplate.channelWidth + coldplate.channelHeight)
+    U = 1 / (D_h / (Nu * coldplate.coolantConductivity) + coldplate.plateThickness / coldplate.plateConductivity)
+    UA = U * (coldplate.channelWidth + 2 * coldplate.channelHeight) * coldplate.channelLength / N
+
+    # Effective conductance K_eff (W/K) after eliminating fluid mean temperature.
+    K_eff = 1 / (1 / UA + 1 / (2 * C_l))
+    assert K_eff / C_l <= 1
+
+    # March downstream: battery T_b and coolant T_l temperatures (degC).
+    T_b_next = np.zeros(N)
+    T_l_out = np.zeros(N)
+    for i in range(N):
+        T_b_next[i] = (C_b * battery_temperature_C[i] + cell_heat_generation_W * n_cell + K_eff * segment_inlet_temperature_C) / (C_b + K_eff)
+        T_l_out[i] = segment_inlet_temperature_C + K_eff / C_l * (T_b_next[i] - segment_inlet_temperature_C)
+        segment_inlet_temperature_C = T_l_out[i]
+    return (T_b_next, T_l_out)
+
+
+
+class LiquidAirRadiator:
+    """Stateless liquid-air component with attribute-style parameters and results."""
+    def __init__(self, parameters):
+        self.parameters = parameters
+
+    def evaluate(self, liquid_inlet_temperature_C: float, air_inlet_temperature_C: float,
+                 liquid_mass_flow_kg_s: float, air_mass_flow_kg_s: float):
+        return radiator_step(liquid_inlet_temperature_C, air_inlet_temperature_C,
+                             liquid_mass_flow_kg_s, air_mass_flow_kg_s, self.parameters)
+
+
+
