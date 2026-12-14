@@ -1,0 +1,121 @@
+{
+  "soc_points": 1001,
+  "terms": [
+    "a6",
+    "a5",
+    "a4",
+    "a3",
+    "a2",
+    "a1",
+    "a0"
+  ],
+  "coefficients_mV_K": [
+    -36.827,
+    109.94,
+    -119.77,
+    58.206,
+    -13.498,
+    2.4143,
+    -0.3405
+  ],
+  "models": {
+    "printed_equation12": [
+      6,
+      5,
+      4,
+      4,
+      2,
+      1,
+      0
+    ],
+    "park_lee_cubic": [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ]
+  },
+  "coefficient_relative_steps": [
+    -0.01,
+    0.01
+  ],
+  "amplitudes": [
+    0,
+    0.8,
+    0.9,
+    1,
+    1.1,
+    1.2
+  ],
+  "offsets_mV_K": [
+    -0.05,
+    0,
+    0.05
+  ],
+  "reference_temperature_K": 298.15,
+  "reference_discharge_A": 1,
+  "interpretation": "Engineering sensitivity scenarios, not probability distributions or confidence intervals. Cubic baseline matches the production Excel by user confirmation; printed equation is a source check only.",
+  "baseline_model": "park_lee_cubic",
+  "baseline_confirmation": "User confirmed on 2026-12-13: production mission Excel was calculated with 58.206*SOC^3.",
+  "mission_schedule": {
+    "capacity_Ah": 3.0,
+    "soc_initial": 1.0,
+    "duration_s": 1920,
+    "sample_period_s": 1,
+    "segments": [
+      [
+        0.0,
+        6.0,
+        3.6
+      ],
+      [
+        6.0,
+        36.0,
+        3.0
+      ],
+      [
+        36.0,
+        180.0,
+        1.5
+      ],
+      [
+        180.0,
+        1560.0,
+        1.0
+      ],
+      [
+        1560.0,
+        1704.0,
+        0.36
+      ],
+      [
+        1704.0,
+        1734.0,
+        2.0
+      ],
+      [
+        1734.0,
+        1914.0,
+        4.0
+      ],
+      [
+        1914.0,
+        1920.0,
+        4.0
+      ],
+      [
+        1920.0,
+        1e+20,
+        0.0
+      ]
+    ],
+    "source": "data/C0023/battery_heat_source_reference.c",
+    "source_sha256": "29f25117b54658628e7ffeab8931877b1e57acbc846c19066a21405b047ff51b",
+    "temperature_policy": "reference_temperature_K only; not actual CFD temperature"
+  },
+  "thermal_case": "cases/C0003/case.json",
+  "thermal_propagation": "paired frozen baseline node temperatures; perturb reversible heat only; prescribed original Excel heat retained"
+}

@@ -1,0 +1,118 @@
+{
+  "status": "paired_coldplate_temperature_sensitivity_completed",
+  "statistical_confidence_interval": false,
+  "baseline_model": "park_lee_cubic",
+  "baseline_confirmation": "User confirmed on 2026-12-13: production mission Excel was calculated with 58.206*SOC^3.",
+  "mission_propagated": true,
+  "thermal_propagated": true,
+  "checks": "analytic Jacobian agrees with central difference for both equations",
+  "settings_sha256": "4cbc7924eb735065786bd3c1c300b625bf7c2e6530cbf0882ccab3201ce26b2d",
+  "script_sha256": "16753fd70fa34d2f5d69333da9764e22f267071df8f1893c9e2d47789df26cbc",
+  "warning": "Engineering sensitivity scenarios, not probability distributions or confidence intervals. Cubic baseline matches the production Excel by user confirmation; printed equation is a source check only.",
+  "equation_difference_max_mV_K": 6.1389140625000005,
+  "scheduled_reference_analysis": {
+    "final_soc": 0.2879333333333335,
+    "discharged_Ah": 2.1362,
+    "intervals": 1920,
+    "reference_reversible_heat_J_cell": -226.70955423678663,
+    "reference_temperature_K": 298.15,
+    "actual_CFD_temperature_used": false,
+    "udf_sha256": "29f25117b54658628e7ffeab8931877b1e57acbc846c19066a21405b047ff51b"
+  },
+  "thermal_analysis": {
+    "case": "cases/C0003/case.json",
+    "scenario_count": 33,
+    "conditional_envelopes": [
+      {
+        "group": "amplitude_20pct",
+        "count": 5,
+        "delta_peak_T_min_K": -0.1810635853723639,
+        "delta_peak_T_max_K": 0.18106358537244915,
+        "delta_peak_spread_min_K": -0.07213693484994366,
+        "delta_peak_spread_max_K": 0.07213693485005024,
+        "max_abs_curve_difference_K": 0.21783809667162046,
+        "all_feasible": true
+      },
+      {
+        "group": "offset_only",
+        "count": 3,
+        "delta_peak_T_min_K": -0.5803719154167197,
+        "delta_peak_T_max_K": 0.5803719154168121,
+        "delta_peak_spread_min_K": -0.1727133920266084,
+        "delta_peak_spread_max_K": 0.1727133920267363,
+        "max_abs_curve_difference_K": 0.5803719154168121,
+        "all_feasible": true
+      },
+      {
+        "group": "joint_amplitude_offset",
+        "count": 15,
+        "delta_peak_T_min_K": -0.761435500789176,
+        "delta_peak_T_max_K": 0.7614355007892186,
+        "delta_peak_spread_min_K": -0.24485032687665154,
+        "delta_peak_spread_max_K": 0.2448503268767226,
+        "max_abs_curve_difference_K": 0.7614355007892186,
+        "all_feasible": true
+      },
+      {
+        "group": "coefficient_1pct",
+        "count": 14,
+        "delta_peak_T_min_K": -0.42942313185488246,
+        "delta_peak_T_max_K": 0.42942313185498193,
+        "delta_peak_spread_min_K": -0.17161230604838806,
+        "delta_peak_spread_max_K": 0.17161230604854438,
+        "max_abs_curve_difference_K": 4.201250511819435,
+        "all_feasible": true
+      },
+      {
+        "group": "omission_stress",
+        "count": 1,
+        "delta_peak_T_min_K": 0.9053179268621534,
+        "delta_peak_T_max_K": 0.9053179268621534,
+        "delta_peak_spread_min_K": 0.36068467425004513,
+        "delta_peak_spread_max_K": 0.36068467425004513,
+        "max_abs_curve_difference_K": 1.0891904833581734,
+        "all_feasible": true
+      },
+      {
+        "group": "all_tested",
+        "count": 33,
+        "delta_peak_T_min_K": -0.761435500789176,
+        "delta_peak_T_max_K": 1.48568984227893,
+        "delta_peak_spread_min_K": -0.24485032687665154,
+        "delta_peak_spread_max_K": 0.5333980662767459,
+        "max_abs_curve_difference_K": 4.201250511819435,
+        "all_feasible": true
+      }
+    ],
+    "nominal": {
+      "scenario": "nominal",
+      "peak_temperature_C": 36.33906133123855,
+      "peak_spread_K": 3.0034076981383677,
+      "delta_peak_temperature_K": 0.0,
+      "delta_peak_spread_K": 0.0,
+      "max_abs_node_temperature_difference_K": 0.0,
+      "mean_delta_heat_J_cell": 0.0,
+      "minimum_heat_W_cell": 0.020199061688777012,
+      "temperature_margin_K": 8.660938668761453,
+      "spread_margin_K": 1.9965923018616323,
+      "feasible": true
+    },
+    "entropy_omitted": {
+      "scenario": "amp0_offset0",
+      "peak_temperature_C": 37.2443792581007,
+      "peak_spread_K": 3.364092372388413,
+      "delta_peak_temperature_K": 0.9053179268621534,
+      "delta_peak_spread_K": 0.36068467425004513,
+      "max_abs_node_temperature_difference_K": 1.0891904833581734,
+      "mean_delta_heat_J_cell": 228.2766176548196,
+      "minimum_heat_W_cell": 0.06649105553461031,
+      "temperature_margin_K": 7.7556207418993,
+      "spread_margin_K": 1.6359076276115871,
+      "feasible": true
+    },
+    "max_energy_residual_J": 5.979927664157003e-11,
+    "all_scenarios_feasible": true,
+    "paired_temperature_policy": "freeze nominal node temperatures in delta q; no electrical feedback",
+    "system_boundary": "coldplate only, fixed inlet; no TIM or liquid-air loop added"
+  }
+}

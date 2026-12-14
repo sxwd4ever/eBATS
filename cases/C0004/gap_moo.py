@@ -1,0 +1,106 @@
+"""C0004R06. Apply the C0003R05 four-metric minimax to the normal-day gap sweep."""
+from pathlib import Path
+import sys
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from cases.C0003.C0003_pareto import nondominated_mask
+from cases.C0004.outlet_scan import sweep
+from lib.config_io import load_case
+
+DATA = ROOT / 'data/C0004'
+FIELDS = ['plate_kg', 'total_kJ', 'Tmax_C', 'spread_K']
+NAMES = ['Mass', 'Energy', 'Peak', 'Spread']
+
+
+def score(table, limits, energy='total_kJ'):
+    if table.V_air_m_s.nunique() != 1 or table.T_air_in_C.nunique() != 1:
+        raise ValueError('Compare only one velocity and inlet temperature')
+    result = table.copy().set_index('s_gap_mm', verify_integrity=True).sort_index()
+    columns = ['plate_kg', energy, 'Tmax_C', 'spread_K']
+    valid = ((result.Tmax_C <= limits.maximum_temperature_C + 1e-9)
+             & (result.spread_K <= limits.maximum_spread_K + 1e-9))
+    values = result.loc[valid, columns].to_numpy(float)
+    if not len(values):
+        raise ValueError('No feasible gap')
+    front = nondominated_mask(values)
+    span = np.ptp(values, axis=0)
+    span[span == 0] = 1
+    z = (values - values.min(axis=0)) / span
+    result['feasible'] = valid
+    result['pareto'] = False
+    result.loc[valid, 'pareto'] = front
+    result.loc[valid, ['z_' + name for name in NAMES]] = z
+    result.loc[valid, 'worst'] = np.array(NAMES)[z.argmax(axis=1)]
+    result.loc[result.pareto, 'J'] = z[front].max(axis=1)
+    result['rank'] = result.J.rank(method='min')
+    return result
+
+
+def evaluate():
+    profile = load_case(ROOT, 'cases/C0004/case.json')
+    limits = profile.objects.evaluation
+    bank = profile.objects.air_module
+    v = bank.velocity_m_s
+    temp = bank.inlet_temperature_C
+    assert (v, temp) == (1.5, 25)
+    source = pd.read_excel(DATA / 'C0004R05_all.xlsx')
+    coarse = source.loc[(source.V_air_m_s == v) & (source.T_air_in_C == temp)]
+    catalogue = score(coarse, limits)
+    points = np.arange(200, 701) / 100
+    fine = sweep(profile, points, [v], [temp])
+    dense = score(fine, limits)
+    np.testing.assert_allclose(dense.loc[catalogue.index, FIELDS], catalogue[FIELDS], rtol=1e-10)
+    for table, raw in [(catalogue, coarse), (dense, fine)]:
+        table['J_fan_only'] = score(raw, limits, 'fan_kJ').J
+    with pd.ExcelWriter(DATA / 'C0004R06_gap_MOO.xlsx', engine='openpyxl') as writer:
+        for title, frame in [('Seven gaps', catalogue), ('Step 0.01 mm', dense)]:
+            first = FIELDS + ['J', 'rank', 'worst', 'z_Mass', 'z_Energy', 'z_Peak', 'z_Spread', 'J_fan_only']
+            ordered = frame[first + [key for key in frame if key not in first]]
+            ordered.to_excel(writer, sheet_name=title, freeze_panes=(1, 1))
+            sheet = writer.sheets[title]
+            sheet.auto_filter.ref = sheet.dimensions
+            for cells in sheet.columns:
+                sheet.column_dimensions[cells[0].column_letter].width = max(13, len(cells[0].value) + 4)
+                for cell in cells[1:]:
+                    if isinstance(cell.value, float):
+                        cell.number_format = '0.000E+00' if 'residual' in cells[0].value else '0.000000'
+    return catalogue, dense
+
+
+def plot(catalogue, dense):
+    fig, (ax, detail) = plt.subplots(1, 2, figsize=(11, 4.6), width_ratios=[1.6, 1], layout='constrained')
+    best = dense.J.idxmin()
+    for name, color, style in zip(NAMES, ['#04776b', '#b56220', '#295eaa', '#813b89'], ['-', '-', '-', '--']):
+        ax.plot(dense.index, dense['z_' + name], style, lw=1.8, color=color, label=name)
+    ax.scatter(catalogue.index, catalogue.J, color='#152937', s=33, label='Seven scores', zorder=5)
+    ax.axvline(4.5, color='#637483', lw=1, ls=':')
+    ax.set(xlabel='Cell gap (mm)', ylabel='Normalized penalty', title='Four objectives at 25 °C and 1.5 m/s')
+    ax.legend(ncol=2, loc='upper center', fontsize=9, framealpha=.95)
+    detail.plot(dense.index, dense.J, color='#152937', lw=2)
+    detail.set(xlim=(4.29, 4.68), ylim=(.45, .52), xlabel='Cell gap (mm)', ylabel='Worst penalty J',
+               title='Minimax near the crossover')
+    for gap, color, offset in [(best, '#295eaa', (-85, -8)), (4.5, '#04776b', (14, -42))]:
+        point = (gap, dense.at[gap, 'J'])
+        detail.scatter(*point, color=color, s=42, zorder=5)
+        detail.annotate(f'{gap:.2f} mm\nJ = {point[1]:.4f}', point, xytext=offset, textcoords='offset points',
+                        arrowprops=dict(arrowstyle='-', color=color), color=color, fontsize=10)
+    for panel in (ax, detail):
+        panel.grid(alpha=.2)
+    folder = ROOT / 'out/C0004'
+    folder.mkdir(parents=True, exist_ok=True)
+    fig.savefig(folder / 'C0004R06_minimax.png', dpi=190)
+    plt.close(fig)
+
+
+if __name__ == '__main__':
+    candidates, refined = evaluate()
+    plot(candidates, refined)
+    for group in (candidates, refined):
+        print(group.nsmallest(3, 'J')[FIELDS + ['J', 'J_fan_only', 'worst']])
+        print(group[['feasible', 'pareto']].sum())
