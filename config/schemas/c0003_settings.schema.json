@@ -1,0 +1,230 @@
+{
+  "type": "object",
+  "properties": {
+    "BASELINE_CASE": {
+      "type": "object",
+      "properties": {
+        "T_water": {
+          "type": "number",
+          "unit": "degC"
+        },
+        "m_dot_total": {
+          "type": "number",
+          "unit": "kg/s"
+        },
+        "num_channel": {
+          "type": "integer",
+          "unit": "1"
+        }
+      },
+      "required": [
+        "T_water",
+        "m_dot_total",
+        "num_channel"
+      ],
+      "additionalProperties": false
+    },
+    "SOLVER_SETTINGS": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "solver_tol": {
+          "type": "number",
+          "unit": "1"
+        },
+        "solver_maxiter": {
+          "type": "integer",
+          "unit": "1"
+        }
+      },
+      "required": [
+        "method",
+        "solver_tol",
+        "solver_maxiter"
+      ],
+      "additionalProperties": false
+    },
+    "SCAN_VALUES": {
+      "type": "object",
+      "properties": {
+        "T_water_list": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "unit": "degC"
+        },
+        "m_dot_total_list": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "unit": "kg/s"
+        },
+        "num_cell_seg_list": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "unit": "1"
+        }
+      },
+      "required": [
+        "T_water_list",
+        "m_dot_total_list",
+        "num_cell_seg_list"
+      ],
+      "additionalProperties": false
+    },
+    "reference_geometry": {
+      "type": "object",
+      "properties": {
+        "W_channel": {
+          "type": "number",
+          "unit": "1"
+        },
+        "H_channel": {
+          "type": "number",
+          "unit": "1"
+        },
+        "L_channel": {
+          "type": "number",
+          "unit": "1"
+        }
+      },
+      "required": [
+        "W_channel",
+        "H_channel",
+        "L_channel"
+      ],
+      "additionalProperties": false
+    },
+    "stage1_choice": {
+      "type": "object",
+      "properties": {
+        "T_water": {
+          "type": "number",
+          "unit": "degC"
+        },
+        "mdot": {
+          "type": "number",
+          "unit": "kg/s"
+        },
+        "N_ch": {
+          "type": "integer",
+          "unit": "1"
+        }
+      },
+      "required": [
+        "T_water",
+        "mdot",
+        "N_ch"
+      ],
+      "additionalProperties": false
+    },
+    "SCAN2_VALUES": {
+      "type": "object",
+      "properties": {
+        "W_channel_list": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "unit": "m"
+        },
+        "H_channel_list": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "unit": "m"
+        },
+        "L_channel_list": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "unit": "m"
+        }
+      },
+      "required": [
+        "W_channel_list",
+        "H_channel_list",
+        "L_channel_list"
+      ],
+      "additionalProperties": false
+    },
+    "fluid_evaluation": {
+      "type": "string",
+      "minLength": 1,
+      "const": "at_inlet"
+    },
+    "initial_temperature_rule": {
+      "type": "string",
+      "minLength": 1,
+      "const": "equal_inlet"
+    },
+    "sensitivity_reference_1": {
+      "type": "object",
+      "properties": {
+        "T": {
+          "type": "number",
+          "unit": "degC"
+        },
+        "mdot": {
+          "type": "number",
+          "unit": "kg/s"
+        },
+        "N": {
+          "type": "integer",
+          "unit": "1"
+        }
+      },
+      "required": [
+        "T",
+        "mdot",
+        "N"
+      ],
+      "additionalProperties": false
+    },
+    "sensitivity_reference_2": {
+      "type": "object",
+      "properties": {
+        "W": {
+          "type": "number",
+          "unit": "mm"
+        },
+        "H": {
+          "type": "number",
+          "unit": "mm"
+        },
+        "L": {
+          "type": "number",
+          "unit": "mm"
+        }
+      },
+      "required": [
+        "W",
+        "H",
+        "L"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "BASELINE_CASE",
+    "SOLVER_SETTINGS",
+    "SCAN_VALUES",
+    "reference_geometry",
+    "stage1_choice",
+    "SCAN2_VALUES",
+    "fluid_evaluation",
+    "initial_temperature_rule",
+    "sensitivity_reference_1",
+    "sensitivity_reference_2"
+  ],
+  "additionalProperties": false
+}

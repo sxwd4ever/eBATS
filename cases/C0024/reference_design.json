@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "C0024_reference_design",
+  "objects": {
+    "battery": "config/components/battery_INR18650_30Q.json",
+    "layout": "config/components/module_20x16.json",
+    "coldplate": "config/components/coldplate_G9x3x380.json",
+    "water": "config/fluids/water_25C.json",
+    "boundary": "config/boundaries/standard_25C.json",
+    "model": "config/models/lc20_three_wall.json",
+    "evaluation": "config/evaluation/thermal_limits_45C_5K.json",
+    "stages": "config/missions/park25_stages.json",
+    "air": "config/fluids/air_25C.json",
+    "radiator": "config/components/history/radiator_initial_C0010R03.json",
+    "system": "config/systems/history/liquid_loop_C0010R03.json",
+    "pump": "config/components/liquid_pump_concept.json",
+    "radiator_model": "config/models/radiator_plate_fin.json"
+  },
+  "task": {
+    "definition_file": "data/missions/PARK25_1920s.json"
+  },
+  "settings_schema": "config/schemas/reference_loop_settings.schema.json",
+  "settings": {
+    "fluid_evaluation": "constant_reference"
+  },
+  "allowed_overrides": {},
+  "overrides": {}
+}

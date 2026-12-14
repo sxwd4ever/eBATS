@@ -1,0 +1,37 @@
+{
+  "format_version": "1.0.0",
+  "mission_id": "PARK25_1920s",
+  "heat_source": {
+    "file": "data/MD05E070207A1  data_power gen_single cell_Liu_20260421.xlsx",
+    "sheet": "Sheet1",
+    "column": "Qbat(W)",
+    "unit": "W/cell",
+    "sample_period_s": 1
+  },
+  "duration_s": 1920,
+  "terminal_policy": "hold_last",
+  "speed_profile": {
+    "interpolation": "linear",
+    "time_s": [
+      0,
+      6,
+      36,
+      180,
+      1560,
+      1704,
+      1734,
+      1920
+    ],
+    "speed_m_s": [
+      0,
+      0,
+      52.77777777777778,
+      66.94444444444444,
+      66.94444444444444,
+      52.77777777777778,
+      0,
+      0
+    ]
+  },
+  "note": "Original single-cell Excel heat; time inferred from 1 s sampling. Speed is the established engineering replay, not a measured Excel column."
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "C0009",
+  "objects": {
+    "battery": "config/components/battery_INR18650_30Q.json",
+    "layout": "config/components/module_20x16.json",
+    "coldplate": "config/components/coldplate_G9x3x380.json",
+    "water": "config/fluids/water_25C.json",
+    "boundary": "config/boundaries/standard_25C.json",
+    "model": "config/models/lc20_three_wall.json",
+    "evaluation": "config/evaluation/thermal_limits_45C_5K.json",
+    "stages": "config/missions/park25_stages.json",
+    "pump": "config/components/liquid_pump_concept.json"
+  },
+  "task": {
+    "definition_file": "data/missions/PARK25_1920s.json"
+  },
+  "settings_schema": "config/schemas/c0009_settings.schema.json",
+  "settings": {
+    "AMBIENT_TEMPERATURES_C": [
+      20.0,
+      25.0,
+      35.0
+    ],
+    "SOLVER_SETTINGS": {
+      "solver_tol": 1e-06,
+      "solver_maxiter": 1000
+    },
+    "fluid_evaluation": "at_inlet",
+    "initial_temperature_rule": "equal_inlet",
+    "cfd_source_file": "data/C0009/CFD_source.json"
+  },
+  "allowed_overrides": {
+    "boundary": [
+      "coolant_inlet_temperature_C",
+      "initial_temperature_C"
+    ]
+  },
+  "overrides": {}
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "object_type": "liquid_loop",
+  "object_id": "C0010R03-ORIGINAL-LOOP",
+  "parameters": {
+    "operating_point": {
+      "air_mass_flow_kg_s": 0.112015872,
+      "heat_load_W": 1631.74,
+      "liquid_inlet_temperature_C": 45,
+      "face_velocity_m_s": 2,
+      "cruise_speed_m_s": 66.94444444444444
+    },
+    "loop_installation": {
+      "coolant_inventory_kg": 1.3114845488981657,
+      "pipe_length_m": 1,
+      "pipe_diameter_m": 0.008,
+      "kpipe": 3,
+      "fan_efficiency": 0.5,
+      "inlet_pressure_recovery": 0.95,
+      "propeller_efficiency": 0.8,
+      "motor_efficiency": 0.95,
+      "inverter_efficiency": 0.97,
+      "duct_loss_k": 1,
+      "fan_shutoff_pressure_Pa": 5000,
+      "fan_free_flow_ratio": 3,
+      "air_supply_mode": "ram-with-fan-assist",
+      "thrust_credit": false,
+      "exit_area_m2": 0.0014713025491922772
+    },
+    "outlet_policy": {
+      "include_mechanism_model": false,
+      "energy_scope": "Pump + fan + additional propulsion only",
+      "switch_margin_W": 5,
+      "minimum_dwell_s": 10,
+      "stroke_time_s": 2,
+      "move_power_W": 0,
+      "hold_power_W": 0
+    },
+    "model_context": {
+      "model_version": "plate-fin-ram-fan-C0009-three-wall-v2",
+      "search_fraction": 0.5,
+      "optimization_samples": 7,
+      "design_approved": false,
+      "source": "NASA/TM-2020-220473 II.A equations 1-14; II.C duct; II.E power",
+      "assumptions": "Preliminary OSF air / plain liquid plate-fin; constant properties; ideal diffuser/nozzle; parabolic assumed fan; no energy feedback; pending design review",
+      "design_sized": true
+    },
+    "design_id": "C0010R03-reference",
+    "units": {
+      "length": "m",
+      "temperature": "degC",
+      "temperature_difference": "K",
+      "mass": "kg",
+      "time": "s",
+      "pressure": "Pa",
+      "power": "W",
+      "energy": "J"
+    },
+    "provenance": {
+      "schemaVersion": 1,
+      "provenance": {
+        "source": "Frozen 1920 s mission and nominal plate-fin geometry from 20261208_102010_447",
+        "scope": "Concept integration; no outlet optimization or actuator/aircraft model",
+        "coldplateRevision": "C0009R01-three-wall",
+        "parameterDecision": "2026-12-08 user-confirmed C0009 geometry, 0.045 kg/s, three-wall Nu; radiator geometry unchanged"
+      },
+      "missionProvenance": {
+        "heatSource": "D:\\Workspace\\eBATS\\data\\MD05E070207A1  data_power gen_single cell_Liu_20260421.xlsx",
+        "heatSourceSha256": "fce495285b46ca7e2d775152769400ffda086db6409a4f6cb75ad7c3a7ea4d79",
+        "scope": "Original C0009 Excel heat; terminal held; common flight-speed profile"
+      },
+      "boundary": "Fixed total liquid flow; exact ram/fan supply; two-position outlet; no MPC"
+    }
+  }
+}

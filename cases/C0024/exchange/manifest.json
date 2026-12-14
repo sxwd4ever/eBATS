@@ -1,0 +1,238 @@
+{
+  "schema_version": "3.0.0",
+  "design_id": "C0024R01",
+  "sha256": {
+    "thermal_case.schema.json": "50b8d7956b5aa36c0f90743f6203b36ee361572012ad5f467856693015e0583c",
+    "thermal_case.json": "413f8499cbbd9fd6fb18e88608528fd37b49f4a98f4ab3e39ab0396b7afdd0f1"
+  },
+  "inputs": [
+    {
+      "file": "cases/C0003/case.json",
+      "sha256": "dc564169ff5952800dd38e580024fc9d3e3b830c48ac93fee3ed5b5958dc7f75"
+    },
+    {
+      "file": "cases/C0004/case.json",
+      "sha256": "5c3df811049154de445da2e27b26e76a77c33edcd6007a877c62376404123902"
+    },
+    {
+      "file": "cases/C0008/case.json",
+      "sha256": "a82186b7475f36f2a2b7d4225c7c8d1c894b094b867dcfe28665d9704b2140b6"
+    },
+    {
+      "file": "cases/C0009/case.json",
+      "sha256": "75abe0526ee7d956603ebd5e69416b9ff404ba72ad44d0bb736add61a943656a"
+    },
+    {
+      "file": "cases/C0010/case.json",
+      "sha256": "7a4152f9ffd0ebd83cfb4cf8794172cfc006b6eeb69bc1eeae6898e0c5f6b73e"
+    },
+    {
+      "file": "cases/C0010/history_R02.json",
+      "sha256": "c424758d421a723c3f7ca834e7fc43d2fe9c724024f5bef6c4b6c49a662bc86f"
+    },
+    {
+      "file": "cases/C0016/case.json",
+      "sha256": "230541eab56a9db1ca89b24755dcaa32543fd55989c63d2154a47ceef4eb5dec"
+    },
+    {
+      "file": "cases/C0024/case.json",
+      "sha256": "f09f0126341a1090071d0f494511f6c29ae89937462acd17aee93e2468fa6912"
+    },
+    {
+      "file": "cases/C0024/reference_design.json",
+      "sha256": "03da86457a7196ea73fea3b913df877a2a55528d25e099af232e7afbaf9966e3"
+    },
+    {
+      "file": "cases/LC_G10_history/case.json",
+      "sha256": "0540d82e64c8e0e980b24af1adae791537c986b7faeb673aa31c8231338cec26"
+    },
+    {
+      "file": "config/boundaries/standard_25C.json",
+      "sha256": "04bcf22d1654332070f15659f8cbb52405023f3669102ee230ef4862925445e2"
+    },
+    {
+      "file": "config/components/air_module_PARK25_validation.json",
+      "sha256": "f42b96591c19b9a70bfbe59abdb1af909424dd7d6753cb949b52ac237a31dc37"
+    },
+    {
+      "file": "config/components/air_module_selected.json",
+      "sha256": "ca958a53a26637bb0a96071071c2442e6459119cfdeabea0f0246c74f0484ebf"
+    },
+    {
+      "file": "config/components/battery_INR18650_30Q.json",
+      "sha256": "8cc41d7db9e02a0c22af00d5188a53a3cd400a41791193c98d7224a71c261cd4"
+    },
+    {
+      "file": "config/components/coldplate_G9x3x380.json",
+      "sha256": "66002b886465af24bf0d1dc9141c7daaea33ede13c9f6b853743c68fa4df7360"
+    },
+    {
+      "file": "config/components/history/coldplate_G10x3x380.json",
+      "sha256": "d7a6f66b4a87a26d1242fa3d2e1302334d28edc84b926753f4751b68238eb99e"
+    },
+    {
+      "file": "config/components/history/radiator_initial_C0010R03.json",
+      "sha256": "24e2947611d66522eef24ca4e7c7bf5d8244663c9766a014c5cbdaa51e1d5036"
+    },
+    {
+      "file": "config/components/liquid_pump_concept.json",
+      "sha256": "1753a1fc965ed516fda738661564ddf018f5ae6bc82a3f09e8dce07eb6f8c0e6"
+    },
+    {
+      "file": "config/components/module_20x16.json",
+      "sha256": "5fb95566a84ff9abe80f4fd2ab03f54ed2bac0980bf34b966df088668cb358b3"
+    },
+    {
+      "file": "config/components/radiator_C0024R01.json",
+      "sha256": "50fe15936a265b7bcb9d90978de608ac03e123ef65b52ff083b5b818d3ebc38f"
+    },
+    {
+      "file": "config/evaluation/thermal_limits_45C_5K.json",
+      "sha256": "d2bd85ae4611dfa921a5f49394f8d78331207c3434dbf7e42360f756465e267a"
+    },
+    {
+      "file": "config/fluids/air_25C.json",
+      "sha256": "1d614ca3155fdc03a13152bb62ee9e8d4b4a031dd3a4eb69e219cbff35228f76"
+    },
+    {
+      "file": "config/fluids/water_25C.json",
+      "sha256": "f784a967614b4a18291fa4d038debbc50ae4969ca8a977805bf010449f778474"
+    },
+    {
+      "file": "config/missions/park25_stages.json",
+      "sha256": "55a73a58291849d4f5428cbaffcd9d782eb45414a064ad93ccb86d58dffafd38"
+    },
+    {
+      "file": "config/models/air_module_PARK25.json",
+      "sha256": "d816b025695d49afacacaded2f84f46502aaa1e6f1cd9993cc06b57738069f69"
+    },
+    {
+      "file": "config/models/lc20_three_wall.json",
+      "sha256": "36c06adabe842bc9cdd2e782acc6afd1a55188504183048894f75100c0c36bb9"
+    },
+    {
+      "file": "config/models/radiator_plate_fin.json",
+      "sha256": "50a2b9eef58cf7878b02629cda00543b3dab8f3577558009cf5993e281fe9de0"
+    },
+    {
+      "file": "config/schemas/air_model.schema.json",
+      "sha256": "289753815855590bc15c27228cc128cb17af6cafd06038f5397e7bb9c61a03c9"
+    },
+    {
+      "file": "config/schemas/air_module.schema.json",
+      "sha256": "b849ef0d941f9e6ea456c54c324cd65e7106f374ba7fb73c874462bab717768d"
+    },
+    {
+      "file": "config/schemas/battery.schema.json",
+      "sha256": "7c4354ff260daa3694aa9fecff50942dfaef41df9ae77d33c8bf9acd78e0916c"
+    },
+    {
+      "file": "config/schemas/boundary.schema.json",
+      "sha256": "fddd5ea4fe27338ce8998595c9fb1db1752453352cf234bfac8792c63bb0bf18"
+    },
+    {
+      "file": "config/schemas/c0003_settings.schema.json",
+      "sha256": "171784589acadeb9392e11bfc13c0e181f28b73174d57a7f6ab935450b5b4eb7"
+    },
+    {
+      "file": "config/schemas/c0004_settings.schema.json",
+      "sha256": "afc93f6489d9f2baa072778889786d4e420f5b97e1521ab5c691e64419cc3f39"
+    },
+    {
+      "file": "config/schemas/c0008_settings.schema.json",
+      "sha256": "5a328686d840f055c8dd3448556b68687eb75a1a91b5fd17231f32c5e370395e"
+    },
+    {
+      "file": "config/schemas/c0009_settings.schema.json",
+      "sha256": "b932356cabf505927f000a620ab66b19ee099f7f513369c6357f230550666976"
+    },
+    {
+      "file": "config/schemas/c0010_history_settings.schema.json",
+      "sha256": "64c465b593c52cee59936ff66d65d24cfa0a804b1ffdb82cec864283f56a45d9"
+    },
+    {
+      "file": "config/schemas/c0010_settings.schema.json",
+      "sha256": "0b7405f78b5bf5c1fd1c3e9c2d57405d865209c6fe761aa9a5c1152fe2ea1725"
+    },
+    {
+      "file": "config/schemas/c0016_settings.schema.json",
+      "sha256": "0227e1f11059d68dfbe6d67f17d8f3e6c45b7772c37c21493970eecac570b056"
+    },
+    {
+      "file": "config/schemas/c0024_settings.schema.json",
+      "sha256": "24e27b85158ec028f20b6f18476e6cd0d6c75e36d501fb2d20d2f011b980d84d"
+    },
+    {
+      "file": "config/schemas/case.schema.json",
+      "sha256": "5b54da0fea4e93f7568be1fb697d563bfbf2ffb9160a48ea92c7c2207070b9a2"
+    },
+    {
+      "file": "config/schemas/coldplate.schema.json",
+      "sha256": "4c17c10cabfcf9d4d62312cc416eb3184f5b16277c65c06ce3f69dc41d17886b"
+    },
+    {
+      "file": "config/schemas/evaluation.schema.json",
+      "sha256": "9e665350af6c363a34aa8e2f295299c48600b6180714245cac383e360372dfbe"
+    },
+    {
+      "file": "config/schemas/fluid_reference.schema.json",
+      "sha256": "5f2f133b5034e8b6241c14eb10ea06462c059e1651e313e34d5319ab5c7f3ddb"
+    },
+    {
+      "file": "config/schemas/lc_g10_history_settings.schema.json",
+      "sha256": "c1f803292e0523ab577a0b3ff5887e2a52aff5cbb7b4a570ed4898b86cd2415e"
+    },
+    {
+      "file": "config/schemas/lc_model.schema.json",
+      "sha256": "0cffb2981f75b8d736bda0bff5c20dc2a05c343a9678b22c94afa1569601c491"
+    },
+    {
+      "file": "config/schemas/liquid_loop.schema.json",
+      "sha256": "6c0af58d3099ad7fbdc6a4335b181744a7fb3a52199ed94f2e7e11b5c56cf5b8"
+    },
+    {
+      "file": "config/schemas/liquid_pump.schema.json",
+      "sha256": "19f5043d3bc4d27983fab10a30384fd89659ff8b77509b0e6688e8102c9261bc"
+    },
+    {
+      "file": "config/schemas/loop_runtime.schema.json",
+      "sha256": "1248ff10e1b423e72cc4aed2e81605b7e3d1798981eb1bc7b1a526db92235c16"
+    },
+    {
+      "file": "config/schemas/mission_stages.schema.json",
+      "sha256": "c838ede352a44f6bcb1acccb1c5f287df172fe33be2b9ed913a3d37734864c2d"
+    },
+    {
+      "file": "config/schemas/module_layout.schema.json",
+      "sha256": "f66cfe7e9935f9d789e6cab2600a5f6c718de042316dcce61d10331665c3f421"
+    },
+    {
+      "file": "config/schemas/radiator.schema.json",
+      "sha256": "908386b256600e9a5e6fda4e261b766b1b92ec9b1e79f15a1e00fbecdbd4f2cb"
+    },
+    {
+      "file": "config/schemas/radiator_model.schema.json",
+      "sha256": "f8169451c60070b38de7aeae23b33e2d280666febe7416c894c4a7aa86ae5053"
+    },
+    {
+      "file": "config/schemas/reference_loop_settings.schema.json",
+      "sha256": "72c99fe6fa99973c2cead96fc382dbcb18fc6ce8a41708aa22df431d2f1b2274"
+    },
+    {
+      "file": "config/systems/history/liquid_loop_C0010R03.json",
+      "sha256": "cd021291dd25dd5291da2abaa0443e851a5e90a2152da050c465d22de91fcd2c"
+    },
+    {
+      "file": "config/systems/liquid_loop_C0024R01.json",
+      "sha256": "86511bfa9542d0dbb4d925c5eea0cb12247e46dbf84b7795ec326c020e170c1d"
+    },
+    {
+      "file": "data/MD05E070207A1  data_power gen_single cell_Liu_20260421.xlsx",
+      "sha256": "fce495285b46ca7e2d775152769400ffda086db6409a4f6cb75ad7c3a7ea4d79"
+    },
+    {
+      "file": "data/missions/PARK25_1920s.json",
+      "sha256": "26853b2fa5abd21a29ef029936dfd08c0cd9748ce94f62daf4257cb049e1a295"
+    }
+  ]
+}

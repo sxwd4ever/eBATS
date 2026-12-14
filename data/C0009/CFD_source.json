@@ -1,0 +1,15 @@
+{
+  "width_mm": 10.0,
+  "height_mm": 3.0,
+  "length_mm": 380.0,
+  "channels": 32,
+  "flow_kg_s": 0.045,
+  "inlet_C": 25.0,
+  "initial_C": 25.0,
+  "duration_s": 1920,
+  "file_sha256": {
+    "max-rfile.out": "87e40e380a177096a7e1b9179fe454fc20a325882f7cac7dc289a08386cfe700",
+    "min-rfile.out": "4d5c5694060a95a189eab761dff75afbfb033e35582f56dd1b66ba4300f8106d"
+  },
+  "provenance": "Existing CFD geometry identified by the user; not the newly selected geometry."
+}
