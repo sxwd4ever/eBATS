@@ -80,40 +80,51 @@ def select_correction_factor(no_col, Re):
 
     return eps
 
-def liquid_nusselt_number(Re, Pr, heating=True):
+def liquid_nusselt_number(Re, Pr, heating=True, *, length_over_diameter=None):
     """
-    Nusselt number for internal liquid flow in a circular channel.
+    Mean liquid Nusselt number for a circular tube.
 
-    Model used here:
-    - Laminar fully-developed constant-wall-temperature pipe flow: Nu = 3.66 for Re < 2300
-    - Turbulent Dittus-Boelter: Nu = 0.023 Re^0.8 Pr^n for Re >= 4000
-      n = 0.4 when the coolant is heated by the wall/battery; n = 0.3 when the coolant is cooled.
-    - Transitional region 2300 <= Re < 4000: linear interpolation between the two values.
+    Provide L/D_h for the laminar Gnielinski correlation with uniform wall
+    heat flux and simultaneous development of velocity and temperature.
+    L is the physical or effective pass length, independent of mesh spacing.
+    Without L/D_h, retain the fully developed uniform-flux value (4.36).
+    Interpolate from Re = 2300 to Dittus-Boelter at Re = 4000.
+    The heating flag only controls the Dittus-Boelter exponent.
+
+    VDI Heat Atlas (2010), G1, Heat Transfer in Pipe Flow.
+    C0017 uses an equivalent pass length to represent redevelopment after the U-bends.
     """
     Re = float(Re)
     Pr = float(Pr)
+    if not np.isfinite(Re) or not np.isfinite(Pr) or Re <= 0 or Pr <= 0:
+        raise ValueError("Re and Pr must be finite and positive.")
 
-    if Re <= 0 or Pr <= 0:
-        raise ValueError("Re and Pr must be positive for the liquid Nusselt calculation.")
+    if length_over_diameter is not None:
+        length_over_diameter = float(length_over_diameter)
+        if not np.isfinite(length_over_diameter) or length_over_diameter <= 0:
+            raise ValueError("L/D_h must be finite and positive.")
 
-    Nu_laminar = 4.36
-    n = 0.4 if heating else 0.3
-    
-    # # use DB correlation 
-    # Nu_DB = 0.023 * (Re ** 0.8) * (Pr ** n)
-    
-    # return Nu_DB
+    def Nu_laminar(Re_value):
+        if length_over_diameter is None:
+            return 4.36
+        Gz = Re_value * Pr / length_over_diameter
+        Nu_thermal_entry = 1.953 * Gz ** (1.0 / 3.0)
+        Nu_velocity_entry = 0.924 * Pr ** (1.0 / 3.0) * (Re_value / length_over_diameter) ** 0.5
+        Nu_gnielinski = (
+            4.364**3 + 0.6**3 + (Nu_thermal_entry - 0.6)**3 + Nu_velocity_entry**3
+        ) ** (1.0 / 3.0)
+        return 1.20 * Nu_gnielinski  # Empirical correction for developing laminar flow.
 
     def Nu_DB(Re_value):
+        n = 0.4 if heating else 0.3
         return 0.023 * (Re_value ** 0.8) * (Pr ** n)
 
     if Re < 2300:
-        return Nu_laminar
+        return Nu_laminar(Re)
     if Re >= 4000:
         return Nu_DB(Re)
 
-    # Linear interpolation in the transition region.
-    Nu_2300 = Nu_laminar
+    Nu_2300 = Nu_laminar(2300.0)
     Nu_4000 = Nu_DB(4000.0)
     weight = (Re - 2300.0) / (4000.0 - 2300.0)
     return Nu_2300 + weight * (Nu_4000 - Nu_2300)
@@ -1008,6 +1019,137 @@ def coldplate_step(battery_temperature_C, cell_heat_generation_W, total_liquid_m
         segment_inlet_temperature_C = T_l_out[i]
     return (T_b_next, T_l_out)
 
+def coldplate_axial_step(
+    battery_temperature_C,
+    cell_heat_generation_W,
+    total_liquid_mass_flow_kg_s,
+    segment_inlet_temperature_C,
+    parameters,
+    *,
+    segment_conductance_W_K=None,
+):
+    """Advance axial cell temperatures and return outlet temperatures along the coolant path.
+
+    Pass segment_conductance_W_K for a single serial channel with a segment-to-cell
+    map in parameters.coldplate.segmentCellIndices. Each conductance includes the
+    wall and liquid-side resistances. Mapped cells contact the plate directly.
+    """
+    if segment_conductance_W_K is not None:
+        return _coldplate_mapped_axial_step(
+            battery_temperature_C,
+            cell_heat_generation_W,
+            total_liquid_mass_flow_kg_s,
+            segment_inlet_temperature_C,
+            parameters,
+            segment_conductance_W_K,
+        )
+
+    coldplate = parameters.coldplate
+
+    # Axial node heat capacity C_b (J/K) and channel capacity rate C_l (W/K).
+    N = coldplate.numSegments
+    M = battery_temperature_C.shape[0]
+    n_cell = coldplate.transverseCells / coldplate.numParallelChannels
+    C_b = coldplate.cellMass * n_cell * coldplate.cellSpecificHeat / M
+    C_l = total_liquid_mass_flow_kg_s / coldplate.numParallelChannels * coldplate.coolantSpecificHeat
+    Q_b = cell_heat_generation_W * n_cell / M
+    assert M >= 2 and battery_temperature_C.shape == (M, N)
+
+    # Coldplate Nu, D_h (m), U (W/(m2 K)) and UA (W/K).
+    Nu = liquid_nusselt_number_rect_channel(coldplate.channelWidth, coldplate.channelHeight)
+    D_h = 2 * coldplate.channelWidth * coldplate.channelHeight / (coldplate.channelWidth + coldplate.channelHeight)
+    U = 1 / (D_h / (Nu * coldplate.coolantConductivity) + coldplate.plateThickness / coldplate.plateConductivity)
+    UA = U * (coldplate.channelWidth + 2 * coldplate.channelHeight) * coldplate.channelLength / N
+
+    # Battery cross-sectional area A_b (m2) and axial conductance G_z (W/K).
+    A_b = np.pi * coldplate.cellDiameter**2 / 4 * n_cell
+    dz = coldplate.cellHeight / M
+    G_z = coldplate.cellAxialConductivity * A_b / dz
+
+    # Bottom half-node resistance R_b (K/W) and TIM resistance R_tim (K/W).
+    R_b = dz / (2 * coldplate.cellAxialConductivity * A_b)
+    R_tim = coldplate.timThickness / (coldplate.timConductivity * A_b)
+
+    # Effective conductance K_eff (W/K) after eliminating fluid mean temperature.
+    K_eff = 1 / (R_b + R_tim + 1 / UA + 1 / (2 * C_l))
+    assert K_eff / C_l <= 1
+
+    # Axial energy balance coefficients (W/K) and source terms (W).
+    S = C_b / parameters.timeStep
+    d = np.full(M, S + 2 * G_z)
+    d[0] = S + G_z + K_eff
+    d[-1] = S + G_z
+    b = S * battery_temperature_C + Q_b
+
+    # Eliminate axial temperatures from the insulated top to the cooled bottom.
+    for j in range(M - 1, 0, -1):
+        f = G_z / d[j]
+        d[j - 1] -= f * G_z
+        b[j - 1] += f * b[j]
+
+    # March downstream: battery bottom node T_b and coolant T_l temperatures (degC).
+    T_b_next = np.zeros((M, N))
+    T_l_out = np.zeros(N)
+    for i in range(N):
+        T_b_next[0, i] = (b[0, i] + K_eff * segment_inlet_temperature_C) / d[0]
+        T_l_out[i] = segment_inlet_temperature_C + K_eff / C_l * (T_b_next[0, i] - segment_inlet_temperature_C)
+        segment_inlet_temperature_C = T_l_out[i]
+
+    # Recover axial node temperatures from the cooled bottom to the insulated top.
+    for j in range(1, M):
+        T_b_next[j] = (b[j] + G_z * T_b_next[j - 1]) / d[j]
+
+    return (T_b_next, T_l_out)
+
+
+def _coldplate_mapped_axial_step(
+    battery_temperature_C,
+    cell_heat_generation_W,
+    liquid_mass_flow_kg_s,
+    inlet_temperature_C,
+    parameters,
+    segment_conductance_W_K,
+):
+    coldplate = parameters.coldplate
+    T_b = np.asarray(battery_temperature_C, dtype=float)
+    M, N_cells = T_b.shape
+    segment_cell = np.asarray(coldplate.segmentCellIndices)
+    UA = np.asarray(segment_conductance_W_K, dtype=float)
+    if (segment_cell.ndim != 1 or not np.issubdtype(segment_cell.dtype, np.integer)
+            or not np.array_equal(np.unique(segment_cell), np.arange(N_cells))):
+        raise ValueError("Each coolant segment must map to one valid cell, and every cell must be mapped.")
+    if UA.shape != segment_cell.shape or not np.all(np.isfinite(UA) & (UA > 0)):
+        raise ValueError("Supply one finite, positive conductance per coolant segment.")
+
+    # Node heat capacity per time step S and coolant capacity rate C_l, both in W/K.
+    S = coldplate.cellMass * coldplate.cellSpecificHeat / (M * parameters.timeStep)
+    C_l = liquid_mass_flow_kg_s * coldplate.coolantSpecificHeat
+    if not np.isfinite(C_l) or C_l <= 0:
+        raise ValueError("The inlet coolant capacity rate must be finite and positive.")
+
+    # Axial conduction with an insulated top face and a basal heat flow.
+    dz = coldplate.cellHeight / M
+    A_b = np.pi * coldplate.cellDiameter**2 / 4
+    G_z = coldplate.cellAxialConductivity * A_b / dz
+    R_half = 0.5 / G_z
+    D = np.diff(np.eye(M), axis=0)
+    A_z = S * np.eye(M) + G_z * (D.T @ D)
+    response = np.linalg.solve(A_z, np.eye(M)[:, 0])
+    T_free = np.linalg.solve(A_z, S * T_b + cell_heat_generation_W / M)
+
+    # Sum heat from segments under the same cell through one bottom half-node resistance.
+    P = np.eye(N_cells)[:, segment_cell]
+    R_face = (response[0] + R_half) * (P.T @ P)
+    # Segment inlet temperature includes all upstream heat flows in the serial channel.
+    N_seg = segment_cell.size
+    R_flow = np.tril(np.ones((N_seg, N_seg)), k=-1) / C_l
+    Q_seg = np.linalg.solve(
+        R_face + R_flow + np.diag(1.0 / UA),
+        T_free[0, segment_cell] - inlet_temperature_C,
+    )
+    T_b_next = T_free - response[:, None] * (P @ Q_seg)
+    T_l_out = inlet_temperature_C + np.cumsum(Q_seg) / C_l
+    return T_b_next, T_l_out
 
 
 class LiquidAirRadiator:
