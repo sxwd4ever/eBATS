@@ -22,9 +22,11 @@
       25.0,
       35.0
     ],
-    "SOLVER_SETTINGS": {
-      "solver_tol": 1e-06,
-      "solver_maxiter": 1000
+    "AXIAL_SETTINGS": {
+      "nodes_per_cell": 64,
+      "cell_axial_conductivity_W_m_K": 35.0,
+      "tim_thickness_m": 0.00051,
+      "tim_conductivity_W_m_K": 3.2
     },
     "fluid_evaluation": "at_inlet",
     "initial_temperature_rule": "equal_inlet",

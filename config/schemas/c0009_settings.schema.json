@@ -38,11 +38,42 @@
     "cfd_source_file": {
       "type": "string",
       "minLength": 1
+    },
+    "AXIAL_SETTINGS": {
+      "type": "object",
+      "properties": {
+        "nodes_per_cell": {
+          "type": "integer",
+          "minimum": 2,
+          "unit": "1"
+        },
+        "cell_axial_conductivity_W_m_K": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "W/(m*K)"
+        },
+        "tim_thickness_m": {
+          "type": "number",
+          "minimum": 0,
+          "unit": "m"
+        },
+        "tim_conductivity_W_m_K": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "W/(m*K)"
+        }
+      },
+      "required": [
+        "nodes_per_cell",
+        "cell_axial_conductivity_W_m_K",
+        "tim_thickness_m",
+        "tim_conductivity_W_m_K"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
     "AMBIENT_TEMPERATURES_C",
-    "SOLVER_SETTINGS",
     "fluid_evaluation",
     "initial_temperature_rule",
     "cfd_source_file"
