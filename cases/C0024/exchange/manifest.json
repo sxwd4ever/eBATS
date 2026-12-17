@@ -1,14 +1,14 @@
 {
   "schema_version": "3.0.0",
-  "design_id": "C0024R01",
+  "design_id": "C0024R02",
   "sha256": {
     "thermal_case.schema.json": "50b8d7956b5aa36c0f90743f6203b36ee361572012ad5f467856693015e0583c",
-    "thermal_case.json": "413f8499cbbd9fd6fb18e88608528fd37b49f4a98f4ab3e39ab0396b7afdd0f1"
+    "thermal_case.json": "09026f4cfb5f64700b217b4de17d05001ccf929871de918d53cc725698d1621f"
   },
   "inputs": [
     {
       "file": "cases/C0003/case.json",
-      "sha256": "dc564169ff5952800dd38e580024fc9d3e3b830c48ac93fee3ed5b5958dc7f75"
+      "sha256": "93fd9e4b4b79c36e1f6359df9aca260196320f00d8f96b013ad34df03c6a33b4"
     },
     {
       "file": "cases/C0004/case.json",
@@ -20,11 +20,11 @@
     },
     {
       "file": "cases/C0009/case.json",
-      "sha256": "439678d54dcdedf630d175ed78c845d873700e2157d11bb74fd77a0d6ccd75ca"
+      "sha256": "fd147d59a96f3e580749841bda2b1b43c65d4471a74c0784195ed62fd666f2ff"
     },
     {
       "file": "cases/C0010/case.json",
-      "sha256": "7a4152f9ffd0ebd83cfb4cf8794172cfc006b6eeb69bc1eeae6898e0c5f6b73e"
+      "sha256": "21318288d5c00aaa0346e6c51b437dbc8f65a18380c31d40bbccaaa0e30f8952"
     },
     {
       "file": "cases/C0010/history_R02.json",
@@ -32,11 +32,11 @@
     },
     {
       "file": "cases/C0016/case.json",
-      "sha256": "95c1f6b0001d358d424e1d4b59041b791554a0515faa0d1b1db65bf7f0038240"
+      "sha256": "230541eab56a9db1ca89b24755dcaa32543fd55989c63d2154a47ceef4eb5dec"
     },
     {
       "file": "cases/C0024/case.json",
-      "sha256": "f09f0126341a1090071d0f494511f6c29ae89937462acd17aee93e2468fa6912"
+      "sha256": "c4488cb956c90fad4cb365285ac027dd13e13f8edb601978928ef04eac819a4e"
     },
     {
       "file": "cases/C0024/reference_design.json",
@@ -61,6 +61,10 @@
     {
       "file": "config/components/battery_INR18650_30Q.json",
       "sha256": "8cc41d7db9e02a0c22af00d5188a53a3cd400a41791193c98d7224a71c261cd4"
+    },
+    {
+      "file": "config/components/coldplate_G8x3x410.json",
+      "sha256": "553010616a9056c9b2c346954c47269b42a5b9ec0ab0784059e3877abc501a96"
     },
     {
       "file": "config/components/coldplate_G9x3x380.json",
@@ -97,10 +101,6 @@
     {
       "file": "config/fluids/water_25C.json",
       "sha256": "f784a967614b4a18291fa4d038debbc50ae4969ca8a977805bf010449f778474"
-    },
-    {
-      "file": "config/missions/park25_1764s_stages.json",
-      "sha256": "618712998634b152b9a117743a89528ccb242ad4f54d4e708676e31f4e6f3cd2"
     },
     {
       "file": "config/missions/park25_stages.json",
@@ -192,7 +192,7 @@
     },
     {
       "file": "config/schemas/liquid_loop.schema.json",
-      "sha256": "6c0af58d3099ad7fbdc6a4335b181744a7fb3a52199ed94f2e7e11b5c56cf5b8"
+      "sha256": "e02fdb7ff8f11da307268d9c189ebb9bdc7812b8094efecad01a7f79d7065519"
     },
     {
       "file": "config/schemas/liquid_pump.schema.json",
@@ -227,20 +227,12 @@
       "sha256": "cd021291dd25dd5291da2abaa0443e851a5e90a2152da050c465d22de91fcd2c"
     },
     {
-      "file": "config/systems/liquid_loop_C0024R01.json",
-      "sha256": "86511bfa9542d0dbb4d925c5eea0cb12247e46dbf84b7795ec326c020e170c1d"
+      "file": "config/systems/liquid_loop_C0024R02.json",
+      "sha256": "47ef3bb58c17cb9f5a1483bb77671d7fdd0927d41d7805953dfec7da25193547"
     },
     {
       "file": "data/MD05E070207A1  data_power gen_single cell_Liu_20260421.xlsx",
       "sha256": "fce495285b46ca7e2d775152769400ffda086db6409a4f6cb75ad7c3a7ea4d79"
-    },
-    {
-      "file": "data/MD05E070207A2  data_power gen_single cell_Liu_20261217.xlsx",
-      "sha256": "9df7d43ad7197ed9070d6c7aba17ddbf605ae6b3b66678905950c249b16c603b"
-    },
-    {
-      "file": "data/missions/PARK25_1764s.json",
-      "sha256": "ba1b2ec323f87db8f4d7af0be4493148db49038fbcac9ae46b753eeb0d572c84"
     },
     {
       "file": "data/missions/PARK25_1920s.json",

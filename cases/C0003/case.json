@@ -4,7 +4,7 @@
   "objects": {
     "battery": "config/components/battery_INR18650_30Q.json",
     "layout": "config/components/module_20x16.json",
-    "coldplate": "config/components/coldplate_G9x3x380.json",
+    "coldplate": "config/components/coldplate_G8x3x410.json",
     "water": "config/fluids/water_25C.json",
     "boundary": "config/boundaries/standard_25C.json",
     "model": "config/models/lc20_three_wall.json",
@@ -58,8 +58,8 @@
     },
     "stage1_choice": {
       "T_water": 25.0,
-      "mdot": 0.045,
-      "N_ch": 32
+      "mdot": 0.07,
+      "N_ch": 28
     },
     "SCAN2_VALUES": {
       "W_channel_list": [
@@ -87,13 +87,13 @@
     "initial_temperature_rule": "equal_inlet",
     "sensitivity_reference_1": {
       "T": 25.0,
-      "mdot": 0.045,
-      "N": 32
+      "mdot": 0.07,
+      "N": 28
     },
     "sensitivity_reference_2": {
-      "W": 10.0,
+      "W": 8.0,
       "H": 3.0,
-      "L": 380.0
+      "L": 410.0
     }
   },
   "allowed_overrides": {

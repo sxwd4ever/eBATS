@@ -517,14 +517,182 @@ def plot_design_review(table, output):
     plt.close(fig)
 
 
+FIELDS = ['mass_kg', 'pump_J', 'peak_C', 'mean_spread_K']
+
+
+
+def rank_group(group, limits):
+    data = group.copy()
+    allowed = data.peak_C <= limits.maximum_temperature_C
+    data['cell_pass'] = allowed & (data.mean_spread_K <= limits.maximum_spread_K)
+    data['global_pass'] = allowed & (data.spread_K <= limits.maximum_spread_K)
+    data['front'] = False
+    data['J'] = np.nan
+    feasible = data.loc[data.cell_pass, FIELDS]
+    if len(feasible):
+        data.loc[feasible.index, 'front'] = nondominated_mask(feasible.to_numpy())
+        span = (feasible.max() - feasible.min()).replace(0, 1)
+        z = (feasible - feasible.min()) / span
+        data.loc[feasible.index, ['z_' + name for name in FIELDS]] = z.to_numpy()
+        data.loc[data.front, 'J'] = z.max(axis=1)
+    data['rank'] = data.J.rank(method='min')
+    return data
+
+
+def representatives(group):
+    """R05 front scaling for two objectives, feasible-set scaling for four."""
+    data = group.loc[group.cell_pass].copy()
+    subset = data[['mass_kg', 'pump_J']]
+    front = subset.loc[nondominated_mask(subset.to_numpy())]
+    span = (front.max() - front.min()).replace(0, 1)
+    data['J2'] = ((front - front.min()) / span).max(axis=1)
+    roles = {'mass_kg': 'Lightest', 'pump_J': 'Least pump energy',
+             'peak_C': 'Lowest peak', 'mean_spread_K': 'Cell-mean spread',
+             'internal_K': 'Axial spread', 'spread_K': 'Global spread',
+             'J2': '2D minimax', 'J': '4D minimax'}
+    names = {}
+    for field, label in roles.items():
+        for key in data.index[np.isclose(data[field], data[field].min(), atol=1e-10, rtol=0)]:
+            names.setdefault(key, []).append(label)
+    if 'G10x3x380' in data.index:
+        names.setdefault('G10x3x380', []).append('Paper geometry')
+    data['role'] = pd.Series({k: ' / '.join(v) for k, v in names.items()})
+    return data
+
+
+def plot_representatives(group, number, file, show=False):
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    data = representatives(group)
+    front = data.dropna(subset=['J2']).sort_values('mass_kg')
+    fig, axes = plt.subplots(1, 2, figsize=(13, 6.6))
+    fig.subplots_adjust(left=.075, right=.98, bottom=.34, top=.81, wspace=.23)
+    title = 'Stage 2    /    G25x28x70' if number == 2 else 'Stage 1    /    25 °C   ·   G8x3x380'
+    fig.text(.075, .928, title, size=17, weight='bold', color='#19304a')
+    fig.text(.075, .865, f'{len(data)} designs    ·    {len(front)} mass–energy Pareto points    ·    {data.front.sum()} four-objective Pareto points', size=11)
+    left, right = axes
+    left.plot(front.mass_kg, front.pump_J, color='#778b9c', lw=1.3, ls='--')
+    for ax, x, y, xlabel, ylabel in [
+        (left, 'mass_kg', 'pump_J', 'Wet coldplate mass (kg)', 'Coldplate pump energy (J)'),
+        (right, 'peak_C', 'mean_spread_K', 'Peak node temperature (°C)', 'Peak cell-mean spread (K)')]:
+        ax.scatter(data[x], data[y], color='#a9b9c9', s=24)
+        ax.scatter(data.loc[data.mass_kg.eq(data.mass_kg.min()), x],
+                   data.loc[data.mass_kg.eq(data.mass_kg.min()), y],
+                   edgecolor='#9353ad', facecolor='none', s=100, lw=1.5)
+        ax.set(xlabel=xlabel, ylabel=ylabel)
+        ax.grid(color='#e6ebf1')
+        ax.set_axisbelow(True)
+        ax.spines[['top','right']].set_visible(False)
+        ax.margins(.09)
+    styles = [('#9353ad','o'), ('#007f79','s'), ('#c65b11','^'), ('#1863a9','D'),
+              ('#936013','v'), ('#d62e51','*'), ('#36425a','P')]
+    zoom = None
+    if number == 2:
+        zoom = right.inset_axes([.61, .625, .35, .31])
+        zoom.set(xlim=(40.668, 40.682), ylim=(.924, .928))
+        zoom.set_xticks([40.67, 40.68], ['40.67', '40.68'])
+        zoom.set_yticks([.925, .927])
+        zoom.tick_params(labelsize=8)
+        zoom.set_title('Two compromises', fontsize=9)
+        zoom.grid(alpha=.2)
+        zoom.scatter(data.peak_C, data.mean_spread_K, color='#a9b9c9', s=24)
+    labels = []
+    for key, row in data.dropna(subset=['role']).iterrows():
+        role = row.role
+        if number == 1 and role == 'Lightest':
+            continue
+        if '4D minimax' in role:
+            i = 5
+        elif '2D minimax' in role:
+            i = 4
+        elif 'Lowest peak' in role:
+            i = 2
+        elif 'Cell-mean' in role:
+            i = 3
+            role = 'All three spreads' if number == 2 else 'Mean + global spreads'
+        elif 'Axial' in role:
+            i = 1
+        elif 'Paper' in role:
+            i = 6
+        elif 'Least pump' in role:
+            i = 1
+        else:
+            i = 0
+        if number == 1:
+            role = role.replace('Lightest / ', '').replace('Least pump energy / ', 'Pump + ')
+        color, marker = styles[i]
+        if zoom is not None:
+            zoom.scatter(row.peak_C, row.mean_spread_K, marker=marker, color=color, s=95)
+        for ax, x, y in [(left, row.mass_kg, row.pump_J), (right, row.peak_C, row.mean_spread_K)]:
+            ax.scatter(x, y, color=color, marker=marker, s=245 if i==5 else 102,
+                       edgecolor='white', linewidth=.9, zorder=5)
+        labels.append(Line2D([], [], color=color, marker=marker, ls='', ms=12 if i==5 else 9,
+                             label=f'{key}   {role}'))
+    if number == 1:
+        labels.append(Line2D([], [], color=styles[0][0], marker='o', mfc='none', ls='', ms=10,
+                             label='All six 32-channel designs   Lightest'))
+    fig.legend(handles=labels, loc='lower center', bbox_to_anchor=(.5,.067), ncol=3,
+               frameon=False, fontsize=10, labelspacing=1.1, columnspacing=2)
+    note = 'Dashed line: mass–energy front' if number == 2 else 'Purple rings: tied minimum mass'
+    fig.text(.075,.033,note + '     /     Lower is better on both axes.     /     Spreads are minimized independently.',color='#485c74',size=9)
+    fig.savefig(file, dpi=180)
+    if show:
+        plt.show()
+    plt.close(fig)
+    if number == 2:
+        fields = FIELDS + ['internal_K', 'spread_K', 'J']
+        points = data.dropna(subset=['role']).sort_values('J')[fields]
+        values = data[fields]
+        norm = (points - values.min()) / (values.max() - values.min()).replace(0, 1)
+        fig, ax = plt.subplots(figsize=(12, 5.5))
+        fig.subplots_adjust(left=.145, right=.98, top=.75, bottom=.13)
+        ax.imshow(norm, cmap='Blues_r', vmin=0, vmax=1, aspect='auto')
+        ax.set_xticks(range(7), ['Mass\nkg', 'Pump\nJ', 'Peak\n°C', 'Cell means\nK',
+                                'Axial\nK', 'Global\nK', '4D score\nJ'])
+        ax.set_yticks(range(len(points)), points.index)
+        ax.tick_params(length=0, pad=8)
+        ax.xaxis.tick_top()
+        for (i, j), value in np.ndenumerate(points.values):
+            best = norm.iloc[i, j] < 1e-10
+            ax.text(j, i, f'{value:.4f}' if j in (0, 3, 6) else f'{value:.3f}',
+                    color='white' if norm.iloc[i, j] < .47 else '#132838',
+                    weight='bold' if best else 'normal', ha='center', va='center')
+        ax.axvline(3.5, color='white', lw=3)
+        ax.axvline(5.5, color='white', lw=3)
+        fig.text(.04,.91,'Stage 2    /    Selected geometries at G25x28x70', size=16, weight='bold', color='#19304a')
+        fig.text(.04,.05,'Darker = lower within each column across 100 designs.   Bold = minimum.   Only the first four columns enter J.', color='#485c74')
+        fig.savefig(file.with_name('C0003R07_metrics.png'), dpi=180)
+        if show:
+            plt.show()
+        plt.close(fig)
+    return data.dropna(subset=['role'])
+
+
+def review_r07(show=False):
+    book = ROOT / 'data/C0003/C0003R07_geometry.xlsx'
+    tables = pd.read_excel(book, sheet_name=None, index_col=0)
+    output = ROOT / 'out/C0003'
+    output.mkdir(exist_ok=True, parents=True)
+    first = tables['operating']
+    group = first[first.inlet_C.eq(25)]
+    selected = group.loc[group['rank'].eq(1)].index.item()
+    for number, group in enumerate([group, tables[selected]], start=1):
+        points = plot_representatives(group, number, output / f'C0003R07_stage{number}.png', show=show)
+        points.to_csv(output / f'C0003R07_stage{number}.csv', encoding='utf-8-sig')
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--r07', action='store_true', help='Plot R07 single-objective and compromise designs')
     parser.add_argument('--input', type=Path)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--temperature-limit', type=float, default=None)
     parser.add_argument('--spread-limit', type=float, default=None)
     parser.add_argument('--no-plots', action='store_true')
     args = parser.parse_args()
+    if args.r07:
+        return review_r07()
     _, metadata = run_analysis(args.input, args.output, args.temperature_limit,
                                args.spread_limit, not args.no_plots)
     print(json.dumps(metadata, indent=2))

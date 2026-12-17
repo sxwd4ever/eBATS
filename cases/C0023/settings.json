@@ -116,6 +116,6 @@
     "source_sha256": "29f25117b54658628e7ffeab8931877b1e57acbc846c19066a21405b047ff51b",
     "temperature_policy": "reference_temperature_K only; not actual CFD temperature"
   },
-  "thermal_case": "cases/C0003/case.json",
+  "thermal_case": "cases/C0003/history_R05.json",
   "thermal_propagation": "paired frozen baseline node temperatures; perturb reversible heat only; prescribed original Excel heat retained"
 }

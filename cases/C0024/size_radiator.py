@@ -14,16 +14,16 @@ sys.path.insert(0, str(ROOT))
 from lib.BTMS_model import radiator_geometry, radiator_step, radiator_coefficients
 from lib.config_io import load_case, read_json
 from lib.lc_loop_full import simulate_liquid_loop, load_liquid_loop_case
-from lib.thermal_exchange import write_exchange_case, read_loop_profile
+from lib.thermal_exchange import read_loop_profile
 from cases.C0003.C0003_pareto import nondominated_mask
 
 
 def size_radiator():
     folder = Path(__file__).parent
-    profile = load_case(ROOT, 'cases/C0024/case.json')
+    profile = load_case(ROOT, 'cases/C0024/history_R01.json')
     settings = profile.settings.sizing
     limits = profile.objects.evaluation
-    case = read_loop_profile(ROOT, 'cases/C0024/case.json')
+    case = read_loop_profile(ROOT, 'cases/C0024/history_R01.json')
     reference = read_loop_profile(ROOT, settings.source_case)
     # Retain the original radiator bounds, evaluated with the current shared
     # coldplate, fluid and mission rather than an archived result's parameters.
@@ -142,9 +142,8 @@ def size_radiator():
     chosen.config = candidates[selected]
     chosen.caseRevision = profile.objects.system.design_id
     design_dir = ROOT / 'cases/C0024'
-    package = design_dir / 'exchange'
-    write_exchange_case(chosen, package)
-    path = package / 'thermal_case.json'
+    # Historical sizing replay must leave the current fixed-core release intact.
+    path = design_dir / 'history_R01.json'
     import csv
     out = ROOT / 'out/C0024'
     out.mkdir(parents=True, exist_ok=True)

@@ -12,9 +12,11 @@ import numpy as np
 from scipy.io import loadmat
 from lib.BTMS_model import radiator_step
 
-PREFIX = 'C0010R04_PARK25_LC_LOOP'
+PREFIX = 'C0010R07_PARK25_LC_LOOP'
 INPUT = ROOT / 'data' / 'C0010' / 'reference' / 'C0010R04_inputs.json'
-REFERENCE = INPUT.with_name('C0010R04_MATLAB_REFERENCE.mat')
+HISTORY = INPUT.with_name('C0010R04_MATLAB_REFERENCE.mat')
+REFERENCE = HISTORY.parent / 'C0024R02' / HISTORY.name
+DATA = ROOT / 'data' / 'C0010'
 OUT = ROOT / 'out' / 'C0010'
 METRIC_NAMES = ['NextTmax_C', 'NextSpread_K', 'MixedInlet_C', 'PlateOutlet_C',
                 'RadiatorOutlet_C', 'AirOutlet_C', 'PlateHeat_W', 'RadiatorHeat_W',
@@ -24,7 +26,8 @@ METRIC_NAMES = ['NextTmax_C', 'NextSpread_K', 'MixedInlet_C', 'PlateOutlet_C',
 
 
 def compare_matlab(result, config, mission=None):
-    reference = loadmat(REFERENCE, simplify_cells=True)['reference']
+    path = REFERENCE if config.coldplate.designRevision.startswith('C0003R07') else HISTORY
+    reference = loadmat(path, simplify_cells=True)['reference']
     assert reference['config'] == json.loads(json.dumps(config, default=vars)), 'Input configuration differs from MATLAB reference; re-export it.'
     assert np.array_equal(result.time, reference['time'])
     if mission is not None and 'mission' in reference:
@@ -60,7 +63,7 @@ def export_loop_results(result, case, make_plots=True, verify=True, runtime_s=No
     metrics = result.metrics
     dt = np.diff(result.time)
     energy = np.sum(metrics[:-1, [10, 11, 13]] * dt[:, None], axis=0)
-    summary = dict(caseRevision='C0010R04', duration_s=float(result.time[-1]), runtime_s=seconds,
+    summary = dict(caseRevision='C0010R07', duration_s=float(result.time[-1]), runtime_s=seconds,
                    maxTemperature_C=float(state[:, :20].max()),
                    maxSpread_K=float(np.ptp(state[:, :20], axis=1).max()),
                    pumpEnergy_J=float(energy[0]), fanEnergy_J=float(energy[1]),
@@ -95,20 +98,21 @@ def export_loop_results(result, case, make_plots=True, verify=True, runtime_s=No
                                             ROOT / 'cases/C0024/exchange/thermal_case.json',
                                             ROOT / 'cases/C0024/exchange/thermal_case.schema.json',
                                             ROOT / 'cases/C0024/exchange/manifest.json']}
-    OUT.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(OUT / f'{PREFIX}.npz', time=result.time, states=state,
+    DATA.mkdir(exist_ok=True)
+    OUT.mkdir(exist_ok=True)
+    np.savez_compressed(DATA / f'{PREFIX}.npz', time=result.time, states=state,
                         coolantNodes=result.coolantNodes, metrics=metrics, schedule=result.schedule.data)
-    (OUT / f'{PREFIX}_SUMMARY.json').write_text(json.dumps(summary, indent=2, allow_nan=False), encoding='utf-8')
+    (DATA / f'{PREFIX}_SUMMARY.json').write_text(json.dumps(summary, indent=2, allow_nan=False), encoding='utf-8')
     signals = np.column_stack([result.time, state, result.coolantNodes, metrics, result.schedule.data[:, [0, 1, 2, 8]]])
     columns = ['Time_s'] + [f'Battery{i+1}_C' for i in range(20)] + ['Inventory_C']
     columns += [f'Coolant{i+1}_C' for i in range(20)] + METRIC_NAMES + ['ExitArea_m2', 'AirFlow_kg_s', 'AirInlet_C', 'FanSpeedFraction']
-    np.savetxt(OUT / f'{PREFIX}_TRAJECTORY.csv', signals, delimiter=',', header=','.join(columns), comments='')
+    np.savetxt(DATA / f'{PREFIX}_TRAJECTORY.csv', signals, delimiter=',', header=','.join(columns), comments='')
     if verify:
-        np.savetxt(OUT / f'{PREFIX}_NODE_ERRORS.csv', node_errors, delimiter=',',
+        np.savetxt(DATA / f'{PREFIX}_NODE_ERRORS.csv', node_errors, delimiter=',',
                    header='Group_0battery_1coolant,Node,MaxAbsError_C,RMSE_C', comments='')
     powers = np.column_stack([metrics[:, 10] + metrics[:, 11], metrics[:, 14]])
     cumulative = np.cumsum(np.vstack([np.zeros(2), powers[:-1] * dt[:, None]]), axis=0)
-    np.savetxt(OUT / f'{PREFIX}_ENERGY.csv', np.column_stack([result.time, cumulative]),
+    np.savetxt(DATA / f'{PREFIX}_ENERGY.csv', np.column_stack([result.time, cumulative]),
                delimiter=',', header='Time_s,PumpFan_J,PumpFanPropulsion_J', comments='')
     write_report(summary)
     if make_plots:
@@ -119,8 +123,8 @@ def export_loop_results(result, case, make_plots=True, verify=True, runtime_s=No
 
 def write_report(summary):
     comparison = summary.get('comparison', {})
-    lines = ['# C0010R04 full-loop evaluation', '',
-             'Fixed-flow C0009 coldplate + nominal liquid-air radiator + two-position outlet.',
+    lines = ['# C0010R07 lumped parity full-loop evaluation', '',
+             'Fixed-flow C0003R07 coldplate + nominal liquid-air radiator + two-position outlet.',
              'The Python thermal states and outlet schedule are calculated independently.', '',
              '| Metric | Python |', '|---|---:|',
              f"| Maximum temperature (degC) | {summary['maxTemperature_C']:.9f} |",
@@ -144,19 +148,19 @@ def write_report(summary):
              f'![Comparison]({PREFIX}_COMPARE.png)',
              f'![Battery nodes]({PREFIX}_BATTERY_NODES.png)',
              f'![Node differences]({PREFIX}_NODE_ERRORS.png)']
-    (OUT / 'C0010R04_loop_validation.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    (OUT / 'C0010R07_loop_validation.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
 def plot_saved_case():
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    with np.load(OUT / f'{PREFIX}.npz') as saved:
+    with np.load(DATA / f'{PREFIX}.npz') as saved:
         data = {key: saved[key] for key in saved.files}
     time = data['time']
     state = data['states']
     metrics = data['metrics']
-    status = json.loads((OUT / f'{PREFIX}_SUMMARY.json').read_text(encoding='utf-8'))
+    status = json.loads((DATA / f'{PREFIX}_SUMMARY.json').read_text(encoding='utf-8'))
     reference = loadmat(REFERENCE, simplify_cells=True)['reference'] if status['matlabVerified'] else None
     fig, axes = plt.subplots(2, 2, figsize=(12, 8), constrained_layout=True)
     axes[0, 0].plot(time, state[:, :20].max(axis=1), label='Python full loop')

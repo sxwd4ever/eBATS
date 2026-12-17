@@ -11,12 +11,17 @@ import json
 import sys
 
 import numpy as np
+import pandas as pd
+from scipy.optimize import brentq
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from lib.BTMS_model import LiquidAirRadiator, radiator_geometry, air_supply
 from lib.config_io import load_case
+from lib.thermal_exchange import read_loop_profile
+from lib.BTMS_model import coldplate_axial_step, radiator_step
+from lib.lc_loop_full import OutletAreaController
 from lib.lc_loop_full import load_liquid_loop_case, simulate_liquid_loop
 
 
@@ -35,7 +40,7 @@ def review():
                                          c.liquidFlow, ma_cruise)
     geometry = radiator_geometry(c)
     runs = []
-    for label, width in [('original', load_case(ROOT,'cases/LC_G10_history/case.json').objects.coldplate.channel_width_m),
+    for label, width in [('width_only_sensitivity', load_case(ROOT,'cases/LC_G10_history/case.json').objects.coldplate.channel_width_m),
                          ('selected', c.coldplate.channelWidth)]:
         local = copy(case)
         local.config = copy(c)
@@ -70,7 +75,7 @@ def review():
                   radiator_dry_mass_kg=float(geometry.dryMass),
                   energy_balance_verified=True, mission_runs=runs,
                   design_changed=False,
-                  scope='Frozen properties and radiator; no new aircraft energy feedback; not experimental validation')
+                  scope='Lumped parity model; frozen properties and radiator; no new aircraft energy feedback; not experimental validation')
     output = ROOT / 'out/C0024'
     output.mkdir(parents=True, exist_ok=True)
     (output / 'radiator_design_check.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
@@ -78,5 +83,80 @@ def review():
     return report
 
 
+def axial_trace(case, s):
+    c = case.config
+    mission = case.mission
+    dt = np.diff(mission.time)
+    b = c.coldplate
+    cell = load_case(ROOT, 'cases/C0003/case.json').objects.battery
+    axial = load_case(ROOT, 'cases/C0009/case.json').settings.AXIAL_SETTINGS
+    b.cellDiameter = cell.diameter_m
+    b.cellHeight = cell.height_m
+    b.cellAxialConductivity = axial.cell_axial_conductivity_W_m_K
+    b.timThickness = axial.tim_thickness_m
+    b.timConductivity = axial.tim_conductivity_W_m_K
+
+    T = np.full((axial.nodes_per_cell, b.numSegments), float(c.initialTemperature))
+    mix = c.initialTemperature
+    peaks = []
+    for k, step in enumerate(dt):
+        T, water = coldplate_axial_step(T, mission.heat[k], c.liquidFlow, mix, c)
+        r = radiator_step(water[-1], s.air_inlet_temperature_C[k], c.liquidFlow,
+                          s.air_mass_flow_kg_s[k], c)
+        mix += step*c.liquidFlow*(r.liquidOut-mix)/c.coolantInventory
+        peaks.append([T.max(), np.ptp(T.mean(axis=0)), np.ptp(T)])
+    return np.array(peaks)
+
+
+def review_supply():
+    case = read_loop_profile(ROOT, 'cases/C0024/case.json')
+    c = case.config
+    mission = case.mission
+    b = c.coldplate
+    scan = ROOT/'data/C0003/C0003R07_geometry.xlsx'
+    stage = pd.read_excel(scan, sheet_name='G25x28x70')
+    assert stage.loc[stage['rank'].eq(1), 'design'].item() == 'G8x3x410'
+    np.testing.assert_allclose([c.liquidFlow, b.numParallelChannels, b.channelWidth,
+                                b.channelHeight, b.channelLength], [.070, 28, .008, .003, .410])
+
+    factor = c.rhoAir*c.width*c.height
+    dt = np.diff(mission.time)
+    np.testing.assert_allclose(dt, c.timeStep)
+    cruise = np.isclose(mission.speed[:-1], c.cruiseSpeed)
+    outlet = c.exitArea
+
+    def margin(v):
+        z = radiator_step(c.designHotInlet, c.ambientTemperature, c.liquidFlow, factor*v, c)
+        return z.heatW - c.designHeatW
+
+    threshold = brentq(margin, 1.5, 2.1)
+    print('Minimum speed', threshold, 'target W', c.designHeatW)
+    rows = []
+    for v in [1.8, np.ceil(1000*threshold)/1000, 1.82, 1.85, 1.90, 2.0]:
+        c.faceVelocity = v
+        c.airFlow = factor*v
+        z = radiator_step(c.designHotInlet, c.ambientTemperature, c.liquidFlow, c.airFlow, c)
+        s = OutletAreaController(c, case.outletSettings).schedule(mission)
+        assert c.exitArea == outlet
+        speed = s.air_mass_flow_kg_s[:-1]/factor
+        np.testing.assert_allclose(speed[cruise], 2.0, atol=1e-6)
+
+        peak, mean, spread = axial_trace(case, s).max(axis=0)
+        fan = dt @ s.fan_power_W[:-1]/1000
+        prop = dt @ s.propulsion_power_W[:-1]/1000
+        pump = dt @ s.pump_power_W[:-1]/1000
+        rows.append(dict(target_m_s=v, capacity_W=z.heatW, margin_W=z.heatW-c.designHeatW,
+                         core_Pa=z.airPressureDrop, cruise_m_s=speed[cruise].mean(),
+                         fan_kJ=fan, propulsion_kJ=prop, pump_kJ=pump, total_kJ=fan+prop+pump,
+                         peak_C=peak, mean_K=mean, global_K=spread,
+                         switches_s=' / '.join(map(str, s.switch_times_s))))
+    result = pd.DataFrame(rows)
+    print(result.round(5).to_string(index=False))
+    out = ROOT/'out/C0024'
+    out.mkdir(parents=True, exist_ok=True)
+    result.to_csv(out/'fixed_core_speed.csv', index=False)
+
+
 if __name__ == '__main__':
     review()
+    review_supply()

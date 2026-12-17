@@ -86,7 +86,7 @@
               "unit": "degC"
             },
             "face_velocity_m_s": {
-              "type": "integer",
+              "type": "number",
               "unit": "m/s"
             },
             "cruise_speed_m_s": {
