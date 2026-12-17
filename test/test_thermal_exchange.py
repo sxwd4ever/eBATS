@@ -96,7 +96,7 @@ class ThermalExchangeTests(unittest.TestCase):
 
     def test_full_mission_matches_existing_simulink_reference(self):
         case = read_exchange_case(PACKAGE)
-        legacy = load_liquid_loop_case(ROOT/'data/C0010/reference/C0010R04_inputs.json')
+        legacy = load_liquid_loop_case(ROOT/'data/C0010/reference/C0024R02/C0010R04_inputs.json')
         self.assertEqual(_plain(case.config), _plain(legacy.config))
         self.assertEqual(_plain(case.outletSettings), _plain(legacy.outletSettings))
         for name in ('time', 'heat', 'speed'):
@@ -104,7 +104,7 @@ class ThermalExchangeTests(unittest.TestCase):
         result = simulate_liquid_loop(case)
         report, _ = compare_matlab(result, case.config)
         self.assertTrue(report['passed'])
-        self.assertEqual(result.schedule.switch_times_s.tolist(), [24, 1718])
+        self.assertEqual(result.schedule.switch_times_s.tolist(), [22, 1719])
 
     def test_original_excel_integrity_and_portable_mission_copy(self):
         destination = Path(self.temp.name) / 'standalone/exchange'

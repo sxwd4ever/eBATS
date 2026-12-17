@@ -19,10 +19,10 @@ ROOT = Path(__file__).resolve().parents[1]
 class SharedConfigTests(unittest.TestCase):
     def test_scan_overrides_are_explicit_and_isolated(self):
         a = load_case(ROOT,'cases/C0003/case.json')
-        b = load_case(ROOT,'cases/C0003/case.json', {'coldplate':{'channel_width_m':.008}})
-        self.assertEqual(a.objects.coldplate.channel_width_m,.009)
-        self.assertEqual(b.objects.coldplate.channel_width_m,.008)
-        self.assertEqual(load_case(ROOT,'cases/C0003/case.json').objects.coldplate.channel_width_m,.009)
+        b = load_case(ROOT,'cases/C0003/case.json', {'coldplate':{'channel_width_m':.009}})
+        self.assertEqual(a.objects.coldplate.channel_width_m,.008)
+        self.assertEqual(b.objects.coldplate.channel_width_m,.009)
+        self.assertEqual(load_case(ROOT,'cases/C0003/case.json').objects.coldplate.channel_width_m,.008)
         self.assertNotEqual(a.signature,b.signature)
         with self.assertRaises(ValueError):
             load_case(ROOT,'cases/C0009/case.json', {'coldplate':{'channel_width_m':.008}})
@@ -30,9 +30,9 @@ class SharedConfigTests(unittest.TestCase):
             load_case(ROOT,'cases/C0003/case.json', {'coldplate':{'unknown':3}})
 
     def test_cross_case_components_and_historical_identities(self):
-        cases = [load_case(ROOT,f'cases/{name}/case.json') for name in ('C0003','C0009','C0024','C0010')]
+        cases = [load_case(ROOT,f'cases/{name}/case.json') for name in ('C0003','C0024','C0010')]
         for c in cases:
-            self.assertEqual(c.objects.coldplate.channel_width_m,.009)
+            self.assertEqual(c.objects.coldplate.channel_width_m,.008)
             self.assertEqual(c.objects.battery.mass_kg,.048)
             self.assertEqual(c.objects.evaluation.maximum_spread_K,5)
         old = load_case(ROOT,'cases/LC_G10_history/case.json')
@@ -103,8 +103,10 @@ class SharedConfigTests(unittest.TestCase):
         import B4
         B4.configure_case()
         self.assertEqual(B4.W_CHANNEL,.009)
+        B4.configure_case('cases/C0024/case.json')
+        self.assertEqual(B4.W_CHANNEL,.008)
         c=read_exchange_case(ROOT/'cases/C0024/exchange').config
-        for flow in (.02,.045,.10):
+        for flow in (.02,.045,.07,.10):
             state=np.linspace(26,34,20)
             expected,nodes=coldplate_step(state,3.,flow,25.,c)
             actual=B4.directSolver(state,3.,flow,1.)

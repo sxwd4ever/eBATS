@@ -32,8 +32,14 @@ class RadiatorDesignTests(unittest.TestCase):
         self.assertEqual(c.layers, round(c.layers))
         self.assertAlmostEqual(c.depth*1000, round(c.depth*1000), places=9)
         self.assertLessEqual(radiator_geometry(c).wetMass, 1.2*radiator_geometry(old).wetMass)
-        self.assertEqual(c.coldplate.channelWidth, .009)
-        self.assertEqual(c.liquidFlow, .045)
+        self.assertEqual(c.coldplate.channelWidth, .008)
+        self.assertEqual(c.liquidFlow, .070)
+        self.assertEqual(c.coldplate.channelLength, .410)
+        self.assertEqual(c.coldplate.numParallelChannels, 28)
+        self.assertEqual(c.faceVelocity, 1.811)
+        self.assertAlmostEqual(c.exitArea, .0013878156807042245)
+        lower = radiator_step(45, 25, c.liquidFlow, c.airFlow * 1.810 / c.faceVelocity, c)
+        self.assertLess(lower.heatW, c.designHeatW)
 
     def test_matlab_frozen_config_is_identical(self):
         path = ROOT.parent / 'eBATSC/lib/matlab/config/C0024'

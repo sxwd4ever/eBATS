@@ -4,7 +4,7 @@
   "objects": {
     "battery": "config/components/battery_INR18650_30Q.json",
     "layout": "config/components/module_20x16.json",
-    "coldplate": "config/components/coldplate_G9x3x380.json",
+    "coldplate": "config/components/coldplate_G8x3x410.json",
     "water": "config/fluids/water_25C.json",
     "boundary": "config/boundaries/standard_25C.json",
     "model": "config/models/lc20_three_wall.json",
@@ -12,7 +12,7 @@
     "stages": "config/missions/park25_stages.json",
     "air": "config/fluids/air_25C.json",
     "radiator": "config/components/radiator_C0024R01.json",
-    "system": "config/systems/liquid_loop_C0024R01.json",
+    "system": "config/systems/liquid_loop_C0024R02.json",
     "pump": "config/components/liquid_pump_concept.json",
     "radiator_model": "config/models/radiator_plate_fin.json"
   },

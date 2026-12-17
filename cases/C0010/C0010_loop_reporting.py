@@ -12,9 +12,10 @@ import numpy as np
 from scipy.io import loadmat
 from lib.BTMS_model import radiator_step
 
-PREFIX = 'C0010R04_PARK25_LC_LOOP'
+PREFIX = 'C0010R07_PARK25_LC_LOOP'
 INPUT = ROOT / 'data' / 'C0010' / 'reference' / 'C0010R04_inputs.json'
-REFERENCE = INPUT.with_name('C0010R04_MATLAB_REFERENCE.mat')
+HISTORY = INPUT.with_name('C0010R04_MATLAB_REFERENCE.mat')
+REFERENCE = HISTORY.parent / 'C0024R02' / HISTORY.name
 DATA = ROOT / 'data' / 'C0010'
 OUT = ROOT / 'out' / 'C0010'
 METRIC_NAMES = ['NextTmax_C', 'NextSpread_K', 'MixedInlet_C', 'PlateOutlet_C',
@@ -25,7 +26,8 @@ METRIC_NAMES = ['NextTmax_C', 'NextSpread_K', 'MixedInlet_C', 'PlateOutlet_C',
 
 
 def compare_matlab(result, config, mission=None):
-    reference = loadmat(REFERENCE, simplify_cells=True)['reference']
+    path = REFERENCE if config.coldplate.designRevision.startswith('C0003R07') else HISTORY
+    reference = loadmat(path, simplify_cells=True)['reference']
     assert reference['config'] == json.loads(json.dumps(config, default=vars)), 'Input configuration differs from MATLAB reference; re-export it.'
     assert np.array_equal(result.time, reference['time'])
     if mission is not None and 'mission' in reference:
@@ -61,7 +63,7 @@ def export_loop_results(result, case, make_plots=True, verify=True, runtime_s=No
     metrics = result.metrics
     dt = np.diff(result.time)
     energy = np.sum(metrics[:-1, [10, 11, 13]] * dt[:, None], axis=0)
-    summary = dict(caseRevision='C0010R04', duration_s=float(result.time[-1]), runtime_s=seconds,
+    summary = dict(caseRevision='C0010R07', duration_s=float(result.time[-1]), runtime_s=seconds,
                    maxTemperature_C=float(state[:, :20].max()),
                    maxSpread_K=float(np.ptp(state[:, :20], axis=1).max()),
                    pumpEnergy_J=float(energy[0]), fanEnergy_J=float(energy[1]),
@@ -121,8 +123,8 @@ def export_loop_results(result, case, make_plots=True, verify=True, runtime_s=No
 
 def write_report(summary):
     comparison = summary.get('comparison', {})
-    lines = ['# C0010R04 full-loop evaluation', '',
-             'Fixed-flow C0009 coldplate + nominal liquid-air radiator + two-position outlet.',
+    lines = ['# C0010R07 lumped parity full-loop evaluation', '',
+             'Fixed-flow C0003R07 coldplate + nominal liquid-air radiator + two-position outlet.',
              'The Python thermal states and outlet schedule are calculated independently.', '',
              '| Metric | Python |', '|---|---:|',
              f"| Maximum temperature (degC) | {summary['maxTemperature_C']:.9f} |",
@@ -146,7 +148,7 @@ def write_report(summary):
              f'![Comparison]({PREFIX}_COMPARE.png)',
              f'![Battery nodes]({PREFIX}_BATTERY_NODES.png)',
              f'![Node differences]({PREFIX}_NODE_ERRORS.png)']
-    (OUT / 'C0010R04_loop_validation.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    (OUT / 'C0010R07_loop_validation.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
 def plot_saved_case():

@@ -1,4 +1,4 @@
-"""C0010R06. Replay both controlled outlets over nine paired missions."""
+"""C0010R07. Replay both controlled outlets over nine paired missions."""
 from copy import deepcopy
 from pathlib import Path
 import sys
@@ -9,6 +9,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from cases.C0024.review_radiator import axial_trace
 from lib.air_outlet import AirOutlet, intervals, summarize
 from lib.config_io import load_case
 from lib.lc_loop_full import load_liquid_loop_case, simulate_liquid_loop
@@ -23,7 +24,9 @@ def compare_systems():
     folder = ROOT / 'data/C0010'
     source = pd.read_excel(folder / 'C0010R02_PARK25_ACLC_INTG_1D_EVAL.xlsx', sheet_name='Heat_generation')
     previous = pd.read_csv(folder / 'C0010R05_AC_LC_components.csv')
-    design = AirOutlet(objects, base, module.velocity_m_s, module.gap_m, module.inlet_temperature_C)
+    candidates = pd.read_excel(ROOT / 'data/C0004/C0004R06_gap_MOO.xlsx', sheet_name='Seven gaps')
+    gap = candidates.loc[candidates['rank'].eq(1), 's_gap_mm'].item() / 1000
+    design = AirOutlet(objects, base, module.velocity_m_s, gap, module.inlet_temperature_C)
     rows = []
     for pair in previous.itertuples(index=False):
         key = pair.Mission_key
@@ -40,7 +43,7 @@ def compare_systems():
             np.testing.assert_allclose(speed, base.mission.speed, atol=1e-9)
             np.testing.assert_allclose(heat, base.mission.heat[:-1], atol=1e-9)
 
-        model = AirOutlet(objects, base, module.velocity_m_s, module.gap_m, ambient, design.small_area_m2)
+        model = AirOutlet(objects, base, module.velocity_m_s, gap, ambient, design.small_area_m2)
         ac = summarize(model, model.simulate(speed[:-1], heat))
         case = deepcopy(base)
         case.config.ambientTemperature = ambient
@@ -54,7 +57,8 @@ def compare_systems():
         schedule = result.schedule
         fan_on = schedule.fan_speed_fraction[:-1] > 0
         face_area = case.config.width * case.config.height
-        lc = dict(small_m2=case.config.exitArea, large_m2=face_area, pitch_method='not_applicable',
+        peak, mean, global_spread = axial_trace(case, schedule).max(axis=0)
+        lc = dict(plate=case.config.coldplate.designRevision, small_m2=case.config.exitArea, large_m2=face_area, pitch_method='not_applicable',
                   max_fraction=schedule.fan_speed_fraction[:-1].max(),
                   max_velocity=schedule.air_mass_flow_kg_s[:-1].max() / (case.config.rhoAir * face_area),
                   pressure_residual_Pa=np.abs(metrics[:, 16]).max(),
@@ -65,7 +69,8 @@ def compare_systems():
                   fan_on_s=int(fan_on.sum()),
                   switch_s=' '.join(str(int(t)) for t in schedule.switch_times_s),
                   peak_Pa=schedule.fan_pressure_Pa[:-1].max(), peak_W=metrics[:, 11].max(),
-                  Tmax_C=metrics[:, 0].max(), spread_K=metrics[:, 1].max())
+                  Tmax_C=peak, spread_K=mean, global_spread_K=global_spread)
+        ac['gap_mm'] = gap * 1000
         ac['pump_J'] = 0.
         ac['heat_residual_J'] *= model.bank.transverse
         for system, item in [('AC', ac), ('LC', lc)]:
@@ -75,7 +80,7 @@ def compare_systems():
                              system=system, feasible=feasible, **item))
     table = pd.DataFrame(rows)
     assert len(table) == 18 and not table.duplicated(['mission', 'ambient_C', 'system']).any()
-    table.to_csv(folder / 'C0010R06_outlet.csv', index=False)
+    table.to_csv(folder / 'C0010R07_outlet.csv', index=False)
     return table
 
 

@@ -18,8 +18,8 @@ def case_input_manifest(root, profile, extra_files=()):
                  sha256=hashlib.sha256(file.read_bytes()).hexdigest() if file.is_file() else 'MISSING')
             for file in sorted(files)]
 
-def case_inputs(root, case_id):
-    c = load_case(root, f'cases/{case_id}/case.json')
+def case_inputs(root, case_id, profile="case.json"):
+    c = load_case(root, f'cases/{case_id}/{profile}')
     b = c.objects.battery
     layout = c.objects.layout
     result = dict(profile=c, settings=c.settings, input_manifest=case_input_manifest(root,c),
