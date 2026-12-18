@@ -1,6 +1,8 @@
 {
   "format_version": "1.0.0",
   "mission_id": "PARK25_1764s",
+  "duration_s": 1764,
+  "terminal_policy": "hold_last",
   "heat_source": {
     "file": "data/MD05E070207A2  data_power gen_single cell_Liu_20261217.xlsx",
     "sheet": "Sheet1",
@@ -8,8 +10,6 @@
     "unit": "W/cell",
     "sample_period_s": 1
   },
-  "duration_s": 1764,
-  "terminal_policy": "hold_last",
   "speed_profile": {
     "interpolation": "linear",
     "time_s": [

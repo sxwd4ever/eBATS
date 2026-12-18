@@ -1,0 +1,39 @@
+{
+  "format_version": "1.0.0",
+  "mission_id": "PARK25_1764s_CFD",
+  "heat_source": {
+    "file": "data/MD05E070207A2  data_power gen_single cell_Liu_20261217.xlsx",
+    "sheet": "Sheet1",
+    "column": "Qbat(W)",
+    "unit": "W/cell",
+    "sample_period_s": 1
+  },
+  "duration_s": 1764,
+  "terminal_policy": "hold_last",
+  "speed_profile": {
+    "interpolation": "linear",
+    "time_s": [
+      0,
+      12,
+      42,
+      182,
+      1402,
+      1542,
+      1572,
+      1752,
+      1764
+    ],
+    "speed_m_s": [
+      0.0,
+      0.0,
+      52.77777777777778,
+      66.94444444444444,
+      66.94444444444444,
+      52.77777777777778,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "note": "CFD-exported cell heat from A2 for C0009 and C0016 validation."
+}

@@ -4,7 +4,7 @@
   "objects": {
     "battery": "config/components/battery_INR18650_30Q.json",
     "layout": "config/components/module_20x16.json",
-    "coldplate": "config/components/coldplate_G9x3x380.json",
+    "coldplate": "config/components/coldplate_G8x3x410.json",
     "water": "config/fluids/water_25C.json",
     "boundary": "config/boundaries/standard_25C.json",
     "model": "config/models/lc20_three_wall.json",
@@ -13,7 +13,7 @@
     "pump": "config/components/liquid_pump_concept.json"
   },
   "task": {
-    "definition_file": "data/missions/PARK25_1764s.json"
+    "definition_file": "data/missions/PARK25_1764s_CFD.json"
   },
   "settings_schema": "config/schemas/c0009_settings.schema.json",
   "settings": {
@@ -30,7 +30,7 @@
     },
     "fluid_evaluation": "at_inlet",
     "initial_temperature_rule": "equal_inlet",
-    "cfd_source_file": "data/C0009/CFD_source.json"
+    "cfd_source_file": "data/C0009/CFD_cells.json"
   },
   "allowed_overrides": {
     "boundary": [

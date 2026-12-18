@@ -12,7 +12,7 @@
     "air_model": "config/models/air_module_PARK25.json"
   },
   "task": {
-    "definition_file": "data/missions/PARK25_1764s.json"
+    "definition_file": "data/missions/PARK25_1764s_CFD.json"
   },
   "settings_schema": "config/schemas/c0016_settings.schema.json",
   "settings": {

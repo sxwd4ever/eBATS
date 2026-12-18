@@ -38,16 +38,17 @@ class SharedConfigTests(unittest.TestCase):
         old = load_case(ROOT,'cases/LC_G10_history/case.json')
         self.assertEqual(old.objects.coldplate.channel_width_m,.010)
         status = cfd_status(ROOT)
-        self.assertFalse(status.aligned)
-        self.assertEqual(status.selected['width_mm'],9)
-        self.assertEqual(status.cfd_source['width_mm'],10)
+        self.assertTrue(status.aligned, status.differences)
+        self.assertEqual(status.selected['width_mm'],8)
+        self.assertEqual(status.cfd_source['duration_s'],1764)
+        self.assertTrue(status.usable)
 
     def test_case_interfaces_preserve_scan_and_air_boundaries(self):
         scan = case_inputs(ROOT,'C0003')
         selected = case_inputs(ROOT,'C0009')
         self.assertEqual(scan.LIQUID_SETTINGS['W_channel'],.008)
         self.assertEqual(scan.settings.BASELINE_CASE['m_dot_total'] if isinstance(scan.settings.BASELINE_CASE,dict) else scan.settings.BASELINE_CASE.m_dot_total,.06106836)
-        self.assertEqual(selected.LIQUID_SETTINGS['W_channel'],.009)
+        self.assertEqual(selected.LIQUID_SETTINGS['W_channel'],.008)
         np.testing.assert_array_equal(scan.settings.SCAN_VALUES.m_dot_total_list,[.045,.05,.055,.06,.065,.07])
         air = case_inputs(ROOT,'C0008')
         validation = case_inputs(ROOT,'C0016')
@@ -93,7 +94,7 @@ class SharedConfigTests(unittest.TestCase):
             profile['case_id']='TRIAL'
             write_case(root,'cases/TRIAL/case.json',profile)
             self.assertEqual(load_case(root,'cases/TRIAL/case.json').objects.coldplate.channel_width_m,.0095)
-            self.assertEqual(load_case(root,'cases/C0009/case.json').objects.coldplate.channel_width_m,.009)
+            self.assertEqual(load_case(root,'cases/C0009/case.json').objects.coldplate.channel_width_m,.008)
 
     def test_b4_selected_and_historical_backend_parameters(self):
         folder=ROOT.parent/'eBATSC/lib/python'
@@ -102,7 +103,7 @@ class SharedConfigTests(unittest.TestCase):
         sys.path.insert(0,str(folder))
         import B4
         B4.configure_case()
-        self.assertEqual(B4.W_CHANNEL,.009)
+        self.assertEqual(B4.W_CHANNEL,case_inputs(ROOT,'C0009').LIQUID_SETTINGS['W_channel'])
         B4.configure_case('cases/C0024/case.json')
         self.assertEqual(B4.W_CHANNEL,.008)
         c=read_exchange_case(ROOT/'cases/C0024/exchange').config

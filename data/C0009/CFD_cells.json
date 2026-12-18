@@ -1,0 +1,19 @@
+{
+  "duration_s": 1764,
+  "initial_C": 25,
+  "provenance": "Reports from 8bc4d42 for cells 3 and 79. On 2026-12-18 the project owner confirmed with the CFD analyst that the setup matches the C0009 Python reference case.",
+  "width_mm": 8,
+  "height_mm": 3,
+  "length_mm": 410,
+  "channels": 28,
+  "flow_kg_s": 0.07,
+  "inlet_C": 25,
+  "tim_thickness_m": 0.00051,
+  "tim_conductivity_W_m_K": 3.2,
+  "file_sha256": {
+    "bat3max-rfile.out": "d7dfbee84402d3207414164e096323135e0a6730096eb5bc9670e9dff04e8d3e",
+    "bat3min-rfile.out": "a04216e7def4214b029c9b9a3fb5ccfc87b60f8d93ed4e8c1afccd90575ca120",
+    "bat79max-rfile.out": "313bc9a8147a1ab393580cc63c02e0567af1ce74fea1ded0f5fed76ae32bcd64",
+    "bat79min-rfile.out": "74216979ac0e0a472ec5c6c186210f8acf81969023ff06a3bde20edd2543b5cd"
+  }
+}
