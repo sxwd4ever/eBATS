@@ -20,18 +20,20 @@
       1402,
       1542,
       1572,
+      1752,
       1764
     ],
     "speed_m_s": [
-      0,
-      0,
+      0.0,
+      0.0,
       52.77777777777778,
       66.94444444444444,
       66.94444444444444,
       52.77777777777778,
-      0,
-      0
+      0.0,
+      0.0,
+      0.0
     ]
   },
-  "note": "Single-cell heat from the 2026-12-17 Excel file, sampled every 1 s. Stage times follow PARK25_1764s_udf.c. The speed profile uses the same stage speeds as the 1920 s replay with the updated times."
+  "note": "Park 2025 Fig. 10(a) digitized stage demand. CP stage mean current, 3 Ah. See Stages sheet."
 }

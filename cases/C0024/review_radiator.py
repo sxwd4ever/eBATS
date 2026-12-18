@@ -113,7 +113,7 @@ def review_supply():
     c = case.config
     mission = case.mission
     b = c.coldplate
-    scan = ROOT/'data/C0003/C0003R07_geometry.xlsx'
+    scan = ROOT/'data/C0003/C0003R08_geometry.xlsx'
     stage = pd.read_excel(scan, sheet_name='G25x28x70')
     assert stage.loc[stage['rank'].eq(1), 'design'].item() == 'G8x3x410'
     np.testing.assert_allclose([c.liquidFlow, b.numParallelChannels, b.channelWidth,
@@ -129,10 +129,14 @@ def review_supply():
         z = radiator_step(c.designHotInlet, c.ambientTemperature, c.liquidFlow, factor*v, c)
         return z.heatW - c.designHeatW
 
+    sizing = load_case(ROOT, 'cases/C0024/case.json').settings.sizing
+    load = mission.heat[:-1].max()*b.numSegments*b.transverseCells
+    np.testing.assert_allclose(c.designHeatW, load*(1+sizing.heat_margin_fraction))
     threshold = brentq(margin, 1.5, 2.1)
+    np.testing.assert_allclose(c.faceVelocity, np.ceil(1000*threshold)/1000)
     print('Minimum speed', threshold, 'target W', c.designHeatW)
     rows = []
-    for v in [1.8, np.ceil(1000*threshold)/1000, 1.82, 1.85, 1.90, 2.0]:
+    for v in [1.811, 1.90, 1.95, np.ceil(1000*threshold)/1000, 2.0]:
         c.faceVelocity = v
         c.airFlow = factor*v
         z = radiator_step(c.designHotInlet, c.ambientTemperature, c.liquidFlow, c.airFlow, c)
@@ -146,7 +150,7 @@ def review_supply():
         prop = dt @ s.propulsion_power_W[:-1]/1000
         pump = dt @ s.pump_power_W[:-1]/1000
         rows.append(dict(target_m_s=v, capacity_W=z.heatW, margin_W=z.heatW-c.designHeatW,
-                         core_Pa=z.airPressureDrop, cruise_m_s=speed[cruise].mean(),
+                         core_Pa=z.airPressureDrop, liquid_Pa=z.liquidPressureDrop, cruise_m_s=speed[cruise].mean(),
                          fan_kJ=fan, propulsion_kJ=prop, pump_kJ=pump, total_kJ=fan+prop+pump,
                          peak_C=peak, mean_K=mean, global_K=spread,
                          switches_s=' / '.join(map(str, s.switch_times_s))))
@@ -155,6 +159,7 @@ def review_supply():
     out = ROOT/'out/C0024'
     out.mkdir(parents=True, exist_ok=True)
     result.to_csv(out/'fixed_core_speed.csv', index=False)
+    result.to_csv(ROOT/'data/C0024/C0024R03_speed.csv', index=False)
 
 
 if __name__ == '__main__':

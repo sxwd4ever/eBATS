@@ -1,0 +1,10 @@
+{
+  "source": "Park 2025 Fig. 8, horizontal speed linear in time, no wind",
+  "range_km": 100,
+  "height_m": 457,
+  "vertical_m_s": 2.5,
+  "horizontal_kmh": [0, 0, 190, 241, 241, 190, 0, 0, 0],
+  "hover_s": 180,
+  "vertical_only_candidate_s": 12,
+  "figure10_kWh": 128
+}

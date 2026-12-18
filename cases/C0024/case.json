@@ -9,15 +9,15 @@
     "boundary": "config/boundaries/standard_25C.json",
     "model": "config/models/lc20_three_wall.json",
     "evaluation": "config/evaluation/thermal_limits_45C_5K.json",
-    "stages": "config/missions/park25_stages.json",
+    "stages": "config/missions/park25_1764s_stages.json",
     "air": "config/fluids/air_25C.json",
     "radiator": "config/components/radiator_C0024R01.json",
-    "system": "config/systems/liquid_loop_C0024R02.json",
+    "system": "config/systems/liquid_loop_C0024R03.json",
     "pump": "config/components/liquid_pump_concept.json",
     "radiator_model": "config/models/radiator_plate_fin.json"
   },
   "task": {
-    "definition_file": "data/missions/PARK25_1920s.json"
+    "definition_file": "data/missions/PARK25_1764s.json"
   },
   "settings_schema": "config/schemas/c0024_settings.schema.json",
   "settings": {

@@ -96,7 +96,7 @@ class ThermalExchangeTests(unittest.TestCase):
 
     def test_full_mission_matches_existing_simulink_reference(self):
         case = read_exchange_case(PACKAGE)
-        legacy = load_liquid_loop_case(ROOT/'data/C0010/reference/C0024R02/C0010R04_inputs.json')
+        legacy = load_liquid_loop_case(ROOT/'data/C0010/reference/C0024R03/C0010R04_inputs.json')
         self.assertEqual(_plain(case.config), _plain(legacy.config))
         self.assertEqual(_plain(case.outletSettings), _plain(legacy.outletSettings))
         for name in ('time', 'heat', 'speed'):
@@ -104,7 +104,7 @@ class ThermalExchangeTests(unittest.TestCase):
         result = simulate_liquid_loop(case)
         report, _ = compare_matlab(result, case.config)
         self.assertTrue(report['passed'])
-        self.assertEqual(result.schedule.switch_times_s.tolist(), [22, 1719])
+        self.assertEqual(result.schedule.switch_times_s.tolist(), [29, 1556])
 
     def test_original_excel_integrity_and_portable_mission_copy(self):
         destination = Path(self.temp.name) / 'standalone/exchange'
@@ -114,7 +114,7 @@ class ThermalExchangeTests(unittest.TestCase):
         shutil.rmtree(self.root)
         delivered = read_exchange_case(destination)
         np.testing.assert_array_equal(source.mission.heat, delivered.mission.heat)
-        definition = destination.parent/'data/missions/PARK25_1920s.json'
+        definition = destination.parent/'data/missions/PARK25_1764s.json'
         d = json.loads(definition.read_text())
         excel = destination.parent/d['heat_source']['file']
         with excel.open('ab') as stream:
@@ -123,10 +123,10 @@ class ThermalExchangeTests(unittest.TestCase):
             read_exchange_case(destination)
 
     def test_mission_definition_sampling_and_speed_validation(self):
-        file = self.root/'data/missions/PARK25_1920s.json'
+        file = self.root/'data/missions/PARK25_1764s.json'
         original = file.read_text()
         for mutate in (
-            lambda d: d.update(duration_s=1919),
+            lambda d: d.update(duration_s=1763),
             lambda d: d['heat_source'].update(column='missing'),
             lambda d: d['heat_source'].update(sample_period_s=0),
             lambda d: d['speed_profile']['time_s'].__setitem__(1,0),

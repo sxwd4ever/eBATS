@@ -17,8 +17,8 @@ from lib.lc_loop_full import load_liquid_loop_case
 def compare():
     folder = ROOT / 'out/C0025'
     folder.mkdir(exist_ok=True, parents=True)
-    loop = load_liquid_loop_case(ROOT / 'cases/C0024/exchange')
-    objects = load_case(ROOT, 'cases/C0004/case.json').objects
+    loop = load_liquid_loop_case(ROOT / 'cases/C0024/history_R02.json')
+    objects = load_case(ROOT, 'cases/C0004/history_R06.json').objects
     module = objects.air_module
     speed = loop.mission.speed[:-1]
     heat = loop.mission.heat[:-1]

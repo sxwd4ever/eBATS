@@ -1,10 +1,11 @@
-"""C0004R06. Apply the C0003R05 four-metric minimax to the normal-day gap sweep."""
+"""C0004R07. Apply the C0003R05 four-metric minimax to the normal-day gap sweep."""
 from pathlib import Path
 import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy.optimize import brentq
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -27,7 +28,11 @@ def score(table, limits, energy='total_kJ'):
              & (result.spread_K <= limits.maximum_spread_K + 1e-9))
     values = result.loc[valid, columns].to_numpy(float)
     if not len(values):
-        raise ValueError('No feasible gap')
+        result['feasible'] = valid
+        result['pareto'] = False
+        for key in ['J','rank','worst'] + ['z_' + name for name in NAMES]:
+            result[key] = np.nan
+        return result
     front = nondominated_mask(values)
     span = np.ptp(values, axis=0)
     span[span == 0] = 1
@@ -49,7 +54,7 @@ def evaluate():
     v = bank.velocity_m_s
     temp = bank.inlet_temperature_C
     assert (v, temp) == (1.5, 25)
-    source = pd.read_excel(DATA / 'C0004R05_all.xlsx')
+    source = pd.read_excel(DATA / 'C0004R07_all.xlsx')
     coarse = source.loc[(source.V_air_m_s == v) & (source.T_air_in_C == temp)]
     catalogue = score(coarse, limits)
     points = np.arange(200, 701) / 100
@@ -58,8 +63,35 @@ def evaluate():
     np.testing.assert_allclose(dense.loc[catalogue.index, FIELDS], catalogue[FIELDS], rtol=1e-10)
     for table, raw in [(catalogue, coarse), (dense, fine)]:
         table['J_fan_only'] = score(raw, limits, 'fan_kJ').J
-    with pd.ExcelWriter(DATA / 'C0004R06_gap_MOO.xlsx', engine='openpyxl') as writer:
-        for title, frame in [('Seven gaps', catalogue), ('Step 0.01 mm', dense)]:
+    # One additional velocity step, evaluated separately from the nominal design.
+    velocity = 2.25
+    extension = score(sweep(profile, catalogue.index, [velocity], [temp]), limits)
+    extended_dense = score(sweep(profile, points, [velocity], [temp]), limits)
+    np.testing.assert_allclose(extended_dense.loc[catalogue.index, FIELDS], extension[FIELDS], rtol=1e-10)
+    thresholds = []
+    for gap in catalogue.index:
+        def sample(speed):
+            return sweep(profile, [gap], [speed], [temp]).iloc[0]
+
+        try:
+            speed = brentq(lambda v: sample(v).Tmax_C - limits.maximum_temperature_C,
+                           2, 2.35 if gap == 2 else 2.5, xtol=1e-6)
+            row = sample(np.ceil(speed * 1000) / 1000).to_dict()
+            row['threshold_m_s'] = speed
+            thresholds.append(row)
+        except ValueError as exc:
+            if 'No matched small outlet' not in str(exc):
+                raise
+            thresholds.append(dict(s_gap_mm=gap, status='No matched outlet at upper bracket'))
+    required = pd.DataFrame(thresholds)
+    print(extension[FIELDS + ['rank','J']])
+    print(required[['s_gap_mm','V_air_m_s','Tmax_C','total_kJ']])
+    with pd.ExcelWriter(DATA / 'C0004R07_gap_MOO.xlsx', engine='openpyxl') as writer:
+        required.to_excel(writer, sheet_name='Minimum velocity', index=False)
+        for title, frame in [('Seven gaps', catalogue), ('Step 0.01 mm', dense), ('2.25 m_s', extension),
+                             ('2.25 dense', extended_dense)]:
+            if 'J_fan_only' not in frame:
+                frame['J_fan_only'] = score(frame.reset_index(), limits, 'fan_kJ').J
             first = FIELDS + ['J', 'rank', 'worst', 'z_Mass', 'z_Energy', 'z_Peak', 'z_Spread', 'J_fan_only']
             ordered = frame[first + [key for key in frame if key not in first]]
             ordered.to_excel(writer, sheet_name=title, freeze_panes=(1, 1))
@@ -75,6 +107,20 @@ def evaluate():
 
 def plot(catalogue, dense):
     fig, (ax, detail) = plt.subplots(1, 2, figsize=(11, 4.6), width_ratios=[1.6, 1], layout='constrained')
+    (ROOT / 'out/C0004').mkdir(parents=True, exist_ok=True)
+    if not dense.feasible.any():
+        ax.plot(dense.index, dense.Tmax_C)
+        ax.axhline(45, color='firebrick', ls='--')
+        ax.set(xlabel='Cell gap (mm)', ylabel='Peak (°C)', title='25 °C, 1.5 m/s   |   No feasible gap')
+        extra = pd.read_excel(DATA / 'C0004R07_gap_MOO.xlsx', sheet_name='2.25 m_s')
+        fine = pd.read_excel(DATA / 'C0004R07_gap_MOO.xlsx', sheet_name='2.25 dense')
+        detail.plot(fine.s_gap_mm, fine.J, label='0.01 mm grid')
+        detail.scatter(extra.s_gap_mm, extra.J, label='Discrete grid', color='firebrick')
+        detail.legend()
+        detail.set(xlabel='Cell gap (mm)', ylabel='Worst penalty J', title='25 °C, 2.25 m/s   |   Feasible gaps')
+        fig.savefig(ROOT / 'out/C0004/C0004R07_minimax.png', dpi=190)
+        plt.close(fig)
+        return
     best = dense.J.idxmin()
     for name, color, style in zip(NAMES, ['#04776b', '#b56220', '#295eaa', '#813b89'], ['-', '-', '-', '--']):
         ax.plot(dense.index, dense['z_' + name], style, lw=1.8, color=color, label=name)
@@ -94,7 +140,7 @@ def plot(catalogue, dense):
         panel.grid(alpha=.2)
     folder = ROOT / 'out/C0004'
     folder.mkdir(parents=True, exist_ok=True)
-    fig.savefig(folder / 'C0004R06_minimax.png', dpi=190)
+    fig.savefig(folder / 'C0004R07_minimax.png', dpi=190)
     plt.close(fig)
 
 

@@ -662,15 +662,15 @@ def plot_representatives(group, number, file, show=False):
         ax.axvline(5.5, color='white', lw=3)
         fig.text(.04,.91,'Stage 2    /    Selected geometries at G25x28x70', size=16, weight='bold', color='#19304a')
         fig.text(.04,.05,'Darker = lower within each column across 100 designs.   Bold = minimum.   Only the first four columns enter J.', color='#485c74')
-        fig.savefig(file.with_name('C0003R07_metrics.png'), dpi=180)
+        fig.savefig(file.with_name(file.stem.split('_')[0] + '_metrics.png'), dpi=180)
         if show:
             plt.show()
         plt.close(fig)
     return data.dropna(subset=['role'])
 
 
-def review_r07(show=False):
-    book = ROOT / 'data/C0003/C0003R07_geometry.xlsx'
+def review_r07(show=False, revision="C0003R07"):
+    book = ROOT / f'data/C0003/{revision}_geometry.xlsx'
     tables = pd.read_excel(book, sheet_name=None, index_col=0)
     output = ROOT / 'out/C0003'
     output.mkdir(exist_ok=True, parents=True)
@@ -678,12 +678,13 @@ def review_r07(show=False):
     group = first[first.inlet_C.eq(25)]
     selected = group.loc[group['rank'].eq(1)].index.item()
     for number, group in enumerate([group, tables[selected]], start=1):
-        points = plot_representatives(group, number, output / f'C0003R07_stage{number}.png', show=show)
-        points.to_csv(output / f'C0003R07_stage{number}.csv', encoding='utf-8-sig')
+        points = plot_representatives(group, number, output / f'{revision}_stage{number}.png', show=show)
+        points.to_csv(output / f'{revision}_stage{number}.csv', encoding='utf-8-sig')
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--r08', action='store_true')
     parser.add_argument('--r07', action='store_true', help='Plot R07 single-objective and compromise designs')
     parser.add_argument('--input', type=Path)
     parser.add_argument('--output', type=Path)
@@ -691,6 +692,8 @@ def main():
     parser.add_argument('--spread-limit', type=float, default=None)
     parser.add_argument('--no-plots', action='store_true')
     args = parser.parse_args()
+    if args.r08:
+        return review_r07(revision='C0003R08')
     if args.r07:
         return review_r07()
     _, metadata = run_analysis(args.input, args.output, args.temperature_limit,
