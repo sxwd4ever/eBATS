@@ -14,7 +14,7 @@ from lib.config_io import load_case
 
 
 def update_energy():
-    profile = load_case(ROOT, 'cases/C0004/case.json')
+    profile = load_case(ROOT, 'cases/C0004/history_R06.json')
     objects = profile.objects
     module = objects.air_module
     if not np.allclose([module.velocity_m_s, module.gap_m], [1.5, 0.002]):

@@ -1,4 +1,4 @@
-"""C0004R05. Unfiltered two-position outlet sweep with a direct 1.25 pitch case."""
+"""C0004R07. Unfiltered two-position outlet sweep with a direct 1.25 pitch case."""
 from itertools import product
 from math import sqrt
 from pathlib import Path
@@ -36,7 +36,7 @@ def export(table, path):
 
 
 def sweep(profile, gaps, velocities, temperatures):
-    loop = load_liquid_loop_case(ROOT / 'cases/C0024/exchange')
+    loop = load_liquid_loop_case(ROOT / 'cases/C0024/case.json')
     objects = profile.objects
     module = objects.air_module
     diameter = objects.battery.diameter_m
@@ -66,7 +66,7 @@ def scan():
     diameter = profile.objects.battery.diameter_m
     gaps = sorted(set(settings.s_gap_mm_list) | {round(250 * diameter, 9)})
     table = sweep(profile, gaps, settings.V_air_list, settings.T_air_list)
-    export(table, ROOT / 'data/C0004/C0004R05_all.xlsx')
+    export(table, ROOT / 'data/C0004/C0004R07_all.xlsx')
     return table
 
 

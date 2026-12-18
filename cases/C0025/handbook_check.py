@@ -30,7 +30,7 @@ def compare_curves(points):
 
 
 def evaluate_reference():
-    profile = load_case(ROOT, 'cases/C0004/case.json')
+    profile = load_case(ROOT, 'cases/C0004/history_R06.json')
     validation = load_case(ROOT, 'cases/C0016/case.json')
     objects = validation.objects
     geometry = objects.air_module

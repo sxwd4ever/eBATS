@@ -1,18 +1,18 @@
 {
   "schema_version": "3.0.0",
-  "design_id": "C0024R02",
+  "design_id": "C0024R03",
   "sha256": {
     "thermal_case.schema.json": "50b8d7956b5aa36c0f90743f6203b36ee361572012ad5f467856693015e0583c",
-    "thermal_case.json": "09026f4cfb5f64700b217b4de17d05001ccf929871de918d53cc725698d1621f"
+    "thermal_case.json": "d0af7b4a61aba2e19ade38962122cb78b6a01f229d30b362ad1079052c753784"
   },
   "inputs": [
     {
       "file": "cases/C0003/case.json",
-      "sha256": "93fd9e4b4b79c36e1f6359df9aca260196320f00d8f96b013ad34df03c6a33b4"
+      "sha256": "baf1eb57a486702b9700063cd840ef8f6c3bdd3f37802cd0f41dda5de80eb005"
     },
     {
       "file": "cases/C0004/case.json",
-      "sha256": "5c3df811049154de445da2e27b26e76a77c33edcd6007a877c62376404123902"
+      "sha256": "dc28b34a954b517a5d5aa838d80880ae305ea73de47f3e75e79da90b23694ba9"
     },
     {
       "file": "cases/C0008/case.json",
@@ -24,7 +24,7 @@
     },
     {
       "file": "cases/C0010/case.json",
-      "sha256": "21318288d5c00aaa0346e6c51b437dbc8f65a18380c31d40bbccaaa0e30f8952"
+      "sha256": "623f05a8ecbdea87616bce08b0c5e1c888c2e817181d518c6aad18e019b52d41"
     },
     {
       "file": "cases/C0010/history_R02.json",
@@ -36,7 +36,7 @@
     },
     {
       "file": "cases/C0024/case.json",
-      "sha256": "c4488cb956c90fad4cb365285ac027dd13e13f8edb601978928ef04eac819a4e"
+      "sha256": "0243b4f6b7c71ad8f9e9298177110990a728b4b9a5972a5a053e5ff5e82ccc61"
     },
     {
       "file": "cases/C0024/reference_design.json",
@@ -49,6 +49,10 @@
     {
       "file": "config/boundaries/standard_25C.json",
       "sha256": "04bcf22d1654332070f15659f8cbb52405023f3669102ee230ef4862925445e2"
+    },
+    {
+      "file": "config/components/air_module_C0004R07.json",
+      "sha256": "356746356d09266d4d984bf9ecf8a03ad189926e49112668f04bd0af99397518"
     },
     {
       "file": "config/components/air_module_PARK25_validation.json",
@@ -101,6 +105,10 @@
     {
       "file": "config/fluids/water_25C.json",
       "sha256": "f784a967614b4a18291fa4d038debbc50ae4969ca8a977805bf010449f778474"
+    },
+    {
+      "file": "config/missions/park25_1764s_stages.json",
+      "sha256": "11a34a263b501bb4a9b643e8649d095c75ddc02b9fedffdbc3317110c79d7e80"
     },
     {
       "file": "config/missions/park25_stages.json",
@@ -227,12 +235,20 @@
       "sha256": "cd021291dd25dd5291da2abaa0443e851a5e90a2152da050c465d22de91fcd2c"
     },
     {
-      "file": "config/systems/liquid_loop_C0024R02.json",
-      "sha256": "47ef3bb58c17cb9f5a1483bb77671d7fdd0927d41d7805953dfec7da25193547"
+      "file": "config/systems/liquid_loop_C0024R03.json",
+      "sha256": "fec61e00f94faa25e0e348944b6325b81615c3082cdccffaf370f23b35cef0ad"
     },
     {
       "file": "data/MD05E070207A1  data_power gen_single cell_Liu_20260421.xlsx",
       "sha256": "fce495285b46ca7e2d775152769400ffda086db6409a4f6cb75ad7c3a7ea4d79"
+    },
+    {
+      "file": "data/missions/PARK25_1764s.json",
+      "sha256": "708767a64cb69d2be741aacfd02a21b45b0c245919c2ad8671e443b3cadb261d"
+    },
+    {
+      "file": "data/missions/PARK25_1764s.xlsx",
+      "sha256": "fd0741b7f019629b866398fc13e305ada6ee4c50546356e7b860da3c633567ae"
     },
     {
       "file": "data/missions/PARK25_1920s.json",

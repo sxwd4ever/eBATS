@@ -33,7 +33,7 @@ def overview(table, gaps, metric, filename):
                             height_ratios=[2.15, 1, 1], hspace=.52, wspace=.39)
     energy_name = 'Combined energy' if metric == 'total_kJ' else 'Fan energy'
     fig.text(.065, .953, 'Air-cooled module    /    Two-position outlet', fontsize=19, weight='bold', color=INK)
-    fig.text(.065, .918, '1920 s mission    •    All simulated points shown in each slice    •    No thermal screening',
+    fig.text(.065, .918, '1764 s mission    •    All simulated points shown in each slice    •    No thermal screening',
              fontsize=11, color='#47657b')
     fig.legend([Line2D([], [], color=INK), Line2D([], [], color='#742752', ls='--')],
                ['Peak spread (K)', energy_name + ' (kJ)'], loc='upper right', bbox_to_anchor=(.94,.963),
@@ -110,7 +110,7 @@ def overview(table, gaps, metric, filename):
 
 
 def atlas(table):
-    with PdfPages(OUT / 'C0004R05_maps.pdf') as pdf:
+    with PdfPages(OUT / 'C0004R07_maps.pdf') as pdf:
         for gap, group in table.groupby('s_gap_mm'):
             fig, axes = plt.subplots(2, 3, figsize=(15, 8.3))
             fig.subplots_adjust(top=.82, bottom=.11, left=.065, right=.98, hspace=.35, wspace=.24)
@@ -134,15 +134,15 @@ def atlas(table):
                     ax.set_xlabel('Inlet temperature (°C)')
             pdf.savefig(fig)
             if gap == 4.5:
-                fig.savefig(OUT / 'C0004R05_4p5.png', dpi=175)
+                fig.savefig(OUT / 'C0004R07_4p5.png', dpi=175)
             plt.close(fig)
 
 
 def plot_all():
     OUT.mkdir(parents=True, exist_ok=True)
-    table = pd.read_excel(ROOT / 'data/C0004/C0004R05_all.xlsx')
-    overview(table, [4, 4.5, 5], 'total_kJ', 'C0004R05_combined')
-    overview(table, [3, 5, 7], 'fan_kJ', 'C0004R05_fan')
+    table = pd.read_excel(ROOT / 'data/C0004/C0004R07_all.xlsx')
+    overview(table, [4, 4.5, 5], 'total_kJ', 'C0004R07_combined')
+    overview(table, [3, 5, 7], 'fan_kJ', 'C0004R07_fan')
     atlas(table)
 
 

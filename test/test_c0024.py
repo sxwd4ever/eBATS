@@ -36,9 +36,9 @@ class RadiatorDesignTests(unittest.TestCase):
         self.assertEqual(c.liquidFlow, .070)
         self.assertEqual(c.coldplate.channelLength, .410)
         self.assertEqual(c.coldplate.numParallelChannels, 28)
-        self.assertEqual(c.faceVelocity, 1.811)
+        self.assertEqual(c.faceVelocity, 1.963)
         self.assertAlmostEqual(c.exitArea, .0013878156807042245)
-        lower = radiator_step(45, 25, c.liquidFlow, c.airFlow * 1.810 / c.faceVelocity, c)
+        lower = radiator_step(45, 25, c.liquidFlow, c.airFlow * 1.962 / c.faceVelocity, c)
         self.assertLess(lower.heatW, c.designHeatW)
 
     def test_matlab_frozen_config_is_identical(self):
