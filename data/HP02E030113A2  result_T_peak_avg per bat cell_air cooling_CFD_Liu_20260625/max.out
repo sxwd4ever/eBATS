@@ -1,6 +1,6 @@
 "min"
 "Time Step" "flow-time etc.."
-("Time Step" "flow-time" "min")
+("Time Step" "flow-time" "max")
 0 0 298.1499999999979
 1 1 298.2183546163799
 2 2 298.2878273412276
