@@ -2,7 +2,7 @@
   "format_version": "1.0.0",
   "mission_id": "PARK25_1764s",
   "heat_source": {
-    "file": "data/MD05E070207A1  data_power gen_single cell_Liu_20261217.xlsx",
+    "file": "data/MD05E070207A2  data_power gen_single cell_Liu_20261217.xlsx",
     "sheet": "Sheet1",
     "column": "Qbat(W)",
     "unit": "W/cell",
