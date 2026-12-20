@@ -15,7 +15,6 @@ from lib.BTMS_model import radiator_step
 PREFIX = 'C0010R04_PARK25_LC_LOOP'
 INPUT = ROOT / 'data' / 'C0010' / 'reference' / 'C0010R04_inputs.json'
 REFERENCE = INPUT.with_name('C0010R04_MATLAB_REFERENCE.mat')
-DATA = ROOT / 'data' / 'C0010'
 OUT = ROOT / 'out' / 'C0010'
 METRIC_NAMES = ['NextTmax_C', 'NextSpread_K', 'MixedInlet_C', 'PlateOutlet_C',
                 'RadiatorOutlet_C', 'AirOutlet_C', 'PlateHeat_W', 'RadiatorHeat_W',
@@ -96,21 +95,20 @@ def export_loop_results(result, case, make_plots=True, verify=True, runtime_s=No
                                             ROOT / 'cases/C0024/exchange/thermal_case.json',
                                             ROOT / 'cases/C0024/exchange/thermal_case.schema.json',
                                             ROOT / 'cases/C0024/exchange/manifest.json']}
-    DATA.mkdir(exist_ok=True)
-    OUT.mkdir(exist_ok=True)
-    np.savez_compressed(DATA / f'{PREFIX}.npz', time=result.time, states=state,
+    OUT.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(OUT / f'{PREFIX}.npz', time=result.time, states=state,
                         coolantNodes=result.coolantNodes, metrics=metrics, schedule=result.schedule.data)
-    (DATA / f'{PREFIX}_SUMMARY.json').write_text(json.dumps(summary, indent=2, allow_nan=False), encoding='utf-8')
+    (OUT / f'{PREFIX}_SUMMARY.json').write_text(json.dumps(summary, indent=2, allow_nan=False), encoding='utf-8')
     signals = np.column_stack([result.time, state, result.coolantNodes, metrics, result.schedule.data[:, [0, 1, 2, 8]]])
     columns = ['Time_s'] + [f'Battery{i+1}_C' for i in range(20)] + ['Inventory_C']
     columns += [f'Coolant{i+1}_C' for i in range(20)] + METRIC_NAMES + ['ExitArea_m2', 'AirFlow_kg_s', 'AirInlet_C', 'FanSpeedFraction']
-    np.savetxt(DATA / f'{PREFIX}_TRAJECTORY.csv', signals, delimiter=',', header=','.join(columns), comments='')
+    np.savetxt(OUT / f'{PREFIX}_TRAJECTORY.csv', signals, delimiter=',', header=','.join(columns), comments='')
     if verify:
-        np.savetxt(DATA / f'{PREFIX}_NODE_ERRORS.csv', node_errors, delimiter=',',
+        np.savetxt(OUT / f'{PREFIX}_NODE_ERRORS.csv', node_errors, delimiter=',',
                    header='Group_0battery_1coolant,Node,MaxAbsError_C,RMSE_C', comments='')
     powers = np.column_stack([metrics[:, 10] + metrics[:, 11], metrics[:, 14]])
     cumulative = np.cumsum(np.vstack([np.zeros(2), powers[:-1] * dt[:, None]]), axis=0)
-    np.savetxt(DATA / f'{PREFIX}_ENERGY.csv', np.column_stack([result.time, cumulative]),
+    np.savetxt(OUT / f'{PREFIX}_ENERGY.csv', np.column_stack([result.time, cumulative]),
                delimiter=',', header='Time_s,PumpFan_J,PumpFanPropulsion_J', comments='')
     write_report(summary)
     if make_plots:
@@ -153,12 +151,12 @@ def plot_saved_case():
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    with np.load(DATA / f'{PREFIX}.npz') as saved:
+    with np.load(OUT / f'{PREFIX}.npz') as saved:
         data = {key: saved[key] for key in saved.files}
     time = data['time']
     state = data['states']
     metrics = data['metrics']
-    status = json.loads((DATA / f'{PREFIX}_SUMMARY.json').read_text(encoding='utf-8'))
+    status = json.loads((OUT / f'{PREFIX}_SUMMARY.json').read_text(encoding='utf-8'))
     reference = loadmat(REFERENCE, simplify_cells=True)['reference'] if status['matlabVerified'] else None
     fig, axes = plt.subplots(2, 2, figsize=(12, 8), constrained_layout=True)
     axes[0, 0].plot(time, state[:, :20].max(axis=1), label='Python full loop')

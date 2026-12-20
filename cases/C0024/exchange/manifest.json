@@ -20,7 +20,7 @@
     },
     {
       "file": "cases/C0009/case.json",
-      "sha256": "75abe0526ee7d956603ebd5e69416b9ff404ba72ad44d0bb736add61a943656a"
+      "sha256": "439678d54dcdedf630d175ed78c845d873700e2157d11bb74fd77a0d6ccd75ca"
     },
     {
       "file": "cases/C0010/case.json",
@@ -32,7 +32,7 @@
     },
     {
       "file": "cases/C0016/case.json",
-      "sha256": "230541eab56a9db1ca89b24755dcaa32543fd55989c63d2154a47ceef4eb5dec"
+      "sha256": "95c1f6b0001d358d424e1d4b59041b791554a0515faa0d1b1db65bf7f0038240"
     },
     {
       "file": "cases/C0024/case.json",
@@ -99,6 +99,10 @@
       "sha256": "f784a967614b4a18291fa4d038debbc50ae4969ca8a977805bf010449f778474"
     },
     {
+      "file": "config/missions/park25_1764s_stages.json",
+      "sha256": "618712998634b152b9a117743a89528ccb242ad4f54d4e708676e31f4e6f3cd2"
+    },
+    {
       "file": "config/missions/park25_stages.json",
       "sha256": "55a73a58291849d4f5428cbaffcd9d782eb45414a064ad93ccb86d58dffafd38"
     },
@@ -144,7 +148,7 @@
     },
     {
       "file": "config/schemas/c0009_settings.schema.json",
-      "sha256": "b932356cabf505927f000a620ab66b19ee099f7f513369c6357f230550666976"
+      "sha256": "08e38a143a1b5fe1fbc80b0f1db5df7aa3fc0338c928da1fd25298b94e581db1"
     },
     {
       "file": "config/schemas/c0010_history_settings.schema.json",
@@ -229,6 +233,14 @@
     {
       "file": "data/MD05E070207A1  data_power gen_single cell_Liu_20260421.xlsx",
       "sha256": "fce495285b46ca7e2d775152769400ffda086db6409a4f6cb75ad7c3a7ea4d79"
+    },
+    {
+      "file": "data/MD05E070207A2  data_power gen_single cell_Liu_20261217.xlsx",
+      "sha256": "9df7d43ad7197ed9070d6c7aba17ddbf605ae6b3b66678905950c249b16c603b"
+    },
+    {
+      "file": "data/missions/PARK25_1764s.json",
+      "sha256": "ba1b2ec323f87db8f4d7af0be4493148db49038fbcac9ae46b753eeb0d572c84"
     },
     {
       "file": "data/missions/PARK25_1920s.json",

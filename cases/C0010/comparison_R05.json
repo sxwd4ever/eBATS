@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "C0010_R05_comparison",
+  "objects": {
+    "battery": "config/components/battery_INR18650_30Q.json",
+    "layout": "config/components/module_20x16.json",
+    "coldplate": "config/components/coldplate_G9x3x380.json",
+    "water": "config/fluids/water_25C.json",
+    "boundary": "config/boundaries/standard_25C.json",
+    "model": "config/models/lc20_three_wall.json",
+    "evaluation": "config/evaluation/thermal_limits_45C_5K.json",
+    "stages": "config/missions/park25_1764s_stages.json",
+    "pump": "config/components/liquid_pump_concept.json",
+    "air_module": "config/components/air_module_selected.json",
+    "air": "config/fluids/air_25C.json",
+    "air_model": "config/models/air_module_PARK25.json"
+  },
+  "task": {
+    "definition_file": "data/missions/PARK25_1764s.json"
+  },
+  "settings_schema": "config/schemas/c0010_history_settings.schema.json",
+  "settings": {
+    "AMBIENTS_C": [
+      20,
+      25,
+      35
+    ],
+    "SOLVER_SETTINGS": {
+      "solver_tol": 1e-06,
+      "solver_maxiter": 1000
+    },
+    "MISSIONS": {
+      "short": {
+        "distance_km": 50,
+        "cruise_s": 473,
+        "hover_s": 300,
+        "duration_s": 1137,
+        "source": "data/C0010/1137.out",
+        "source_type": "volumetric_out"
+      },
+      "baseline": {
+        "distance_km": 100,
+        "cruise_s": 1220,
+        "hover_s": 180,
+        "duration_s": 1764,
+        "source": "data/missions/PARK25_1764s.json",
+        "source_type": "shared_excel_task"
+      },
+      "long": {
+        "distance_km": 120,
+        "cruise_s": 1519,
+        "hover_s": 180,
+        "duration_s": 2063,
+        "source": "data/C0010/2063.out",
+        "source_type": "volumetric_out"
+      }
+    }
+  },
+  "allowed_overrides": {},
+  "overrides": {}
+}
