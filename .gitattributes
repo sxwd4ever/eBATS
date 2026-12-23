@@ -7,3 +7,4 @@
 /cases/**/case.json -text
 /cases/C0010/history_R02.json -text
 /cases/C0024/reference_design.json -text
+/data/C????/R??/** -text

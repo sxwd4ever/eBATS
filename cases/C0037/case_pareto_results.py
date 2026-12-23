@@ -9,7 +9,7 @@ from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
 
-from cases.C0037.equivalent_energy import OUT, ROOT
+from cases.C0037.equivalent_energy import OUT, ROOT, table_source
 from cases.C0037.fixed_radiator import evaluate
 from lib.config_io import load_case
 from lib.lc_loop_full import load_liquid_loop_case
@@ -202,7 +202,7 @@ def run():
         ('LC_stage1','C0003','operating','C0003 / 36 operating points / Three-objective minimax'),
         ('LC_stage2','C0003','geometry','C0003 / 28 channels, 70 g/s / 100 geometries / Three-objective minimax'),
         ('AC_49','C0004','air','C0004 / 49 joint designs / Three-objective minimax')]:
-        source=OUT/(name+'.csv')
+        source=table_source(name)
         data=pd.read_csv(source)
         assert len(data)=={'LC_stage1':36,'LC_stage2':100,'AC_49':49}[name]
         points=highlights(data,stage,reference,km)

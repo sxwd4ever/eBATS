@@ -1,9 +1,0 @@
-{
-  "schema_version": "1.0.0",
-  "object_type": "evaluation",
-  "object_id": "45C-5K-R01",
-  "parameters": {
-    "maximum_temperature_C": 45.0,
-    "maximum_spread_K": 5.0
-  }
-}

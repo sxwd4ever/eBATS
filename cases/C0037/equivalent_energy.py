@@ -15,6 +15,16 @@ from lib.lc_loop_full import load_liquid_loop_case
 
 OUT = ROOT/'out/C0037/equivalent_energy'
 
+ARCHIVED_TABLES = {
+    'LC_stage1': 'data/C0003/R09/output/LC_stage1.csv',
+    'LC_stage2': 'data/C0003/R09/output/LC_stage2.csv',
+    'AC_49': 'data/C0004/R08/output/AC_49.csv',
+}
+
+
+def table_source(name):
+    return ROOT / ARCHIVED_TABLES[name]
+
 
 def rank(data, km):
     old_scores = [c for c in data if c.startswith(('lambda','J','rank','z_','front','Pareto_rank','binding'))
@@ -51,15 +61,14 @@ def run(reuse_geometry=False):
     OUT.mkdir(parents=True,exist_ok=True)
     sensitivity=sensitivity_summary()
     km=sensitivity['km_kJ_kg']
-    old=ROOT/'out/C0037/fixed_radiator'
-    first=rank(pd.read_csv(old/'stage1.csv'),km)
+    first=rank(pd.read_csv(table_source('LC_stage1'), float_precision='round_trip'),km)
     selected=best(first)
     channels=int(selected.channels)
     flow=float(selected.flow_kg_s)
     base=load_liquid_loop_case(ROOT/'cases/C0024/case.json')
-    geometry=pd.read_excel(ROOT/'data/C0003/C0003R08_geometry.xlsx',sheet_name='G25x28x70').design
+    geometry=pd.read_csv(table_source('LC_stage2'), float_precision='round_trip').design
     if reuse_geometry:
-        raw=pd.read_csv(OUT/'LC_stage2.csv')
+        raw=pd.read_csv(table_source('LC_stage2'), float_precision='round_trip')
         assert raw.channels.eq(channels).all() and np.allclose(raw.flow_kg_s,flow)
         assert set(raw.design)==set(geometry)
     else:
@@ -72,13 +81,8 @@ def run(reuse_geometry=False):
     second=rank(raw,km)
     # Retain the original 49 operating conditions and thermophysical data.
     # These AC thermal responses use the archived Matched heat source.
-    air=pd.read_excel(ROOT/'data/C0004/C0004R07_all.xlsx').query('T_air_in_C==25')
-    extra=pd.read_excel(ROOT/'data/C0004/C0004R07_gap_MOO.xlsx',sheet_name='2.25 m_s')
-    air=pd.concat([air,extra],ignore_index=True)
-    air['design']=air.V_air_m_s.astype(str)+' / '+air.s_gap_mm.astype(str)
+    air=pd.read_csv(table_source('AC_49'), float_precision='round_trip')
     assert len(air)==49 and air.design.is_unique
-    air=air.rename(columns={'plate_kg':'mass_kg','Tmax_C':'peak_C','spread_K':'mean_spread_K'})
-    air['thermal_pass']=(air.peak_C<=45)&(air.mean_spread_K<=5)
     air=rank(air,km)
     tables={'LC_stage1':first,'LC_stage2':second,'AC_49':air}
     for name,frame in tables.items():
@@ -97,8 +101,7 @@ def run(reuse_geometry=False):
                 samples={name:len(frame) for name,frame in tables.items()},
                 non_dominated={name:int(frame.front3.sum()) for name,frame in tables.items()},
                 source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in
-                               [old/'stage1.csv',ROOT/'data/C0004/C0004R07_all.xlsx',
-                                ROOT/'data/C0004/C0004R07_gap_MOO.xlsx',
+                               [table_source('LC_stage1'),table_source('LC_stage2'),table_source('AC_49'),
                                 ROOT/'cases/C0037/case.json', ROOT/'cases/C0012/power_model.py',
                                 ROOT/'cases/C0037/mass_energy.py', ROOT/'data/C0012/power_source.json',
                                 ROOT/'data/missions/PARK25_1764s.xlsx', Path(__file__)]})

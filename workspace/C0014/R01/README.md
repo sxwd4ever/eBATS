@@ -9,3 +9,7 @@ Owner: Liu Mingxin；截止日期：2026-12-24。执行任务卡见 [任务卡](
 boundary_schedule.csv 按 [start_s,end_s) 逐段恒定，温度单位 °C，Fluent 如要求 K 必须加 273.15。heat_W_cell 是每个电芯功率，heat_W_m3 是按圆柱体体积换算的体积源，不能再乘模组数量。
 
 input/manifest.json 固定准备输入的来源及字节；学生不得静默改写。上游有变更时先联系 Xin，保留旧快照再重新下发。
+
+## 上游已发布
+
+上游已正式归档，见 [源发布说明](input/source_release.json)。原曲线与从正式源重新导出的文件逐字节一致，输入内容未变。原文的“待上游审核”说明反映准备时状态，现以本补充通知及任务卡末节为准。

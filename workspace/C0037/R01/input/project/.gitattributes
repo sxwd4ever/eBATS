@@ -1,9 +1,0 @@
-# Exchange hashes require byte-identical JSON across checkouts.
-# Review snapshots must survive Git checkout with their recorded byte hashes.
-/workspace/** -text
-/cases/C0024/exchange/*.json -text
-/data/missions/*.json -text
-/config/**/*.json -text
-/cases/**/case.json -text
-/cases/C0010/history_R02.json -text
-/cases/C0024/reference_design.json -text

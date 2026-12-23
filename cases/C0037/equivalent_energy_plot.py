@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from cases.C0037.equivalent_energy import OUT, ROOT
+from cases.C0037.equivalent_energy import OUT, ROOT, table_source
 
 
 def run():
@@ -12,7 +12,7 @@ def run():
             ('AC_49','Air cooling, joint speed and gap scan')]
     colors=['#c44712','#1759ac','#07836d']
     for row,(name,title) in enumerate(groups):
-        data=pd.read_csv(OUT/(name+'.csv'))
+        data=pd.read_csv(table_source(name))
         a,b=axes[row]
         dominated=data.loc[~data.front3]
         a.scatter(dominated.equivalent_kJ,dominated.peak_C,c='#c6cdd2',s=17)

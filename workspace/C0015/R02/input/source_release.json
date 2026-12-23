@@ -1,0 +1,9 @@
+{
+  "SourceResult": "HP02-C0003R09",
+  "path": "data/C0003/R09",
+  "manifest_sha256": "22572ad12b4ce736cee9321d39d7c64ff6cbe6d8e8af23f848d797237bd9b1fa",
+  "review_commit": "a981f1650ac0a6d49312e9d8d49f4ecab606a6a5",
+  "authority": "Xin explicit approval and archive instruction in conversation",
+  "prepared_input_curves_byte_identical_to_archived_source_export": true,
+  "note": "Original input specification records preparation-time pending status. This release records the now-approved source; curves and original input manifest are unchanged."
+}

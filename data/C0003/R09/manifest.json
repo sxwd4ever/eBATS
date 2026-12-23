@@ -1,0 +1,118 @@
+{
+  "ProjectID": "HP02",
+  "CaseID": "C0003",
+  "RevID": "R09",
+  "reviewer": "Xin",
+  "approval_basis": "Explicit user instruction to archive the three reviewed cases with code retained in Git",
+  "review_commit": "a981f1650ac0a6d49312e9d8d49f4ecab606a6a5",
+  "archived_at": "2026-12-23T11:51:04.108616+08:00",
+  "files": {
+    "configuration/resolved_cases.json": {
+      "bytes": 27944,
+      "sha256": "31678870e2e95a7e5b22125f1748cd9c463ab801a29bd0267f97d763e3aec4bf"
+    },
+    "environment.json": {
+      "bytes": 349,
+      "sha256": "f8a9d28130b9b1973f741ce615db77ad787f333ae3ea9c8ba3eb92e48c920a8c"
+    },
+    "output/equivalent_energy_geometry.pdf": {
+      "bytes": 35578,
+      "sha256": "4302df6bd105614ba8c87fe403338da1b84c3dcdb861756669bbff5cb4aab4a4",
+      "reviewed_source": "workspace/C0003/R09/output/equivalent_energy_geometry.pdf"
+    },
+    "output/equivalent_energy_geometry.png": {
+      "bytes": 673440,
+      "sha256": "cc25eb8ce09438ab4140f9806609f3310934ddd317205bc0e9831762e434f3ba",
+      "reviewed_source": "workspace/C0003/R09/output/equivalent_energy_geometry.png"
+    },
+    "output/equivalent_energy_geometry.xlsx": {
+      "bytes": 31580,
+      "sha256": "774910c25a48dca12395dc6b15d0887ad04740b4736b3fca6f085e0b48e01977",
+      "reviewed_source": "workspace/C0003/R09/output/equivalent_energy_geometry.xlsx"
+    },
+    "output/equivalent_energy_geometry_groups.csv": {
+      "bytes": 6857,
+      "sha256": "8559cc8e4f9819662916fa0c09f50143d6d7055a2e6505b6d835ad7377397b7c",
+      "reviewed_source": "workspace/C0003/R09/output/equivalent_energy_geometry_groups.csv"
+    },
+    "output/equivalent_energy_geometry_highlights.csv": {
+      "bytes": 2368,
+      "sha256": "7a3e46f0ccc2c5a3097e83155d66a2d1e21daf841639ebc12f2589c1b0ba0ce0",
+      "reviewed_source": "workspace/C0003/R09/output/equivalent_energy_geometry_highlights.csv"
+    },
+    "output/equivalent_energy_operating.pdf": {
+      "bytes": 29052,
+      "sha256": "ce5fa99394a9891a5f088596436f298b11311684b5032490f05c8600ff2e056f",
+      "reviewed_source": "workspace/C0003/R09/output/equivalent_energy_operating.pdf"
+    },
+    "output/equivalent_energy_operating.png": {
+      "bytes": 404091,
+      "sha256": "032e4cd4bc2511915cba266c1352c7298d04e6daff1c2d515eaf84dd5d16f221",
+      "reviewed_source": "workspace/C0003/R09/output/equivalent_energy_operating.png"
+    },
+    "output/equivalent_energy_operating.xlsx": {
+      "bytes": 15968,
+      "sha256": "2b8678e485922efff328394b327aea9cdb535b415da4c9b9a235a00f06a5a29a",
+      "reviewed_source": "workspace/C0003/R09/output/equivalent_energy_operating.xlsx"
+    },
+    "output/equivalent_energy_operating_groups.csv": {
+      "bytes": 2652,
+      "sha256": "dd6f327ac6caf5a5fb06ffb06a7e5d3c685adaf9c0c341e8f63ebd2d57b9b643",
+      "reviewed_source": "workspace/C0003/R09/output/equivalent_energy_operating_groups.csv"
+    },
+    "output/equivalent_energy_operating_highlights.csv": {
+      "bytes": 2399,
+      "sha256": "3785383fc5067781e4e96b5ccdb3f733b7925c081b41c906b5df64358e1421f4",
+      "reviewed_source": "workspace/C0003/R09/output/equivalent_energy_operating_highlights.csv"
+    },
+    "output/equivalent_energy_plot_sources.json": {
+      "bytes": 2657,
+      "sha256": "f4d66e1bd083b56b11d1f1f1a1988b946c6de86c982f32130e220c8aab08274b",
+      "reviewed_source": "workspace/C0003/R09/output/equivalent_energy_plot_sources.json"
+    },
+    "output/LC_stage1.csv": {
+      "bytes": 15828,
+      "sha256": "d3c27c0ed13830f54d7dcc6babc44ac9b37a5cc4610301f234425d932b70d47c",
+      "reviewed_source": "workspace/C0003/R09/output/LC_stage1.csv"
+    },
+    "output/LC_stage2.csv": {
+      "bytes": 43175,
+      "sha256": "41bbf0c7618039341e5a3db2914cef07f168f21e47a06e7ba3bfc1f48c076ec8",
+      "reviewed_source": "workspace/C0003/R09/output/LC_stage2.csv"
+    },
+    "README.md": {
+      "bytes": 2533,
+      "sha256": "f0020dbe2379c84b3669484b173eda245938ffb8be221f962af427b8eea65807"
+    },
+    "source_inputs.json": {
+      "bytes": 18129,
+      "sha256": "93cd8fa3f19738ce519a2cc52e3e94fc402f346eaf20f4c88e175ad31e4eb3ee"
+    },
+    "validation.json": {
+      "bytes": 1058,
+      "sha256": "24f37f2b7e61f89fd545f7c22db21a501344f669948a5be55b66a533572a8004"
+    },
+    "verification.json": {
+      "bytes": 465,
+      "sha256": "3c55b4b6245ff41e1ee046a532f46b64f82e9c1c9cab68095787bd902bbcbd2b"
+    }
+  },
+  "expected_choices": {
+    "LC_stage1": {
+      "design": "G8x3x380",
+      "channels": 28,
+      "flow_kg_s": 0.07
+    },
+    "LC_stage2": {
+      "design": "G8x3x400",
+      "channels": 28,
+      "flow_kg_s": 0.07
+    },
+    "AC_49": {
+      "design": "2.0 / 6.0",
+      "V_air_m_s": 2.0,
+      "s_gap_mm": 6.0
+    }
+  },
+  "expected_km_kJ_kg": 126.36930625392121
+}

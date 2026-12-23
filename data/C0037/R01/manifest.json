@@ -1,0 +1,88 @@
+{
+  "ProjectID": "HP02",
+  "CaseID": "C0037",
+  "RevID": "R01",
+  "reviewer": "Xin",
+  "approval_basis": "Explicit user instruction to archive the three reviewed cases with code retained in Git",
+  "review_commit": "a981f1650ac0a6d49312e9d8d49f4ecab606a6a5",
+  "archived_at": "2026-12-23T11:51:04.226891+08:00",
+  "files": {
+    "configuration/resolved_cases.json": {
+      "bytes": 27944,
+      "sha256": "31678870e2e95a7e5b22125f1748cd9c463ab801a29bd0267f97d763e3aec4bf"
+    },
+    "environment.json": {
+      "bytes": 349,
+      "sha256": "f8a9d28130b9b1973f741ce615db77ad787f333ae3ea9c8ba3eb92e48c920a8c"
+    },
+    "output/C0037_power_validation.png": {
+      "bytes": 99222,
+      "sha256": "db6fdbf7d597379096654e186420e7d7c256afe4574a9d5a9c65914c40ff029c",
+      "reviewed_source": "workspace/C0037/R01/output/C0037_power_validation.png"
+    },
+    "output/equivalent_energy_summary.json": {
+      "bytes": 6186,
+      "sha256": "21cecfa5eb326cdd16d7ff4ae1d12f0fc34a50aacb7ba7e912838f9f43bbac4a",
+      "reviewed_source": "workspace/C0037/R01/output/equivalent_energy_summary.json"
+    },
+    "output/mass_sensitivity_summary.json": {
+      "bytes": 2286,
+      "sha256": "57c6917d67477fa1ac250c4821cf4529dd47da28355c2ed66e93a6bc738aa23a",
+      "reviewed_source": "workspace/C0037/R01/output/mass_sensitivity_summary.json"
+    },
+    "output/power_validation.pdf": {
+      "bytes": 19829,
+      "sha256": "295b37c5a437ee431665d996549a51941a50799a329b3d26e77ede337fc78442",
+      "reviewed_source": "workspace/C0037/R01/output/power_validation.pdf"
+    },
+    "output/power_validation.xlsx": {
+      "bytes": 7016,
+      "sha256": "daccbf78ffebd884b6e52c87b3787ff485bc00ad08a4ab195d4d19cafc05431c",
+      "reviewed_source": "workspace/C0037/R01/output/power_validation.xlsx"
+    },
+    "output/ranking.xlsx": {
+      "bytes": 58278,
+      "sha256": "2b62aaf560a6283031504931de2782eee174e5af649c518e1a135f17d39e5a9b",
+      "reviewed_source": "workspace/C0037/R01/output/ranking.xlsx"
+    },
+    "output/sensitivity.xlsx": {
+      "bytes": 306947,
+      "sha256": "9892e56f99f5c7ad9b6af00c6d3eff6bc60325bd0aea1f51c5b25cc4d759a89f",
+      "reviewed_source": "workspace/C0037/R01/output/sensitivity.xlsx"
+    },
+    "README.md": {
+      "bytes": 2533,
+      "sha256": "1ae24e77d44f73fbb0fadb8f6d5f2e8e18ffaa70a703d50f5506e68ed76e30fd"
+    },
+    "source_inputs.json": {
+      "bytes": 18129,
+      "sha256": "7d7c4ac4a66c4e30bddb5df1ed3878bb7e2bc6fe7aededc2b92a6eada6a38dd5"
+    },
+    "validation.json": {
+      "bytes": 1058,
+      "sha256": "24f37f2b7e61f89fd545f7c22db21a501344f669948a5be55b66a533572a8004"
+    },
+    "verification.json": {
+      "bytes": 465,
+      "sha256": "587ed1044981ff68e2b8edc3372dfb3c1dcd8fbf352a5ab348e526592950912a"
+    }
+  },
+  "expected_choices": {
+    "LC_stage1": {
+      "design": "G8x3x380",
+      "channels": 28,
+      "flow_kg_s": 0.07
+    },
+    "LC_stage2": {
+      "design": "G8x3x400",
+      "channels": 28,
+      "flow_kg_s": 0.07
+    },
+    "AC_49": {
+      "design": "2.0 / 6.0",
+      "V_air_m_s": 2.0,
+      "s_gap_mm": 6.0
+    }
+  },
+  "expected_km_kJ_kg": 126.36930625392121
+}

@@ -43,3 +43,11 @@ cases 内已识别的 notebook 结果写入已改到 out，移除了向 data 自
 C0024 当前任务入口为 `data/missions/PARK25_1764s.json`，原始采样保留在 Excel。`cases/C0024/exchange/` 为受控发布接口，其 schema、SHA-256 清单及 Git `-text` 属性保留。只有明确授权发布或同步时才更新接口及 eBATSC；本次目录整理没有执行同步。
 
 目录变更的范围和检查记录见[目录整理说明](doc/shared/目录整理说明_20261222.md)。
+
+## 已审核结果
+
+- [C0003R09 液冷三目标优选](data/C0003/R09/README.md)
+- [C0004R08 空冷三目标优选](data/C0004/R08/README.md)
+- [C0037R01 质量敏感度与等效能耗方法](data/C0037/R01/README.md)
+
+程序默认从上述确定版本读取，试算只写 out；源码及完整审核快照由 Git a981f165 固定，归档不重复保存工程源码。

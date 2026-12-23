@@ -1,0 +1,320 @@
+{
+  "code_commit": "a981f1650ac0a6d49312e9d8d49f4ecab606a6a5",
+  "inputs": {
+    "cases/C0003/case.json": {
+      "sha256": "baf1eb57a486702b9700063cd840ef8f6c3bdd3f37802cd0f41dda5de80eb005",
+      "git_path": "cases/C0003/case.json"
+    },
+    "cases/C0004/case.json": {
+      "sha256": "dc28b34a954b517a5d5aa838d80880ae305ea73de47f3e75e79da90b23694ba9",
+      "git_path": "cases/C0004/case.json"
+    },
+    "cases/C0008/case.json": {
+      "sha256": "a82186b7475f36f2a2b7d4225c7c8d1c894b094b867dcfe28665d9704b2140b6",
+      "git_path": "cases/C0008/case.json"
+    },
+    "cases/C0009/case.json": {
+      "sha256": "d1cea52fef867e7b990adaebb89ca28224b8114734a51ef1e286d154af56f811",
+      "git_path": "cases/C0009/case.json"
+    },
+    "cases/C0010/case.json": {
+      "sha256": "623f05a8ecbdea87616bce08b0c5e1c888c2e817181d518c6aad18e019b52d41",
+      "git_path": "cases/C0010/case.json"
+    },
+    "cases/C0016/case.json": {
+      "sha256": "2ae8b91362fdde11369ef28143d4b130a5642a4202f7bbb35684006c5d8a9b44",
+      "git_path": "cases/C0016/case.json"
+    },
+    "cases/C0024/case.json": {
+      "sha256": "0243b4f6b7c71ad8f9e9298177110990a728b4b9a5972a5a053e5ff5e82ccc61",
+      "git_path": "cases/C0024/case.json"
+    },
+    "cases/C0037/case.json": {
+      "sha256": "fe5ceea18c36a70eaca5fca6752e1f358ba7acd2757d0110bac77b9048409362",
+      "git_path": "cases/C0037/case.json"
+    },
+    "cases/LC_G10_history/case.json": {
+      "sha256": "0540d82e64c8e0e980b24af1adae791537c986b7faeb673aa31c8231338cec26",
+      "git_path": "cases/LC_G10_history/case.json"
+    },
+    "config/boundaries/standard_25C.json": {
+      "sha256": "04bcf22d1654332070f15659f8cbb52405023f3669102ee230ef4862925445e2",
+      "git_path": "config/boundaries/standard_25C.json"
+    },
+    "config/components/air_module_C0004R07.json": {
+      "sha256": "356746356d09266d4d984bf9ecf8a03ad189926e49112668f04bd0af99397518",
+      "git_path": "config/components/air_module_C0004R07.json"
+    },
+    "config/components/air_module_PARK25_validation.json": {
+      "sha256": "f42b96591c19b9a70bfbe59abdb1af909424dd7d6753cb949b52ac237a31dc37",
+      "git_path": "config/components/air_module_PARK25_validation.json"
+    },
+    "config/components/air_module_selected.json": {
+      "sha256": "ca958a53a26637bb0a96071071c2442e6459119cfdeabea0f0246c74f0484ebf",
+      "git_path": "config/components/air_module_selected.json"
+    },
+    "config/components/battery_INR18650_30Q.json": {
+      "sha256": "8cc41d7db9e02a0c22af00d5188a53a3cd400a41791193c98d7224a71c261cd4",
+      "git_path": "config/components/battery_INR18650_30Q.json"
+    },
+    "config/components/coldplate_G8x3x410.json": {
+      "sha256": "553010616a9056c9b2c346954c47269b42a5b9ec0ab0784059e3877abc501a96",
+      "git_path": "config/components/coldplate_G8x3x410.json"
+    },
+    "config/components/coldplate_G9x3x380.json": {
+      "sha256": "66002b886465af24bf0d1dc9141c7daaea33ede13c9f6b853743c68fa4df7360",
+      "git_path": "config/components/coldplate_G9x3x380.json"
+    },
+    "config/components/history/coldplate_G10x3x380.json": {
+      "sha256": "d7a6f66b4a87a26d1242fa3d2e1302334d28edc84b926753f4751b68238eb99e",
+      "git_path": "config/components/history/coldplate_G10x3x380.json"
+    },
+    "config/components/history/radiator_initial_C0010R03.json": {
+      "sha256": "24e2947611d66522eef24ca4e7c7bf5d8244663c9766a014c5cbdaa51e1d5036",
+      "git_path": "config/components/history/radiator_initial_C0010R03.json"
+    },
+    "config/components/liquid_pump_concept.json": {
+      "sha256": "1753a1fc965ed516fda738661564ddf018f5ae6bc82a3f09e8dce07eb6f8c0e6",
+      "git_path": "config/components/liquid_pump_concept.json"
+    },
+    "config/components/module_20x16.json": {
+      "sha256": "5fb95566a84ff9abe80f4fd2ab03f54ed2bac0980bf34b966df088668cb358b3",
+      "git_path": "config/components/module_20x16.json"
+    },
+    "config/components/radiator_C0024R01.json": {
+      "sha256": "50fe15936a265b7bcb9d90978de608ac03e123ef65b52ff083b5b818d3ebc38f",
+      "git_path": "config/components/radiator_C0024R01.json"
+    },
+    "config/evaluation/thermal_limits_45C_5K.json": {
+      "sha256": "d2bd85ae4611dfa921a5f49394f8d78331207c3434dbf7e42360f756465e267a",
+      "git_path": "config/evaluation/thermal_limits_45C_5K.json"
+    },
+    "config/fluids/air_25C.json": {
+      "sha256": "1d614ca3155fdc03a13152bb62ee9e8d4b4a031dd3a4eb69e219cbff35228f76",
+      "git_path": "config/fluids/air_25C.json"
+    },
+    "config/fluids/water_25C.json": {
+      "sha256": "f784a967614b4a18291fa4d038debbc50ae4969ca8a977805bf010449f778474",
+      "git_path": "config/fluids/water_25C.json"
+    },
+    "config/missions/park25_1764s_stages.json": {
+      "sha256": "11a34a263b501bb4a9b643e8649d095c75ddc02b9fedffdbc3317110c79d7e80",
+      "git_path": "config/missions/park25_1764s_stages.json"
+    },
+    "config/missions/park25_stages.json": {
+      "sha256": "55a73a58291849d4f5428cbaffcd9d782eb45414a064ad93ccb86d58dffafd38",
+      "git_path": "config/missions/park25_stages.json"
+    },
+    "config/models/air_module_PARK25.json": {
+      "sha256": "d816b025695d49afacacaded2f84f46502aaa1e6f1cd9993cc06b57738069f69",
+      "git_path": "config/models/air_module_PARK25.json"
+    },
+    "config/models/lc20_three_wall.json": {
+      "sha256": "36c06adabe842bc9cdd2e782acc6afd1a55188504183048894f75100c0c36bb9",
+      "git_path": "config/models/lc20_three_wall.json"
+    },
+    "config/models/radiator_plate_fin.json": {
+      "sha256": "50a2b9eef58cf7878b02629cda00543b3dab8f3577558009cf5993e281fe9de0",
+      "git_path": "config/models/radiator_plate_fin.json"
+    },
+    "config/schemas/air_model.schema.json": {
+      "sha256": "289753815855590bc15c27228cc128cb17af6cafd06038f5397e7bb9c61a03c9",
+      "git_path": "config/schemas/air_model.schema.json"
+    },
+    "config/schemas/air_module.schema.json": {
+      "sha256": "b849ef0d941f9e6ea456c54c324cd65e7106f374ba7fb73c874462bab717768d",
+      "git_path": "config/schemas/air_module.schema.json"
+    },
+    "config/schemas/battery.schema.json": {
+      "sha256": "7c4354ff260daa3694aa9fecff50942dfaef41df9ae77d33c8bf9acd78e0916c",
+      "git_path": "config/schemas/battery.schema.json"
+    },
+    "config/schemas/boundary.schema.json": {
+      "sha256": "fddd5ea4fe27338ce8998595c9fb1db1752453352cf234bfac8792c63bb0bf18",
+      "git_path": "config/schemas/boundary.schema.json"
+    },
+    "config/schemas/c0003_settings.schema.json": {
+      "sha256": "171784589acadeb9392e11bfc13c0e181f28b73174d57a7f6ab935450b5b4eb7",
+      "git_path": "config/schemas/c0003_settings.schema.json"
+    },
+    "config/schemas/c0004_settings.schema.json": {
+      "sha256": "afc93f6489d9f2baa072778889786d4e420f5b97e1521ab5c691e64419cc3f39",
+      "git_path": "config/schemas/c0004_settings.schema.json"
+    },
+    "config/schemas/c0008_settings.schema.json": {
+      "sha256": "5a328686d840f055c8dd3448556b68687eb75a1a91b5fd17231f32c5e370395e",
+      "git_path": "config/schemas/c0008_settings.schema.json"
+    },
+    "config/schemas/c0009_settings.schema.json": {
+      "sha256": "08e38a143a1b5fe1fbc80b0f1db5df7aa3fc0338c928da1fd25298b94e581db1",
+      "git_path": "config/schemas/c0009_settings.schema.json"
+    },
+    "config/schemas/c0010_history_settings.schema.json": {
+      "sha256": "64c465b593c52cee59936ff66d65d24cfa0a804b1ffdb82cec864283f56a45d9",
+      "git_path": "config/schemas/c0010_history_settings.schema.json"
+    },
+    "config/schemas/c0010_settings.schema.json": {
+      "sha256": "0b7405f78b5bf5c1fd1c3e9c2d57405d865209c6fe761aa9a5c1152fe2ea1725",
+      "git_path": "config/schemas/c0010_settings.schema.json"
+    },
+    "config/schemas/c0016_settings.schema.json": {
+      "sha256": "0227e1f11059d68dfbe6d67f17d8f3e6c45b7772c37c21493970eecac570b056",
+      "git_path": "config/schemas/c0016_settings.schema.json"
+    },
+    "config/schemas/c0024_settings.schema.json": {
+      "sha256": "24e27b85158ec028f20b6f18476e6cd0d6c75e36d501fb2d20d2f011b980d84d",
+      "git_path": "config/schemas/c0024_settings.schema.json"
+    },
+    "config/schemas/case.schema.json": {
+      "sha256": "5b54da0fea4e93f7568be1fb697d563bfbf2ffb9160a48ea92c7c2207070b9a2",
+      "git_path": "config/schemas/case.schema.json"
+    },
+    "config/schemas/coldplate.schema.json": {
+      "sha256": "4c17c10cabfcf9d4d62312cc416eb3184f5b16277c65c06ce3f69dc41d17886b",
+      "git_path": "config/schemas/coldplate.schema.json"
+    },
+    "config/schemas/evaluation.schema.json": {
+      "sha256": "9e665350af6c363a34aa8e2f295299c48600b6180714245cac383e360372dfbe",
+      "git_path": "config/schemas/evaluation.schema.json"
+    },
+    "config/schemas/fluid_reference.schema.json": {
+      "sha256": "5f2f133b5034e8b6241c14eb10ea06462c059e1651e313e34d5319ab5c7f3ddb",
+      "git_path": "config/schemas/fluid_reference.schema.json"
+    },
+    "config/schemas/lc_g10_history_settings.schema.json": {
+      "sha256": "c1f803292e0523ab577a0b3ff5887e2a52aff5cbb7b4a570ed4898b86cd2415e",
+      "git_path": "config/schemas/lc_g10_history_settings.schema.json"
+    },
+    "config/schemas/lc_model.schema.json": {
+      "sha256": "0cffb2981f75b8d736bda0bff5c20dc2a05c343a9678b22c94afa1569601c491",
+      "git_path": "config/schemas/lc_model.schema.json"
+    },
+    "config/schemas/liquid_loop.schema.json": {
+      "sha256": "e02fdb7ff8f11da307268d9c189ebb9bdc7812b8094efecad01a7f79d7065519",
+      "git_path": "config/schemas/liquid_loop.schema.json"
+    },
+    "config/schemas/liquid_pump.schema.json": {
+      "sha256": "19f5043d3bc4d27983fab10a30384fd89659ff8b77509b0e6688e8102c9261bc",
+      "git_path": "config/schemas/liquid_pump.schema.json"
+    },
+    "config/schemas/loop_runtime.schema.json": {
+      "sha256": "1248ff10e1b423e72cc4aed2e81605b7e3d1798981eb1bc7b1a526db92235c16",
+      "git_path": "config/schemas/loop_runtime.schema.json"
+    },
+    "config/schemas/mission_stages.schema.json": {
+      "sha256": "c838ede352a44f6bcb1acccb1c5f287df172fe33be2b9ed913a3d37734864c2d",
+      "git_path": "config/schemas/mission_stages.schema.json"
+    },
+    "config/schemas/module_layout.schema.json": {
+      "sha256": "f66cfe7e9935f9d789e6cab2600a5f6c718de042316dcce61d10331665c3f421",
+      "git_path": "config/schemas/module_layout.schema.json"
+    },
+    "config/schemas/radiator.schema.json": {
+      "sha256": "908386b256600e9a5e6fda4e261b766b1b92ec9b1e79f15a1e00fbecdbd4f2cb",
+      "git_path": "config/schemas/radiator.schema.json"
+    },
+    "config/schemas/radiator_model.schema.json": {
+      "sha256": "f8169451c60070b38de7aeae23b33e2d280666febe7416c894c4a7aa86ae5053",
+      "git_path": "config/schemas/radiator_model.schema.json"
+    },
+    "config/schemas/reference_loop_settings.schema.json": {
+      "sha256": "72c99fe6fa99973c2cead96fc382dbcb18fc6ce8a41708aa22df431d2f1b2274",
+      "git_path": "config/schemas/reference_loop_settings.schema.json"
+    },
+    "config/systems/history/liquid_loop_C0010R03.json": {
+      "sha256": "cd021291dd25dd5291da2abaa0443e851a5e90a2152da050c465d22de91fcd2c",
+      "git_path": "config/systems/history/liquid_loop_C0010R03.json"
+    },
+    "config/systems/liquid_loop_C0024R01.json": {
+      "sha256": "86511bfa9542d0dbb4d925c5eea0cb12247e46dbf84b7795ec326c020e170c1d",
+      "git_path": "config/systems/liquid_loop_C0024R01.json"
+    },
+    "config/systems/liquid_loop_C0024R02.json": {
+      "sha256": "47ef3bb58c17cb9f5a1483bb77671d7fdd0927d41d7805953dfec7da25193547",
+      "git_path": "config/systems/liquid_loop_C0024R02.json"
+    },
+    "config/systems/liquid_loop_C0024R03.json": {
+      "sha256": "fec61e00f94faa25e0e348944b6325b81615c3082cdccffaf370f23b35cef0ad",
+      "git_path": "config/systems/liquid_loop_C0024R03.json"
+    },
+    "data/C0003/C0003R08_geometry.xlsx": {
+      "sha256": "4f2f5c81f0278243998072ef647d9834589876ed8cab60cac3d735355065e5e2",
+      "git_path": "data/C0003/C0003R08_geometry.xlsx"
+    },
+    "data/C0004/C0004R07_all.xlsx": {
+      "sha256": "b2a70f8f310fcf50ba8ee1c2de88bad847aac38a47c4d99d4365fe62f0c73a15",
+      "git_path": "data/C0004/C0004R07_all.xlsx"
+    },
+    "data/C0004/C0004R07_gap_MOO.xlsx": {
+      "sha256": "04154398270b60297f8a0a90ed9ff3df6fa4d6787fff46a3a06525c2d45e11ff",
+      "git_path": "data/C0004/C0004R07_gap_MOO.xlsx"
+    },
+    "data/C0010/C0010R08_outlet.csv": {
+      "sha256": "e0ac15b855aa3fa844af8ac17b1c26ac5eb3ebadbe111cdf662fbaf1fdbbdd89",
+      "git_path": "data/C0010/C0010R08_outlet.csv"
+    },
+    "data/C0012/power_source.json": {
+      "sha256": "c238acf8e56cc85fbb06dbf3a40a4d5948b2d107c51865e26344c3c433088ef4",
+      "git_path": "data/C0012/power_source.json"
+    },
+    "data/MD05E070207A2  data_power gen_single cell_Liu_20261217.xlsx": {
+      "sha256": "9df7d43ad7197ed9070d6c7aba17ddbf605ae6b3b66678905950c249b16c603b",
+      "git_path": "data/MD05E070207A2  data_power gen_single cell_Liu_20261217.xlsx"
+    },
+    "data/missions/PARK25_1764s.json": {
+      "sha256": "a2ffc8e5eb4dff95fd992fa4e9ad422d1620bb33baeeec60323adab0182dd3c1",
+      "git_path": "data/missions/PARK25_1764s.json"
+    },
+    "data/missions/PARK25_1764s.xlsx": {
+      "sha256": "fd0741b7f019629b866398fc13e305ada6ee4c50546356e7b860da3c633567ae",
+      "git_path": "data/missions/PARK25_1764s.xlsx"
+    }
+  },
+  "runtime_sources": {
+    "cases/C0003/C0003_pareto.py": "b22c173ccfe55b4285efcfe7323b34cde5761810f1b620b2543833e3e78d90a1",
+    "cases/C0004/gap_comparison.py": "1a32f2208c4317a9ac9b2ec36f1163f99df08bb29837b137e01ac2c81ee73c04",
+    "cases/C0004/gap_moo.py": "1bb0d3b1f86d48bf68a753100b8786b5dd3a7bde1ac44762d0e06391a88d3fa2",
+    "cases/C0004/outlet_maps.py": "1e161b066d58c1dc807809049372c132e28955a79904dfb0fb7cb0dc4db7aff0",
+    "cases/C0004/outlet_scan.py": "0d0d96c3bf5ca12ba041daa9189ef4e221bfb9f211358b72c77094adb628b4ca",
+    "cases/C0009/C0009_validation.py": "cf521ece48c678c5fa2815da1c362be213ec233fd262bba6145bc92adda7a1bf",
+    "cases/C0010/air_energy.py": "0aac142344bea26fe86ede413254c4c083b165ae9e78e5b57e8fac78269f33ed",
+    "cases/C0010/C0010_loop_reporting.py": "5ddb0cad42ba1b6cb26bb77f6d7cb49f76bb8264a294dc6e9de3427c8d541bed",
+    "cases/C0010/entropy_audit.py": "d4d1a219f5390ee63c41421672453f5f291d471af1bef75defb0649242bbd9c8",
+    "cases/C0010/outlet_comparison.py": "4b59df66fc6b1be00343b334ea2afa9b2711b9032d08f7487289c85d2f99599a",
+    "cases/C0012/power_model.py": "bb00ab679296a8a1324756c48c9e12c2d7bdd7ddd91c50eedfc1ec72d86bf55d",
+    "cases/C0016/inlet_sensitivity.py": "3cd46b2b198783a8fef20ce751bcdc7572e1c5e2d0869ec35356d7a574162249",
+    "cases/C0016/park_validation.py": "f21bd04fb2d1e218364ecc7ec8023a0d9ba58436723de38f49037ec7edc5060f",
+    "cases/C0023/current_sensitivity.py": "bc3cf7a319171aefb7b161db2a67a678927abd929ff9c8bce749450492dae63c",
+    "cases/C0023/entropy_sensitivity.py": "16753fd70fa34d2f5d69333da9764e22f267071df8f1893c9e2d47789df26cbc",
+    "cases/C0024/review_radiator.py": "3c37b295bffaf7fc3ce7c0329b317369317fde72e4f43bd476bac8e74424e9df",
+    "cases/C0024/size_radiator.py": "67e5188d6be2da1f3254790591425fc97a1f54a6d65696552d118393fd61d88f",
+    "cases/C0025/fit_friction.py": "43b597fe33a31d5088e2a9eb7f67e168b9b9c16b14437e516f7dfd7357d24c26",
+    "cases/C0025/handbook_check.py": "0cfae7c495b6863e7322344b1da531960ea97edfee3c11e594b093f7e493cd5b",
+    "cases/C0025/outlet_check.py": "c689ed11243acdf5153f8b65958795723cd8937eb968333f532f2d52711c59f9",
+    "cases/C0026/flight_profile.py": "8e4767c13538537dad55e9a3dc2756f4ed74c09e02889d40610487dc22aa664d",
+    "cases/C0026/mission_kinematics.py": "c6b88cf4725a0bd8feb8f031b36592ccd68c2422858987c8a18c2c5ba0ef5d11",
+    "cases/C0026/park_coupling.py": "83faa0b90e9eca221d15eef6601ed9c56c6527f5dd92f94e248fed7103cbd993",
+    "cases/C0037/case_pareto_results.py": "8ccd0b102c1e1f69dadd5684c85d2ac686a48f8fc14549cc5d1609d41019aa05",
+    "cases/C0037/equivalent_energy.py": "4c4a1700b59eac644a6a6aff69f00e7c345dcecbfc50b1581f2338d342c2b40e",
+    "cases/C0037/equivalent_energy_plot.py": "6cac147707091d416ea04e5dbf8d20af9439a0246430088a5e357626adfd3aea",
+    "cases/C0037/fixed_radiator.py": "d69d95a1c084bc98041c3404dedd50d8b5c91f18b6d7f865cb0c3e763e638951",
+    "cases/C0037/fixed_radiator_plot.py": "7b15de96a8883e9d51f10b5c3bc50cf1bfc6a0702ded1953876fb9e45da76930",
+    "cases/C0037/mass_energy.py": "3fae3294020c31047d50370d3c2655041dfa15eb4a4fa19df1fd916d6a813ca1",
+    "cases/C0037/rescan_liquid.py": "cae0c4ac0627f0c6648ffdb6d2ac3fd1f8a5aeb1680ba8ba7a2b0836d6de0650",
+    "cases/C0037/validate_power.py": "c50f45bc62bec6dd85b77729d1d418b73f244d69e3d8c71d5cbdd4ac236342d4",
+    "lib/air_outlet.py": "1cf8edcc64128778d3153b3d6371861b286ffda3a050e08a660645b70eeac10d",
+    "lib/air_resistance.py": "c2d81afb1bea738820f98b7767230106e4a53c2a1252d7cf56031f53a7760934",
+    "lib/air_scan.py": "9ab2ac9b8314addf87f4ad7f1574eb0d402cb552c38009059e32e9e14756b1f5",
+    "lib/BTMS_model.py": "51ebd0c74b2c7894c58e31b1d83d2cd7a9469bc7469b06dffb31238b3bb73755",
+    "lib/case_inputs.py": "e28fbf2cb8e4cd638438a1a01b6797b5c5dcec6cfb4b6accca0ddd3334029a97",
+    "lib/config_io.py": "f9e207fa36e13d0ef777fc1dbea52080e7923dd14c29f05e00d37d8800f308e2",
+    "lib/lc_loop_full.py": "29e673cc520fdfd6558176f454e92ce1de6ff4f08ccf2fded8c3601397108b44",
+    "lib/mission_io.py": "fd421fd05f6f466d307ead6eafbc67939afc6ce5172309ab4aaa96c94e93852c",
+    "lib/plot_util.py": "bda1dcb46957157340e3a1e362f6a0e14c4f0c2b8f34a04d4b4f4309c827f29e",
+    "lib/thermal_exchange.py": "231ce3a4cd92c96b5d08ff2abe3d515537e51f2e7dff535182d89c7c663954c5",
+    "tools/check_project_layout.py": "cf87733c4916491d3ab956337985c6282d940cd1fef279d34909d4f7b811202b",
+    "tools/reproduce_review_candidate.py": "30e7281bcee344c3aa216b6c430480dbd97cfbe3d2589e74c99bba753dca633d"
+  },
+  "source_candidate_path": "workspace/C0003/R09",
+  "source_candidate_manifest_sha256": "339cc747c2bbd9ea9e1280104739b9915f5556e0f2468004908a22d6dd08afca"
+}
