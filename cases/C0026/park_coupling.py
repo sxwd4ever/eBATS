@@ -10,7 +10,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from cases.C0023.current_sensitivity import P, ENTROPY, resistances
-from cases.C0026.flight_profile import DT, DOC, NAME
+from cases.C0026.flight_profile import DT, DOC, NAME, OUT
 from lib.config_io import load_case
 from lib.lc_loop_full import load_liquid_loop_case
 from lib.air_outlet import AirOutlet
@@ -199,7 +199,8 @@ def run():
     print(summary.round(5).to_string(index=False))
     print(compare[['phase','avg_V','avg_efficiency','avg_C_rate','avg_DoD','avg_mean_step_C','mean_C','heat_J']].round(4).to_string(index=False))
     print(stages.query("phase=='Cruise'")[['case','mean_C','heat_J','removed_J']])
-    with pd.ExcelWriter(DOC/'C0026R02_coupling.xlsx',engine='openpyxl') as writer:
+    OUT.mkdir(parents=True, exist_ok=True)
+    with pd.ExcelWriter(OUT/'C0026R02_coupling.xlsx',engine='openpyxl') as writer:
         for name, data in [('Summary',summary),('Fig10b',compare),('Stages',stages),('Columns',columns),('History',traces)]:
             data.to_excel(writer,sheet_name=name,index=False,freeze_panes=(1,2))
             sheet = writer.sheets[name]
@@ -221,7 +222,7 @@ def run():
     axes[1].set(xlabel='Column index',ylabel='Landing end temperature (°C)',xticks=[1,5,10,15,20])
     for ax in axes:
         ax.grid(alpha=.2)
-    fig.savefig(DOC/'C0026R02_coupling.png',dpi=160)
+    fig.savefig(OUT/'C0026R02_coupling.png',dpi=160)
     plt.close(fig)
 
 

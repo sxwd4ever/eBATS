@@ -1,0 +1,21 @@
+{
+  "CaseID": "C0014",
+  "TargetRevID": "R01",
+  "source_candidate": "C0004R08",
+  "upstream_manifest_sha256": "e2fdd2d6a5b7c237e7591a0e7c0b5222f0d985d067308ca505f066e6028a3c9f",
+  "approval": "pending upstream approval; input preparation only",
+  "files": {
+    "boundary_schedule.csv": {
+      "bytes": 141607,
+      "sha256": "101f83d236bfa657ebe3239727e8fb2bd044d8b7552bc74bff3d9591410e85ff"
+    },
+    "input_specification.json": {
+      "bytes": 1086,
+      "sha256": "809bcd4406c5992f8611795e6f16d968989089d0c4a6693caa18df1b711487ab"
+    },
+    "reference_1d.csv": {
+      "bytes": 111928,
+      "sha256": "40db7725a058b5440b29b40a030c1cb8b4370c372143affa5722e43f475d0abd"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "properties": {
+    "sizing": {
+      "type": "object",
+      "properties": {
+        "source_case": {
+          "type": "string",
+          "minLength": 1
+        },
+        "load_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "heat_margin_fraction": {
+          "type": "number",
+          "unit": "1"
+        },
+        "width_scale_bounds": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "layer_scale_bounds": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "depth_scale_bounds": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "width_samples": {
+          "type": "integer",
+          "unit": "1"
+        },
+        "depth_increment_m": {
+          "type": "number",
+          "unit": "m"
+        },
+        "max_radiator_mass_ratio": {
+          "type": "number",
+          "unit": "1"
+        },
+        "max_air_pressure_ratio": {
+          "type": "number",
+          "unit": "1"
+        },
+        "max_liquid_pressure_ratio": {
+          "type": "number",
+          "unit": "1"
+        },
+        "inventory_offset_kg": {
+          "type": "number",
+          "minimum": 0,
+          "unit": "kg"
+        }
+      },
+      "required": [
+        "source_case",
+        "load_basis",
+        "heat_margin_fraction",
+        "width_scale_bounds",
+        "layer_scale_bounds",
+        "depth_scale_bounds",
+        "width_samples",
+        "depth_increment_m",
+        "max_radiator_mass_ratio",
+        "max_air_pressure_ratio",
+        "max_liquid_pressure_ratio",
+        "inventory_offset_kg"
+      ],
+      "additionalProperties": false
+    },
+    "fluid_evaluation": {
+      "type": "string",
+      "minLength": 1,
+      "const": "constant_reference"
+    }
+  },
+  "required": [
+    "sizing",
+    "fluid_evaluation"
+  ],
+  "additionalProperties": false
+}

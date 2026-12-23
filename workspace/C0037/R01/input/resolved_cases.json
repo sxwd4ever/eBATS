@@ -1,0 +1,901 @@
+{
+  "C0003": {
+    "case_id": "C0003",
+    "objects": {
+      "battery": {
+        "mass_kg": 0.048,
+        "specific_heat_J_kg_K": 830.0,
+        "diameter_m": 0.018,
+        "height_m": 0.065
+      },
+      "layout": {
+        "flow_segments": 20,
+        "transverse_cells": 16
+      },
+      "coldplate": {
+        "design_revision": "C0003R07-G25x28x70-G8x3x410",
+        "nominal_flow_kg_s": 0.07,
+        "parallel_channels": 28,
+        "channel_width_m": 0.008,
+        "channel_height_m": 0.003,
+        "channel_length_m": 0.41,
+        "plate_thickness_m": 0.002,
+        "plate_conductivity_W_m_K": 200,
+        "plate_density_kg_m3": 2719.0,
+        "minimum_spacing_m": 0.001,
+        "cover_plate_in_mass": false
+      },
+      "water": {
+        "fluid": "Water",
+        "reference_temperature_C": 25.0,
+        "pressure_Pa": 101325.0,
+        "density_kg_m3": 997.047636760347,
+        "viscosity_Pa_s": 0.0008900224890776964,
+        "specific_heat_J_kg_K": 4181.314990770664,
+        "conductivity_W_m_K": 0.6065160802197994,
+        "source": "CoolProp 6.6.0 reference state"
+      },
+      "boundary": {
+        "initial_temperature_C": 25.0,
+        "air_inlet_temperature_C": 25.0,
+        "coolant_inlet_temperature_C": 25.0,
+        "time_step_s": 1.0,
+        "pressure_Pa": 101325.0
+      },
+      "model": {
+        "nusselt_id": "QuMudawar2003-Eq11-three-wall",
+        "heated_walls": 3,
+        "temperature_rise_limit_K": 300.0,
+        "time_step_s": 1.0,
+        "energy_feedback": false
+      },
+      "evaluation": {
+        "maximum_temperature_C": 45.0,
+        "maximum_spread_K": 5.0
+      },
+      "stages": {
+        "stages": [
+          {
+            "name": "takeoff",
+            "start_s": 0,
+            "end_s": 12
+          },
+          {
+            "name": "climb",
+            "start_s": 12,
+            "end_s": 42
+          },
+          {
+            "name": "transition1",
+            "start_s": 42,
+            "end_s": 182
+          },
+          {
+            "name": "cruise",
+            "start_s": 182,
+            "end_s": 1402
+          },
+          {
+            "name": "transition2",
+            "start_s": 1402,
+            "end_s": 1542
+          },
+          {
+            "name": "descent",
+            "start_s": 1542,
+            "end_s": 1572
+          },
+          {
+            "name": "hover",
+            "start_s": 1572,
+            "end_s": 1752
+          },
+          {
+            "name": "landing",
+            "start_s": 1752,
+            "end_s": 1764
+          }
+        ],
+        "cooling_start_s": 182,
+        "cooling_end_s": 1402
+      },
+      "pump": {
+        "efficiency": 0.35,
+        "mass_kg": 0.0,
+        "component_pipe_mass_kg": 0.0,
+        "coldplate_minor_loss_k": 0.0
+      }
+    },
+    "settings": {
+      "BASELINE_CASE": {
+        "T_water": 25.0,
+        "m_dot_total": 0.06106836,
+        "num_channel": 20
+      },
+      "SOLVER_SETTINGS": {
+        "method": "direct",
+        "solver_tol": 1e-06,
+        "solver_maxiter": 1000
+      },
+      "SCAN_VALUES": {
+        "T_water_list": [
+          20.0,
+          25.0,
+          30.0,
+          35.0
+        ],
+        "m_dot_total_list": [
+          0.045,
+          0.05,
+          0.055,
+          0.06,
+          0.065,
+          0.07
+        ],
+        "num_cell_seg_list": [
+          1.3333333333333333,
+          1.0,
+          0.8,
+          0.6666666666666666,
+          0.5714285714285714,
+          0.5
+        ]
+      },
+      "reference_geometry": {
+        "W_channel": 0.008,
+        "H_channel": 0.003,
+        "L_channel": 0.38
+      },
+      "stage1_choice": {
+        "T_water": 25.0,
+        "mdot": 0.07,
+        "N_ch": 28
+      },
+      "SCAN2_VALUES": {
+        "W_channel_list": [
+          0.006,
+          0.007,
+          0.008,
+          0.009000000000000001,
+          0.01
+        ],
+        "H_channel_list": [
+          0.002,
+          0.003,
+          0.004,
+          0.005
+        ],
+        "L_channel_list": [
+          0.38,
+          0.39,
+          0.4,
+          0.41,
+          0.42
+        ]
+      },
+      "fluid_evaluation": "at_inlet",
+      "initial_temperature_rule": "equal_inlet",
+      "sensitivity_reference_1": {
+        "T": 25.0,
+        "mdot": 0.07,
+        "N": 28
+      },
+      "sensitivity_reference_2": {
+        "W": 8.0,
+        "H": 3.0,
+        "L": 410.0
+      }
+    },
+    "task": {
+      "definition_file": "data/missions/PARK25_1764s.json"
+    },
+    "overrides": {},
+    "object_ids": {
+      "battery": "INR18650-30Q-R01",
+      "layout": "LC20x16-R01",
+      "coldplate": "G8x3x410-C0003R07",
+      "water": "Water-25C-R01",
+      "boundary": "Standard-25C-1s-R01",
+      "model": "LC20-THREE-WALL-R01",
+      "evaluation": "45C-5K-R01",
+      "stages": "PARK25-1764s-STAGES",
+      "pump": "PUMP-CONCEPT-R01"
+    },
+    "sources": [
+      {
+        "file": "cases/C0003/case.json",
+        "sha256": "baf1eb57a486702b9700063cd840ef8f6c3bdd3f37802cd0f41dda5de80eb005"
+      },
+      {
+        "file": "config/boundaries/standard_25C.json",
+        "sha256": "04bcf22d1654332070f15659f8cbb52405023f3669102ee230ef4862925445e2"
+      },
+      {
+        "file": "config/components/battery_INR18650_30Q.json",
+        "sha256": "8cc41d7db9e02a0c22af00d5188a53a3cd400a41791193c98d7224a71c261cd4"
+      },
+      {
+        "file": "config/components/coldplate_G8x3x410.json",
+        "sha256": "553010616a9056c9b2c346954c47269b42a5b9ec0ab0784059e3877abc501a96"
+      },
+      {
+        "file": "config/components/liquid_pump_concept.json",
+        "sha256": "1753a1fc965ed516fda738661564ddf018f5ae6bc82a3f09e8dce07eb6f8c0e6"
+      },
+      {
+        "file": "config/components/module_20x16.json",
+        "sha256": "5fb95566a84ff9abe80f4fd2ab03f54ed2bac0980bf34b966df088668cb358b3"
+      },
+      {
+        "file": "config/evaluation/thermal_limits_45C_5K.json",
+        "sha256": "d2bd85ae4611dfa921a5f49394f8d78331207c3434dbf7e42360f756465e267a"
+      },
+      {
+        "file": "config/fluids/water_25C.json",
+        "sha256": "f784a967614b4a18291fa4d038debbc50ae4969ca8a977805bf010449f778474"
+      },
+      {
+        "file": "config/missions/park25_1764s_stages.json",
+        "sha256": "11a34a263b501bb4a9b643e8649d095c75ddc02b9fedffdbc3317110c79d7e80"
+      },
+      {
+        "file": "config/models/lc20_three_wall.json",
+        "sha256": "36c06adabe842bc9cdd2e782acc6afd1a55188504183048894f75100c0c36bb9"
+      },
+      {
+        "file": "config/schemas/battery.schema.json",
+        "sha256": "7c4354ff260daa3694aa9fecff50942dfaef41df9ae77d33c8bf9acd78e0916c"
+      },
+      {
+        "file": "config/schemas/boundary.schema.json",
+        "sha256": "fddd5ea4fe27338ce8998595c9fb1db1752453352cf234bfac8792c63bb0bf18"
+      },
+      {
+        "file": "config/schemas/c0003_settings.schema.json",
+        "sha256": "171784589acadeb9392e11bfc13c0e181f28b73174d57a7f6ab935450b5b4eb7"
+      },
+      {
+        "file": "config/schemas/case.schema.json",
+        "sha256": "5b54da0fea4e93f7568be1fb697d563bfbf2ffb9160a48ea92c7c2207070b9a2"
+      },
+      {
+        "file": "config/schemas/coldplate.schema.json",
+        "sha256": "4c17c10cabfcf9d4d62312cc416eb3184f5b16277c65c06ce3f69dc41d17886b"
+      },
+      {
+        "file": "config/schemas/evaluation.schema.json",
+        "sha256": "9e665350af6c363a34aa8e2f295299c48600b6180714245cac383e360372dfbe"
+      },
+      {
+        "file": "config/schemas/fluid_reference.schema.json",
+        "sha256": "5f2f133b5034e8b6241c14eb10ea06462c059e1651e313e34d5319ab5c7f3ddb"
+      },
+      {
+        "file": "config/schemas/lc_model.schema.json",
+        "sha256": "0cffb2981f75b8d736bda0bff5c20dc2a05c343a9678b22c94afa1569601c491"
+      },
+      {
+        "file": "config/schemas/liquid_pump.schema.json",
+        "sha256": "19f5043d3bc4d27983fab10a30384fd89659ff8b77509b0e6688e8102c9261bc"
+      },
+      {
+        "file": "config/schemas/mission_stages.schema.json",
+        "sha256": "c838ede352a44f6bcb1acccb1c5f287df172fe33be2b9ed913a3d37734864c2d"
+      },
+      {
+        "file": "config/schemas/module_layout.schema.json",
+        "sha256": "f66cfe7e9935f9d789e6cab2600a5f6c718de042316dcce61d10331665c3f421"
+      }
+    ],
+    "signature": "dd43b05af13bc56cffaa29d15d46e0d023dce9e1c08db133a382f51937693f8c"
+  },
+  "C0004": {
+    "case_id": "C0004",
+    "objects": {
+      "battery": {
+        "mass_kg": 0.048,
+        "specific_heat_J_kg_K": 830.0,
+        "diameter_m": 0.018,
+        "height_m": 0.065
+      },
+      "layout": {
+        "flow_segments": 20,
+        "transverse_cells": 16
+      },
+      "air": {
+        "fluid": "Air",
+        "reference_temperature_C": 25.0,
+        "pressure_Pa": 101325.0,
+        "density_kg_m3": 1.184,
+        "viscosity_Pa_s": 1.849e-05,
+        "specific_heat_J_kg_K": 1006.0,
+        "conductivity_W_m_K": 0.0263,
+        "source": "C0024 fixed reference air properties"
+      },
+      "boundary": {
+        "initial_temperature_C": 25.0,
+        "air_inlet_temperature_C": 25.0,
+        "coolant_inlet_temperature_C": 25.0,
+        "time_step_s": 1.0,
+        "pressure_Pa": 101325.0
+      },
+      "evaluation": {
+        "maximum_temperature_C": 45.0,
+        "maximum_spread_K": 5.0
+      },
+      "stages": {
+        "stages": [
+          {
+            "name": "takeoff",
+            "start_s": 0,
+            "end_s": 12
+          },
+          {
+            "name": "climb",
+            "start_s": 12,
+            "end_s": 42
+          },
+          {
+            "name": "transition1",
+            "start_s": 42,
+            "end_s": 182
+          },
+          {
+            "name": "cruise",
+            "start_s": 182,
+            "end_s": 1402
+          },
+          {
+            "name": "transition2",
+            "start_s": 1402,
+            "end_s": 1542
+          },
+          {
+            "name": "descent",
+            "start_s": 1542,
+            "end_s": 1572
+          },
+          {
+            "name": "hover",
+            "start_s": 1572,
+            "end_s": 1752
+          },
+          {
+            "name": "landing",
+            "start_s": 1752,
+            "end_s": 1764
+          }
+        ],
+        "cooling_start_s": 182,
+        "cooling_end_s": 1402
+      },
+      "air_module": {
+        "velocity_m_s": 1.5,
+        "inlet_temperature_C": 25.0,
+        "gap_m": 0.0045,
+        "fan_efficiency": 0.35,
+        "bottom_thickness_m": 0.002,
+        "bottom_density_kg_m3": 2700.0,
+        "cells_per_segment": 1.0,
+        "pitch_ratio": 1.25
+      },
+      "air_model": {
+        "implementation_id": "PARK25_AC_FIXED_INLET_V1",
+        "heat_transfer": "Zukauskas_tube_bank_v1",
+        "row_correction": "finite_rows_v1",
+        "properties": "fixed_at_inlet",
+        "heat_feedback": false
+      }
+    },
+    "settings": {
+      "SOLVER_SETTINGS": {
+        "solver_tol": 1e-06,
+        "solver_maxiter": 1000
+      },
+      "SCAN_VALUES": {
+        "V_air_list": [
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0
+        ],
+        "T_air_list": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "s_gap_mm_list": [
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0
+        ]
+      },
+      "fluid_evaluation": "at_inlet",
+      "initial_temperature_rule": "equal_inlet",
+      "cooling_mode": "all_mission"
+    },
+    "task": {
+      "definition_file": "data/missions/PARK25_1764s.json"
+    },
+    "overrides": {},
+    "object_ids": {
+      "battery": "INR18650-30Q-R01",
+      "layout": "LC20x16-R01",
+      "air": "Air-25C-C0024R01",
+      "boundary": "Standard-25C-1s-R01",
+      "evaluation": "45C-5K-R01",
+      "stages": "PARK25-1764s-STAGES",
+      "air_module": "AC-C0004R07-reference",
+      "air_model": "air_module_PARK25-R01"
+    },
+    "sources": [
+      {
+        "file": "cases/C0004/case.json",
+        "sha256": "dc28b34a954b517a5d5aa838d80880ae305ea73de47f3e75e79da90b23694ba9"
+      },
+      {
+        "file": "config/boundaries/standard_25C.json",
+        "sha256": "04bcf22d1654332070f15659f8cbb52405023f3669102ee230ef4862925445e2"
+      },
+      {
+        "file": "config/components/air_module_C0004R07.json",
+        "sha256": "356746356d09266d4d984bf9ecf8a03ad189926e49112668f04bd0af99397518"
+      },
+      {
+        "file": "config/components/battery_INR18650_30Q.json",
+        "sha256": "8cc41d7db9e02a0c22af00d5188a53a3cd400a41791193c98d7224a71c261cd4"
+      },
+      {
+        "file": "config/components/module_20x16.json",
+        "sha256": "5fb95566a84ff9abe80f4fd2ab03f54ed2bac0980bf34b966df088668cb358b3"
+      },
+      {
+        "file": "config/evaluation/thermal_limits_45C_5K.json",
+        "sha256": "d2bd85ae4611dfa921a5f49394f8d78331207c3434dbf7e42360f756465e267a"
+      },
+      {
+        "file": "config/fluids/air_25C.json",
+        "sha256": "1d614ca3155fdc03a13152bb62ee9e8d4b4a031dd3a4eb69e219cbff35228f76"
+      },
+      {
+        "file": "config/missions/park25_1764s_stages.json",
+        "sha256": "11a34a263b501bb4a9b643e8649d095c75ddc02b9fedffdbc3317110c79d7e80"
+      },
+      {
+        "file": "config/models/air_module_PARK25.json",
+        "sha256": "d816b025695d49afacacaded2f84f46502aaa1e6f1cd9993cc06b57738069f69"
+      },
+      {
+        "file": "config/schemas/air_model.schema.json",
+        "sha256": "289753815855590bc15c27228cc128cb17af6cafd06038f5397e7bb9c61a03c9"
+      },
+      {
+        "file": "config/schemas/air_module.schema.json",
+        "sha256": "b849ef0d941f9e6ea456c54c324cd65e7106f374ba7fb73c874462bab717768d"
+      },
+      {
+        "file": "config/schemas/battery.schema.json",
+        "sha256": "7c4354ff260daa3694aa9fecff50942dfaef41df9ae77d33c8bf9acd78e0916c"
+      },
+      {
+        "file": "config/schemas/boundary.schema.json",
+        "sha256": "fddd5ea4fe27338ce8998595c9fb1db1752453352cf234bfac8792c63bb0bf18"
+      },
+      {
+        "file": "config/schemas/c0004_settings.schema.json",
+        "sha256": "afc93f6489d9f2baa072778889786d4e420f5b97e1521ab5c691e64419cc3f39"
+      },
+      {
+        "file": "config/schemas/case.schema.json",
+        "sha256": "5b54da0fea4e93f7568be1fb697d563bfbf2ffb9160a48ea92c7c2207070b9a2"
+      },
+      {
+        "file": "config/schemas/evaluation.schema.json",
+        "sha256": "9e665350af6c363a34aa8e2f295299c48600b6180714245cac383e360372dfbe"
+      },
+      {
+        "file": "config/schemas/fluid_reference.schema.json",
+        "sha256": "5f2f133b5034e8b6241c14eb10ea06462c059e1651e313e34d5319ab5c7f3ddb"
+      },
+      {
+        "file": "config/schemas/mission_stages.schema.json",
+        "sha256": "c838ede352a44f6bcb1acccb1c5f287df172fe33be2b9ed913a3d37734864c2d"
+      },
+      {
+        "file": "config/schemas/module_layout.schema.json",
+        "sha256": "f66cfe7e9935f9d789e6cab2600a5f6c718de042316dcce61d10331665c3f421"
+      }
+    ],
+    "signature": "b0a951738d1fe5871d11b2bd83a23017dd94e344c694e1cec1ff354daa2b153d"
+  },
+  "C0024": {
+    "case_id": "C0024",
+    "objects": {
+      "battery": {
+        "mass_kg": 0.048,
+        "specific_heat_J_kg_K": 830.0,
+        "diameter_m": 0.018,
+        "height_m": 0.065
+      },
+      "layout": {
+        "flow_segments": 20,
+        "transverse_cells": 16
+      },
+      "coldplate": {
+        "design_revision": "C0003R07-G25x28x70-G8x3x410",
+        "nominal_flow_kg_s": 0.07,
+        "parallel_channels": 28,
+        "channel_width_m": 0.008,
+        "channel_height_m": 0.003,
+        "channel_length_m": 0.41,
+        "plate_thickness_m": 0.002,
+        "plate_conductivity_W_m_K": 200,
+        "plate_density_kg_m3": 2719.0,
+        "minimum_spacing_m": 0.001,
+        "cover_plate_in_mass": false
+      },
+      "water": {
+        "fluid": "Water",
+        "reference_temperature_C": 25.0,
+        "pressure_Pa": 101325.0,
+        "density_kg_m3": 997.047636760347,
+        "viscosity_Pa_s": 0.0008900224890776964,
+        "specific_heat_J_kg_K": 4181.314990770664,
+        "conductivity_W_m_K": 0.6065160802197994,
+        "source": "CoolProp 6.6.0 reference state"
+      },
+      "boundary": {
+        "initial_temperature_C": 25.0,
+        "air_inlet_temperature_C": 25.0,
+        "coolant_inlet_temperature_C": 25.0,
+        "time_step_s": 1.0,
+        "pressure_Pa": 101325.0
+      },
+      "model": {
+        "nusselt_id": "QuMudawar2003-Eq11-three-wall",
+        "heated_walls": 3,
+        "temperature_rise_limit_K": 300.0,
+        "time_step_s": 1.0,
+        "energy_feedback": false
+      },
+      "evaluation": {
+        "maximum_temperature_C": 45.0,
+        "maximum_spread_K": 5.0
+      },
+      "stages": {
+        "stages": [
+          {
+            "name": "takeoff",
+            "start_s": 0,
+            "end_s": 12
+          },
+          {
+            "name": "climb",
+            "start_s": 12,
+            "end_s": 42
+          },
+          {
+            "name": "transition1",
+            "start_s": 42,
+            "end_s": 182
+          },
+          {
+            "name": "cruise",
+            "start_s": 182,
+            "end_s": 1402
+          },
+          {
+            "name": "transition2",
+            "start_s": 1402,
+            "end_s": 1542
+          },
+          {
+            "name": "descent",
+            "start_s": 1542,
+            "end_s": 1572
+          },
+          {
+            "name": "hover",
+            "start_s": 1572,
+            "end_s": 1752
+          },
+          {
+            "name": "landing",
+            "start_s": 1752,
+            "end_s": 1764
+          }
+        ],
+        "cooling_start_s": 182,
+        "cooling_end_s": 1402
+      },
+      "air": {
+        "fluid": "Air",
+        "reference_temperature_C": 25.0,
+        "pressure_Pa": 101325.0,
+        "density_kg_m3": 1.184,
+        "viscosity_Pa_s": 1.849e-05,
+        "specific_heat_J_kg_K": 1006.0,
+        "conductivity_W_m_K": 0.0263,
+        "source": "C0024 fixed reference air properties"
+      },
+      "radiator": {
+        "width_m": 0.24300000000000002,
+        "height_m": 0.18395,
+        "air_flow_length_m": 0.065,
+        "layer_pairs": 21,
+        "air_fin_height_m": 0.00635,
+        "air_fin_pitch_m": 0.00163,
+        "air_fin_thickness_m": 0.000102,
+        "air_fin_length_m": 0.00318,
+        "liquid_fin_height_m": 0.002,
+        "liquid_fin_pitch_m": 0.002,
+        "liquid_fin_thickness_m": 0.0002,
+        "wall_thickness_m": 0.0002,
+        "wall_conductivity_W_m_K": 167,
+        "solid_density_kg_m3": 2730,
+        "header_length_m": 0.02,
+        "header_thickness_m": 0.0008,
+        "header_void_fraction": 0.8,
+        "header_loss_k": 1.5,
+        "kair": 1.5,
+        "kliquid": 1.5
+      },
+      "system": {
+        "design_id": "C0024R03",
+        "units": {
+          "length": "m",
+          "temperature": "degC",
+          "temperature_difference": "K",
+          "mass": "kg",
+          "time": "s",
+          "pressure": "Pa",
+          "power": "W",
+          "energy": "J"
+        },
+        "operating_point": {
+          "air_mass_flow_kg_s": 0.10389103377120001,
+          "heat_load_W": 1688.4505374016635,
+          "liquid_inlet_temperature_C": 45,
+          "face_velocity_m_s": 1.963,
+          "cruise_speed_m_s": 66.94444444444444
+        },
+        "loop_installation": {
+          "coolant_inventory_kg": 1.1279093344749829,
+          "pipe_length_m": 1,
+          "pipe_diameter_m": 0.008,
+          "kpipe": 3,
+          "fan_efficiency": 0.5,
+          "inlet_pressure_recovery": 0.95,
+          "propeller_efficiency": 0.8,
+          "motor_efficiency": 0.95,
+          "inverter_efficiency": 0.97,
+          "duct_loss_k": 1,
+          "fan_shutoff_pressure_Pa": 5000,
+          "fan_free_flow_ratio": 3,
+          "air_supply_mode": "ram-with-fan-assist",
+          "thrust_credit": false,
+          "exit_area_m2": 0.0013878156807042245
+        },
+        "outlet_policy": {
+          "include_mechanism_model": false,
+          "energy_scope": "Pump + fan + additional propulsion only",
+          "switch_margin_W": 5,
+          "minimum_dwell_s": 10,
+          "stroke_time_s": 2,
+          "move_power_W": 0,
+          "hold_power_W": 0
+        },
+        "model_context": {
+          "model_version": "C0024R03-fixed-core-G8x3x410",
+          "search_fraction": 0.5,
+          "optimization_samples": 7,
+          "design_approved": false,
+          "source": "C0024R01 core and outlets with C0003R08 design flow",
+          "assumptions": "Prescribed air inlet; constant properties; two-position outlet; no aircraft energy feedback; inventory offset 0.1 kg retained",
+          "design_sized": true
+        },
+        "provenance": {
+          "schemaVersion": 1,
+          "provenance": {
+            "source": "C0026R01 Matched 1764 s mission with frozen C0024R01 core",
+            "scope": "Concept integration; no outlet optimization or actuator/aircraft model",
+            "coldplateRevision": "C0003R07-G25x28x70-G8x3x410",
+            "parameterDecision": "C0003R08 equal-weight minimax, 28 channels, 0.070 kg/s, air target 1.963 m/s"
+          },
+          "missionProvenance": {
+            "definitionFile": "data/missions/PARK25_1764s.json",
+            "scope": "Read Matched Excel heat at runtime; terminal held; separate flight-speed profile"
+          },
+          "boundary": "Fixed total liquid flow; exact ram/fan supply; two-position outlet; no MPC"
+        }
+      },
+      "pump": {
+        "efficiency": 0.35,
+        "mass_kg": 0.0,
+        "component_pipe_mass_kg": 0.0,
+        "coldplate_minor_loss_k": 0.0
+      },
+      "radiator_model": {
+        "implementation_id": "LC20_PLATE_FIN_V1",
+        "air_correlation": "offset_strip_fin_j_f_v1",
+        "liquid_correlation": "plain_rectangular_NuT_v1",
+        "air_reynolds_min": 120.0,
+        "air_reynolds_max": 10000.0,
+        "liquid_reynolds_max_exclusive": 2000.0,
+        "air_alpha_min": 0.134,
+        "air_alpha_max": 0.997,
+        "air_delta_min": 0.012,
+        "air_delta_max": 0.048,
+        "air_gamma_min": 0.041,
+        "air_gamma_max": 0.121
+      }
+    },
+    "settings": {
+      "sizing": {
+        "source_case": "cases/C0024/reference_design.json",
+        "load_basis": "peak module battery heat, multiplied by 1.20",
+        "heat_margin_fraction": 0.2,
+        "width_scale_bounds": [
+          0.8,
+          1.2
+        ],
+        "layer_scale_bounds": [
+          0.8,
+          1.2
+        ],
+        "depth_scale_bounds": [
+          0.5,
+          1.5
+        ],
+        "width_samples": 5,
+        "depth_increment_m": 0.001,
+        "max_radiator_mass_ratio": 1.2,
+        "max_air_pressure_ratio": 1.2,
+        "max_liquid_pressure_ratio": 1.2,
+        "inventory_offset_kg": 0.1
+      },
+      "fluid_evaluation": "constant_reference"
+    },
+    "task": {
+      "definition_file": "data/missions/PARK25_1764s.json"
+    },
+    "overrides": {},
+    "object_ids": {
+      "battery": "INR18650-30Q-R01",
+      "layout": "LC20x16-R01",
+      "coldplate": "G8x3x410-C0003R07",
+      "water": "Water-25C-R01",
+      "boundary": "Standard-25C-1s-R01",
+      "model": "LC20-THREE-WALL-R01",
+      "evaluation": "45C-5K-R01",
+      "stages": "PARK25-1764s-STAGES",
+      "air": "Air-25C-C0024R01",
+      "radiator": "C0024R01-243x183.95x65",
+      "system": "LC-C0024R03",
+      "pump": "PUMP-CONCEPT-R01",
+      "radiator_model": "radiator_plate_fin-R01"
+    },
+    "sources": [
+      {
+        "file": "cases/C0024/case.json",
+        "sha256": "0243b4f6b7c71ad8f9e9298177110990a728b4b9a5972a5a053e5ff5e82ccc61"
+      },
+      {
+        "file": "config/boundaries/standard_25C.json",
+        "sha256": "04bcf22d1654332070f15659f8cbb52405023f3669102ee230ef4862925445e2"
+      },
+      {
+        "file": "config/components/battery_INR18650_30Q.json",
+        "sha256": "8cc41d7db9e02a0c22af00d5188a53a3cd400a41791193c98d7224a71c261cd4"
+      },
+      {
+        "file": "config/components/coldplate_G8x3x410.json",
+        "sha256": "553010616a9056c9b2c346954c47269b42a5b9ec0ab0784059e3877abc501a96"
+      },
+      {
+        "file": "config/components/liquid_pump_concept.json",
+        "sha256": "1753a1fc965ed516fda738661564ddf018f5ae6bc82a3f09e8dce07eb6f8c0e6"
+      },
+      {
+        "file": "config/components/module_20x16.json",
+        "sha256": "5fb95566a84ff9abe80f4fd2ab03f54ed2bac0980bf34b966df088668cb358b3"
+      },
+      {
+        "file": "config/components/radiator_C0024R01.json",
+        "sha256": "50fe15936a265b7bcb9d90978de608ac03e123ef65b52ff083b5b818d3ebc38f"
+      },
+      {
+        "file": "config/evaluation/thermal_limits_45C_5K.json",
+        "sha256": "d2bd85ae4611dfa921a5f49394f8d78331207c3434dbf7e42360f756465e267a"
+      },
+      {
+        "file": "config/fluids/air_25C.json",
+        "sha256": "1d614ca3155fdc03a13152bb62ee9e8d4b4a031dd3a4eb69e219cbff35228f76"
+      },
+      {
+        "file": "config/fluids/water_25C.json",
+        "sha256": "f784a967614b4a18291fa4d038debbc50ae4969ca8a977805bf010449f778474"
+      },
+      {
+        "file": "config/missions/park25_1764s_stages.json",
+        "sha256": "11a34a263b501bb4a9b643e8649d095c75ddc02b9fedffdbc3317110c79d7e80"
+      },
+      {
+        "file": "config/models/lc20_three_wall.json",
+        "sha256": "36c06adabe842bc9cdd2e782acc6afd1a55188504183048894f75100c0c36bb9"
+      },
+      {
+        "file": "config/models/radiator_plate_fin.json",
+        "sha256": "50a2b9eef58cf7878b02629cda00543b3dab8f3577558009cf5993e281fe9de0"
+      },
+      {
+        "file": "config/schemas/battery.schema.json",
+        "sha256": "7c4354ff260daa3694aa9fecff50942dfaef41df9ae77d33c8bf9acd78e0916c"
+      },
+      {
+        "file": "config/schemas/boundary.schema.json",
+        "sha256": "fddd5ea4fe27338ce8998595c9fb1db1752453352cf234bfac8792c63bb0bf18"
+      },
+      {
+        "file": "config/schemas/c0024_settings.schema.json",
+        "sha256": "24e27b85158ec028f20b6f18476e6cd0d6c75e36d501fb2d20d2f011b980d84d"
+      },
+      {
+        "file": "config/schemas/case.schema.json",
+        "sha256": "5b54da0fea4e93f7568be1fb697d563bfbf2ffb9160a48ea92c7c2207070b9a2"
+      },
+      {
+        "file": "config/schemas/coldplate.schema.json",
+        "sha256": "4c17c10cabfcf9d4d62312cc416eb3184f5b16277c65c06ce3f69dc41d17886b"
+      },
+      {
+        "file": "config/schemas/evaluation.schema.json",
+        "sha256": "9e665350af6c363a34aa8e2f295299c48600b6180714245cac383e360372dfbe"
+      },
+      {
+        "file": "config/schemas/fluid_reference.schema.json",
+        "sha256": "5f2f133b5034e8b6241c14eb10ea06462c059e1651e313e34d5319ab5c7f3ddb"
+      },
+      {
+        "file": "config/schemas/lc_model.schema.json",
+        "sha256": "0cffb2981f75b8d736bda0bff5c20dc2a05c343a9678b22c94afa1569601c491"
+      },
+      {
+        "file": "config/schemas/liquid_loop.schema.json",
+        "sha256": "e02fdb7ff8f11da307268d9c189ebb9bdc7812b8094efecad01a7f79d7065519"
+      },
+      {
+        "file": "config/schemas/liquid_pump.schema.json",
+        "sha256": "19f5043d3bc4d27983fab10a30384fd89659ff8b77509b0e6688e8102c9261bc"
+      },
+      {
+        "file": "config/schemas/mission_stages.schema.json",
+        "sha256": "c838ede352a44f6bcb1acccb1c5f287df172fe33be2b9ed913a3d37734864c2d"
+      },
+      {
+        "file": "config/schemas/module_layout.schema.json",
+        "sha256": "f66cfe7e9935f9d789e6cab2600a5f6c718de042316dcce61d10331665c3f421"
+      },
+      {
+        "file": "config/schemas/radiator.schema.json",
+        "sha256": "908386b256600e9a5e6fda4e261b766b1b92ec9b1e79f15a1e00fbecdbd4f2cb"
+      },
+      {
+        "file": "config/schemas/radiator_model.schema.json",
+        "sha256": "f8169451c60070b38de7aeae23b33e2d280666febe7416c894c4a7aa86ae5053"
+      },
+      {
+        "file": "config/systems/liquid_loop_C0024R03.json",
+        "sha256": "fec61e00f94faa25e0e348944b6325b81615c3082cdccffaf370f23b35cef0ad"
+      }
+    ],
+    "signature": "6a4ac4aa1e61356c610152e1c14915c098311535d759a853400166285e5bee85"
+  }
+}

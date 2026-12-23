@@ -1,0 +1,64 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "object_type": {
+      "type": "string",
+      "minLength": 1,
+      "const": "lc_model"
+    },
+    "object_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "nusselt_id": {
+          "type": "string",
+          "minLength": 1,
+          "const": "QuMudawar2003-Eq11-three-wall"
+        },
+        "heated_walls": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "const": 3,
+          "unit": "1"
+        },
+        "temperature_rise_limit_K": {
+          "type": "number",
+          "unit": "K"
+        },
+        "time_step_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "const": 1.0,
+          "unit": "s"
+        },
+        "energy_feedback": {
+          "type": "boolean",
+          "const": false
+        }
+      },
+      "required": [
+        "nusselt_id",
+        "heated_walls",
+        "temperature_rise_limit_K",
+        "time_step_s",
+        "energy_feedback"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_id",
+    "parameters"
+  ],
+  "additionalProperties": false
+}

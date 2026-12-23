@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "fluid_evaluation": {
+      "type": "string",
+      "const": "constant_reference"
+    }
+  },
+  "required": [
+    "fluid_evaluation"
+  ],
+  "additionalProperties": false
+}

@@ -1,4 +1,4 @@
-"""Publish the rounded Park mission using CP-derived stage currents."""
+"""Generate rounded Park mission drafts without modifying shared inputs."""
 import json
 from pathlib import Path
 import sys
@@ -10,11 +10,11 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from cases.C0023.current_sensitivity import P, simulate, simulation_inputs
-from cases.C0026.mission_kinematics import DOC, V, VX, VZ
+from cases.C0026.mission_kinematics import DOC, OUT, V, VX, VZ
 from lib.mission_io import load_excel_mission
 
 NAME = "PARK25_1764s"
-DEST = ROOT / "data/missions"
+DEST = OUT / 'missions'
 DT = np.array([12, 30, 140, 1220, 140, 30, 180, 12])
 BOUND = np.r_[0, DT.cumsum()]
 
@@ -23,7 +23,7 @@ def save_json(path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
 
 
-def publish_schedule(table):
+def write_schedule_candidates(table):
     stages = json.loads((ROOT / "config/missions/park25_stages.json").read_text())
     stages["object_id"] = "PARK25-1764s-STAGES"
     params = stages["parameters"]
@@ -34,7 +34,7 @@ def publish_schedule(table):
         stage.update(start_s=row.start_s, end_s=row.end_s)
         entries.append(f"\t{{{row.start_s}.0, {row.end_s}.0, {row.C_rate:.14f}}},")
     entries.append(f"\t{{{BOUND[-1]}.0, 1.0e20, 0.0}}")
-    save_json(ROOT / "config/missions/park25_1764s_stages.json", stages)
+    save_json(DEST / 'park25_1764s_stages.json', stages)
 
     reference = (ROOT / "data/C0023/battery_heat_source_reference.c").read_bytes()
     first = reference.index(b"{", reference.index(b"static CrateSegment g_crate_schedule[]"))
@@ -46,6 +46,7 @@ def publish_schedule(table):
 
 
 def run():
+    DEST.mkdir(parents=True, exist_ok=True)
     source = pd.read_excel(DOC / "Park2025_Fig10_audit.xlsx", sheet_name=1)
     np.testing.assert_allclose(source["稿件 kW"], P.power_kW)
     power = source["图10功率 kW"].to_numpy()
@@ -112,8 +113,8 @@ def run():
                                          speed_m_s=(V/3.6).tolist()),
                       note="Park 2025 Fig. 10(a) digitized stage demand. CP stage mean current, 3 Ah. See Stages sheet.")
     save_json(DEST / f"{NAME}.json", definition)
-    publish_schedule(table)
-    check = load_excel_mission(ROOT, dict(definition_file=f"data/missions/{NAME}.json"))
+    write_schedule_candidates(table)
+    check = load_excel_mission(ROOT, dict(definition_file=(DEST / f'{NAME}.json').relative_to(ROOT).as_posix()))
     np.testing.assert_allclose(check.heat[:-1], matched.q_W)
     np.testing.assert_allclose(check.speed, speed)
     np.testing.assert_array_equal(check.time, time)
@@ -130,7 +131,7 @@ def run():
         ax.grid(alpha=.2)
     axes[0].legend()
     axes[-1].set(xlabel="Mission time (s)", xlim=(0, time[-1]))
-    fig.savefig(DOC / f"{NAME}.png", dpi=160)
+    fig.savefig(OUT / f"{NAME}.png", dpi=160)
     plt.close(fig)
 
 

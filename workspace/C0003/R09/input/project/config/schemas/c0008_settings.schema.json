@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "properties": {
+    "SOLVER_SETTINGS": {
+      "type": "object",
+      "properties": {
+        "solver_tol": {
+          "type": "number",
+          "unit": "1"
+        },
+        "solver_maxiter": {
+          "type": "integer",
+          "unit": "1"
+        }
+      },
+      "required": [
+        "solver_tol",
+        "solver_maxiter"
+      ],
+      "additionalProperties": false
+    },
+    "fluid_evaluation": {
+      "type": "string",
+      "minLength": 1,
+      "const": "at_inlet"
+    },
+    "cooling_mode": {
+      "type": "string",
+      "minLength": 1,
+      "const": "all_mission"
+    }
+  },
+  "required": [
+    "SOLVER_SETTINGS",
+    "fluid_evaluation",
+    "cooling_mode"
+  ],
+  "additionalProperties": false
+}

@@ -93,7 +93,7 @@ def evaluate():
     plot_pareto(extension, 'C0004 R07     /     1764 s     /     25 °C     /     2.25 m/s     /     Equal-weight minimax',
                 ROOT / 'out/C0004/C0004R07_pareto')
     print(required[['s_gap_mm','V_air_m_s','Tmax_C','total_kJ']])
-    with pd.ExcelWriter(DATA / 'C0004R07_gap_MOO.xlsx', engine='openpyxl') as writer:
+    with pd.ExcelWriter(ROOT / 'out/C0004/C0004R07_gap_MOO.xlsx', engine='openpyxl') as writer:
         required.to_excel(writer, sheet_name='Minimum velocity', index=False)
         for title, frame in [('Seven gaps', catalogue), ('Step 0.01 mm', dense), ('2.25 m_s', extension),
                              ('2.25 dense', extended_dense)]:
@@ -152,8 +152,8 @@ def plot(catalogue, dense):
         ax.plot(dense.index, dense.Tmax_C)
         ax.axhline(45, color='firebrick', ls='--')
         ax.set(xlabel='Cell gap (mm)', ylabel='Peak (°C)', title='25 °C, 1.5 m/s   |   No feasible gap')
-        extra = pd.read_excel(DATA / 'C0004R07_gap_MOO.xlsx', sheet_name='2.25 m_s')
-        fine = pd.read_excel(DATA / 'C0004R07_gap_MOO.xlsx', sheet_name='2.25 dense')
+        extra = pd.read_excel(ROOT / 'out/C0004/C0004R07_gap_MOO.xlsx', sheet_name='2.25 m_s')
+        fine = pd.read_excel(ROOT / 'out/C0004/C0004R07_gap_MOO.xlsx', sheet_name='2.25 dense')
         detail.plot(fine.s_gap_mm, fine.J, label='0.01 mm grid')
         detail.scatter(extra.s_gap_mm, extra.J, label='Discrete grid', color='firebrick')
         detail.legend()

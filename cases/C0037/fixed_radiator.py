@@ -2,6 +2,8 @@
 from copy import deepcopy
 import hashlib
 import json
+
+from cases.C0037.mass_energy import sensitivity_summary
 from pathlib import Path
 
 import numpy as np
@@ -83,7 +85,8 @@ def run():
     OUT.mkdir(parents=True,exist_ok=True)
     base=load_liquid_loop_case(ROOT/'cases/C0024/case.json')
     assert len(base.mission.time)==1765
-    km=json.loads((ROOT/'out/C0037/summary.json').read_text())['km_kJ_kg']
+    sensitivity=sensitivity_summary()
+    km=sensitivity['km_kJ_kg']
     book=ROOT/'data/C0003/C0003R08_geometry.xlsx'
     operating=pd.read_excel(book,sheet_name='operating').query('inlet_C==25')
     assert len(operating)==36
@@ -124,7 +127,7 @@ def run():
     with pd.ExcelWriter(OUT/'ranking.xlsx',engine='openpyxl') as writer:
         for name,data in tables.items():
             data.to_excel(writer,sheet_name=name,index=False,freeze_panes=(1,1))
-    report=dict(km_kJ_kg=km,baseline_A2=baseline,matched_reference_check=check,
+    report=dict(km_kJ_kg=km,km_source=sensitivity,baseline_A2=baseline,matched_reference_check=check,
                 fixed_radiator=to_plain(base.config),fixed_outlet_policy=to_plain(base.outletSettings),
                 heat_sum_J_cell=float(base.mission.heat[:-1].sum()),
                 source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in

@@ -1,0 +1,59 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "object_type": {
+      "type": "string",
+      "minLength": 1,
+      "const": "boundary"
+    },
+    "object_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "initial_temperature_C": {
+          "type": "number",
+          "unit": "degC"
+        },
+        "air_inlet_temperature_C": {
+          "type": "number",
+          "unit": "degC"
+        },
+        "coolant_inlet_temperature_C": {
+          "type": "number",
+          "unit": "degC"
+        },
+        "time_step_s": {
+          "type": "number",
+          "unit": "s"
+        },
+        "pressure_Pa": {
+          "type": "number",
+          "unit": "Pa"
+        }
+      },
+      "required": [
+        "initial_temperature_C",
+        "air_inlet_temperature_C",
+        "coolant_inlet_temperature_C",
+        "time_step_s",
+        "pressure_Pa"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_id",
+    "parameters"
+  ],
+  "additionalProperties": false
+}

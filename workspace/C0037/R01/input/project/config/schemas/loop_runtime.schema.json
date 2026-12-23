@@ -1,0 +1,753 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resolved liquid-loop runtime contract 3.0.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "3.0.0"
+    },
+    "model_id": {
+      "type": "string",
+      "const": "LC20_PLATE_FIN_V1"
+    },
+    "authority": {
+      "type": "string",
+      "const": "eBATS"
+    },
+    "design_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units": {
+      "type": "object",
+      "properties": {
+        "length": {
+          "type": "string",
+          "const": "m"
+        },
+        "temperature": {
+          "type": "string",
+          "const": "degC"
+        },
+        "temperature_difference": {
+          "type": "string",
+          "const": "K"
+        },
+        "mass": {
+          "type": "string",
+          "const": "kg"
+        },
+        "time": {
+          "type": "string",
+          "const": "s"
+        },
+        "pressure": {
+          "type": "string",
+          "const": "Pa"
+        },
+        "power": {
+          "type": "string",
+          "const": "W"
+        },
+        "energy": {
+          "type": "string",
+          "const": "J"
+        }
+      },
+      "required": [
+        "length",
+        "temperature",
+        "temperature_difference",
+        "mass",
+        "time",
+        "pressure",
+        "power",
+        "energy"
+      ],
+      "additionalProperties": false
+    },
+    "coldplate": {
+      "type": "object",
+      "runtime_path": "coldplate",
+      "properties": {
+        "design_revision": {
+          "type": "string",
+          "runtime_field": "designRevision",
+          "unit": "1"
+        },
+        "nominal_flow_kg_s": {
+          "type": "number",
+          "runtime_field": "nominalFlow",
+          "unit": "kg/s",
+          "exclusiveMinimum": 0
+        },
+        "num_segments": {
+          "type": "integer",
+          "runtime_field": "numSegments",
+          "unit": "1",
+          "exclusiveMinimum": 0,
+          "const": 20
+        },
+        "num_parallel_channels": {
+          "type": "integer",
+          "runtime_field": "numParallelChannels",
+          "unit": "1",
+          "exclusiveMinimum": 0
+        },
+        "transverse_cells": {
+          "type": "integer",
+          "runtime_field": "transverseCells",
+          "unit": "1",
+          "exclusiveMinimum": 0
+        },
+        "cell_mass_kg": {
+          "type": "number",
+          "runtime_field": "cellMass",
+          "unit": "kg",
+          "exclusiveMinimum": 0
+        },
+        "cell_specific_heat_J_kg_K": {
+          "type": "number",
+          "runtime_field": "cellSpecificHeat",
+          "unit": "J/(kg*K)",
+          "exclusiveMinimum": 0
+        },
+        "channel_width_m": {
+          "type": "number",
+          "runtime_field": "channelWidth",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "channel_height_m": {
+          "type": "number",
+          "runtime_field": "channelHeight",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "channel_length_m": {
+          "type": "number",
+          "runtime_field": "channelLength",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "plate_thickness_m": {
+          "type": "number",
+          "runtime_field": "plateThickness",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "plate_conductivity_W_m_K": {
+          "type": "number",
+          "runtime_field": "plateConductivity",
+          "unit": "W/(m*K)",
+          "exclusiveMinimum": 0
+        },
+        "coolant_specific_heat_J_kg_K": {
+          "type": "number",
+          "runtime_field": "coolantSpecificHeat",
+          "unit": "J/(kg*K)",
+          "exclusiveMinimum": 0
+        },
+        "coolant_conductivity_W_m_K": {
+          "type": "number",
+          "runtime_field": "coolantConductivity",
+          "unit": "W/(m*K)",
+          "exclusiveMinimum": 0
+        },
+        "inlet_temperature_C": {
+          "type": "number",
+          "runtime_field": "inletTemperature",
+          "unit": "degC"
+        },
+        "temperature_rise_limit_K": {
+          "type": "number",
+          "runtime_field": "temperatureRiseLimit",
+          "unit": "K",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "design_revision",
+        "nominal_flow_kg_s",
+        "num_segments",
+        "num_parallel_channels",
+        "transverse_cells",
+        "cell_mass_kg",
+        "cell_specific_heat_J_kg_K",
+        "channel_width_m",
+        "channel_height_m",
+        "channel_length_m",
+        "plate_thickness_m",
+        "plate_conductivity_W_m_K",
+        "coolant_specific_heat_J_kg_K",
+        "coolant_conductivity_W_m_K",
+        "inlet_temperature_C",
+        "temperature_rise_limit_K"
+      ],
+      "additionalProperties": false
+    },
+    "radiator": {
+      "type": "object",
+      "runtime_path": "",
+      "properties": {
+        "width_m": {
+          "type": "number",
+          "runtime_field": "width",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "height_m": {
+          "type": "number",
+          "runtime_field": "height",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "air_flow_length_m": {
+          "type": "number",
+          "runtime_field": "depth",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "layer_pairs": {
+          "type": "integer",
+          "runtime_field": "layers",
+          "unit": "1",
+          "exclusiveMinimum": 0
+        },
+        "air_fin_height_m": {
+          "type": "number",
+          "runtime_field": "airFinHeight",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "air_fin_pitch_m": {
+          "type": "number",
+          "runtime_field": "airFinPitch",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "air_fin_thickness_m": {
+          "type": "number",
+          "runtime_field": "airFinThickness",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "air_fin_length_m": {
+          "type": "number",
+          "runtime_field": "airFinLength",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "liquid_fin_height_m": {
+          "type": "number",
+          "runtime_field": "liquidFinHeight",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "liquid_fin_pitch_m": {
+          "type": "number",
+          "runtime_field": "liquidFinPitch",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "liquid_fin_thickness_m": {
+          "type": "number",
+          "runtime_field": "liquidFinThickness",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "wall_thickness_m": {
+          "type": "number",
+          "runtime_field": "wallThickness",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "wall_conductivity_W_m_K": {
+          "type": "number",
+          "runtime_field": "wallConductivity",
+          "unit": "W/(m*K)",
+          "exclusiveMinimum": 0
+        },
+        "solid_density_kg_m3": {
+          "type": "number",
+          "runtime_field": "solidDensity",
+          "unit": "kg/m3",
+          "exclusiveMinimum": 0
+        },
+        "header_length_m": {
+          "type": "number",
+          "runtime_field": "headerLength",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "header_thickness_m": {
+          "type": "number",
+          "runtime_field": "headerThickness",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "header_void_fraction": {
+          "type": "number",
+          "runtime_field": "headerVoidFraction",
+          "unit": "1",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "header_loss_k": {
+          "type": "number",
+          "runtime_field": "headerLossK",
+          "unit": "1",
+          "minimum": 0
+        },
+        "kair": {
+          "type": "number",
+          "runtime_field": "Kair",
+          "unit": "1",
+          "minimum": 0
+        },
+        "kliquid": {
+          "type": "number",
+          "runtime_field": "Kliquid",
+          "unit": "1",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "width_m",
+        "height_m",
+        "air_flow_length_m",
+        "layer_pairs",
+        "air_fin_height_m",
+        "air_fin_pitch_m",
+        "air_fin_thickness_m",
+        "air_fin_length_m",
+        "liquid_fin_height_m",
+        "liquid_fin_pitch_m",
+        "liquid_fin_thickness_m",
+        "wall_thickness_m",
+        "wall_conductivity_W_m_K",
+        "solid_density_kg_m3",
+        "header_length_m",
+        "header_thickness_m",
+        "header_void_fraction",
+        "header_loss_k",
+        "kair",
+        "kliquid"
+      ],
+      "additionalProperties": false
+    },
+    "fluid_properties": {
+      "type": "object",
+      "runtime_path": "",
+      "properties": {
+        "rho_liquid_kg_m3": {
+          "type": "number",
+          "runtime_field": "rhoLiquid",
+          "unit": "kg/m3",
+          "exclusiveMinimum": 0
+        },
+        "mu_liquid_Pa_s": {
+          "type": "number",
+          "runtime_field": "muLiquid",
+          "unit": "Pa*s",
+          "exclusiveMinimum": 0
+        },
+        "cp_liquid_J_kg_K": {
+          "type": "number",
+          "runtime_field": "cpLiquid",
+          "unit": "J/(kg*K)",
+          "exclusiveMinimum": 0
+        },
+        "k_liquid_W_m_K": {
+          "type": "number",
+          "runtime_field": "kLiquid",
+          "unit": "W/(m*K)",
+          "exclusiveMinimum": 0
+        },
+        "rho_air_kg_m3": {
+          "type": "number",
+          "runtime_field": "rhoAir",
+          "unit": "kg/m3",
+          "exclusiveMinimum": 0
+        },
+        "mu_air_Pa_s": {
+          "type": "number",
+          "runtime_field": "muAir",
+          "unit": "Pa*s",
+          "exclusiveMinimum": 0
+        },
+        "cp_air_J_kg_K": {
+          "type": "number",
+          "runtime_field": "cpAir",
+          "unit": "J/(kg*K)",
+          "exclusiveMinimum": 0
+        },
+        "k_air_W_m_K": {
+          "type": "number",
+          "runtime_field": "kAir",
+          "unit": "W/(m*K)",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "rho_liquid_kg_m3",
+        "mu_liquid_Pa_s",
+        "cp_liquid_J_kg_K",
+        "k_liquid_W_m_K",
+        "rho_air_kg_m3",
+        "mu_air_Pa_s",
+        "cp_air_J_kg_K",
+        "k_air_W_m_K"
+      ],
+      "additionalProperties": false
+    },
+    "operating_point": {
+      "type": "object",
+      "runtime_path": "",
+      "properties": {
+        "air_inlet_temperature_C": {
+          "type": "number",
+          "runtime_field": "ambientTemperature",
+          "unit": "degC"
+        },
+        "initial_temperature_C": {
+          "type": "number",
+          "runtime_field": "initialTemperature",
+          "unit": "degC"
+        },
+        "time_step_s": {
+          "type": "number",
+          "runtime_field": "timeStep",
+          "unit": "s",
+          "exclusiveMinimum": 0,
+          "const": 1
+        },
+        "liquid_mass_flow_kg_s": {
+          "type": "number",
+          "runtime_field": "liquidFlow",
+          "unit": "kg/s",
+          "exclusiveMinimum": 0
+        },
+        "air_mass_flow_kg_s": {
+          "type": "number",
+          "runtime_field": "airFlow",
+          "unit": "kg/s",
+          "exclusiveMinimum": 0
+        },
+        "heat_load_W": {
+          "type": "number",
+          "runtime_field": "designHeatW",
+          "unit": "1",
+          "exclusiveMinimum": 0
+        },
+        "liquid_inlet_temperature_C": {
+          "type": "number",
+          "runtime_field": "designHotInlet",
+          "unit": "degC"
+        },
+        "face_velocity_m_s": {
+          "type": "number",
+          "runtime_field": "faceVelocity",
+          "unit": "m/s",
+          "exclusiveMinimum": 0
+        },
+        "cruise_speed_m_s": {
+          "type": "number",
+          "runtime_field": "cruiseSpeed",
+          "unit": "m/s",
+          "exclusiveMinimum": 0
+        },
+        "pressure_Pa": {
+          "type": "number",
+          "runtime_field": "pressure",
+          "unit": "Pa",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "air_inlet_temperature_C",
+        "initial_temperature_C",
+        "time_step_s",
+        "liquid_mass_flow_kg_s",
+        "air_mass_flow_kg_s",
+        "heat_load_W",
+        "liquid_inlet_temperature_C",
+        "face_velocity_m_s",
+        "cruise_speed_m_s",
+        "pressure_Pa"
+      ],
+      "additionalProperties": false
+    },
+    "loop_installation": {
+      "type": "object",
+      "runtime_path": "",
+      "properties": {
+        "coolant_inventory_kg": {
+          "type": "number",
+          "runtime_field": "coolantInventory",
+          "unit": "kg",
+          "exclusiveMinimum": 0
+        },
+        "pipe_length_m": {
+          "type": "number",
+          "runtime_field": "pipeLength",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "pipe_diameter_m": {
+          "type": "number",
+          "runtime_field": "pipeDiameter",
+          "unit": "m",
+          "exclusiveMinimum": 0
+        },
+        "kpipe": {
+          "type": "number",
+          "runtime_field": "Kpipe",
+          "unit": "1",
+          "minimum": 0
+        },
+        "pump_efficiency": {
+          "type": "number",
+          "runtime_field": "pumpEfficiency",
+          "unit": "1",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "fan_efficiency": {
+          "type": "number",
+          "runtime_field": "fanEfficiency",
+          "unit": "1",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "inlet_pressure_recovery": {
+          "type": "number",
+          "runtime_field": "inletPressureRecovery",
+          "unit": "1",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "propeller_efficiency": {
+          "type": "number",
+          "runtime_field": "propellerEfficiency",
+          "unit": "1",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "motor_efficiency": {
+          "type": "number",
+          "runtime_field": "motorEfficiency",
+          "unit": "1",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "inverter_efficiency": {
+          "type": "number",
+          "runtime_field": "inverterEfficiency",
+          "unit": "1",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "duct_loss_k": {
+          "type": "number",
+          "runtime_field": "ductLossK",
+          "unit": "1",
+          "minimum": 0
+        },
+        "fan_shutoff_pressure_Pa": {
+          "type": "number",
+          "runtime_field": "fanShutoffPressure",
+          "unit": "Pa",
+          "exclusiveMinimum": 0
+        },
+        "fan_free_flow_ratio": {
+          "type": "number",
+          "runtime_field": "fanFreeFlowRatio",
+          "unit": "1",
+          "exclusiveMinimum": 0
+        },
+        "air_supply_mode": {
+          "type": "string",
+          "runtime_field": "airSupplyMode",
+          "unit": "1",
+          "const": "ram-with-fan-assist"
+        },
+        "thrust_credit": {
+          "type": "boolean",
+          "runtime_field": "thrustCredit",
+          "unit": "1"
+        },
+        "exit_area_m2": {
+          "type": "number",
+          "runtime_field": "exitArea",
+          "unit": "1",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "coolant_inventory_kg",
+        "pipe_length_m",
+        "pipe_diameter_m",
+        "kpipe",
+        "pump_efficiency",
+        "fan_efficiency",
+        "inlet_pressure_recovery",
+        "exit_area_m2",
+        "propeller_efficiency",
+        "motor_efficiency",
+        "inverter_efficiency",
+        "duct_loss_k",
+        "fan_shutoff_pressure_Pa",
+        "fan_free_flow_ratio",
+        "air_supply_mode",
+        "thrust_credit"
+      ],
+      "additionalProperties": false
+    },
+    "model_context": {
+      "type": "object",
+      "runtime_path": "",
+      "properties": {
+        "model_version": {
+          "type": "string",
+          "runtime_field": "modelVersion",
+          "unit": "1"
+        },
+        "search_fraction": {
+          "type": "number",
+          "runtime_field": "searchFraction",
+          "unit": "1",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "optimization_samples": {
+          "type": "integer",
+          "runtime_field": "optimizationSamples",
+          "unit": "1",
+          "exclusiveMinimum": 0
+        },
+        "design_approved": {
+          "type": "boolean",
+          "runtime_field": "designApproved",
+          "unit": "1"
+        },
+        "source": {
+          "type": "string",
+          "runtime_field": "source",
+          "unit": "1"
+        },
+        "assumptions": {
+          "type": "string",
+          "runtime_field": "assumptions",
+          "unit": "1"
+        },
+        "design_sized": {
+          "type": "boolean",
+          "runtime_field": "designSized",
+          "unit": "1"
+        }
+      },
+      "required": [
+        "model_version",
+        "search_fraction",
+        "optimization_samples",
+        "design_approved",
+        "source",
+        "assumptions",
+        "design_sized"
+      ],
+      "additionalProperties": false
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "definition_file": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "definition_file"
+      ],
+      "additionalProperties": false
+    },
+    "outlet_policy": {
+      "type": "object",
+      "runtime_path": "outletSettings",
+      "properties": {
+        "include_mechanism_model": {
+          "type": "boolean",
+          "runtime_field": "includeMechanismModel",
+          "unit": "1"
+        },
+        "energy_scope": {
+          "type": "string",
+          "runtime_field": "energyScope",
+          "unit": "1"
+        },
+        "switch_margin_W": {
+          "type": "number",
+          "runtime_field": "switchMarginW",
+          "unit": "1",
+          "minimum": 0
+        },
+        "minimum_dwell_s": {
+          "type": "number",
+          "runtime_field": "minimumDwell_s",
+          "unit": "s",
+          "minimum": 0
+        },
+        "stroke_time_s": {
+          "type": "number",
+          "runtime_field": "strokeTime_s",
+          "unit": "s",
+          "exclusiveMinimum": 0
+        },
+        "move_power_W": {
+          "type": "number",
+          "runtime_field": "movePower_W",
+          "unit": "1",
+          "minimum": 0
+        },
+        "hold_power_W": {
+          "type": "number",
+          "runtime_field": "holdPower_W",
+          "unit": "1",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "switch_margin_W",
+        "minimum_dwell_s",
+        "stroke_time_s",
+        "move_power_W",
+        "hold_power_W",
+        "include_mechanism_model",
+        "energy_scope"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "model_id",
+    "authority",
+    "design_id",
+    "units",
+    "coldplate",
+    "radiator",
+    "fluid_properties",
+    "operating_point",
+    "loop_installation",
+    "model_context",
+    "task",
+    "outlet_policy",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

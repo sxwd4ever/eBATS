@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "object_type": {
+      "type": "string",
+      "minLength": 1,
+      "const": "battery"
+    },
+    "object_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mass_kg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "kg"
+        },
+        "specific_heat_J_kg_K": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "J/(kg*K)"
+        },
+        "diameter_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "m"
+        },
+        "height_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "unit": "m"
+        }
+      },
+      "required": [
+        "mass_kg",
+        "specific_heat_J_kg_K",
+        "diameter_m",
+        "height_m"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_id",
+    "parameters"
+  ],
+  "additionalProperties": false
+}

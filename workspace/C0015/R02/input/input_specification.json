@@ -1,0 +1,37 @@
+{
+  "CaseID": "C0015",
+  "upstream_candidate": "workspace/C0003/R09",
+  "upstream_manifest_sha256": "339cc747c2bbd9ea9e1280104739b9915f5556e0f2468004908a22d6dd08afca",
+  "upstream_approval": "pending; not an archived SourceResult",
+  "selected_sample_file": "workspace\\C0003\\R09\\input\\replay_tables\\equivalent_energy\\LC_stage2.csv",
+  "geometry": {
+    "design": "G8x3x400",
+    "parallel_channels": 28,
+    "total_flow_kg_s": 0.07,
+    "channel_width_mm": 8.0,
+    "channel_height_mm": 3.0,
+    "channel_length_mm": 400.0,
+    "plate_width_m": 0.288,
+    "minimum_spacing_m": 0.001,
+    "bottom_thickness_m": 0.002,
+    "axial_settings": {
+      "nodes_per_cell": 64,
+      "cell_axial_conductivity_W_m_K": 35.0,
+      "tim_thickness_m": 0.00051,
+      "tim_conductivity_W_m_K": 3.2
+    },
+    "cell_diameter_m": 0.018,
+    "cell_height_m": 0.065
+  },
+  "heat_source": "A2 Excel referenced by PARK25_1764s.json",
+  "duration_s": 1764,
+  "initial_temperature_C": 25.0,
+  "cell_volume_m3": 1.654048532115026e-05,
+  "sample_policy": "piecewise constant on [start_s,end_s)",
+  "reference_peak_C": 43.56603525758883,
+  "reference_spread_K": 0.9108486411789016,
+  "export_minus_selected": {
+    "peak_C": 0.0,
+    "cell_mean_spread_K": 0.0
+  }
+}

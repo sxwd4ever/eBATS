@@ -1,0 +1,101 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "object_type": {
+      "type": "string",
+      "const": "radiator_model"
+    },
+    "object_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "implementation_id": {
+          "type": "string",
+          "const": "LC20_PLATE_FIN_V1"
+        },
+        "air_correlation": {
+          "type": "string",
+          "const": "offset_strip_fin_j_f_v1"
+        },
+        "liquid_correlation": {
+          "type": "string",
+          "const": "plain_rectangular_NuT_v1"
+        },
+        "air_reynolds_min": {
+          "type": "number",
+          "const": 120.0,
+          "unit": "1"
+        },
+        "air_reynolds_max": {
+          "type": "number",
+          "const": 10000.0,
+          "unit": "1"
+        },
+        "liquid_reynolds_max_exclusive": {
+          "type": "number",
+          "const": 2000.0,
+          "unit": "1"
+        },
+        "air_alpha_min": {
+          "type": "number",
+          "const": 0.134,
+          "unit": "1"
+        },
+        "air_alpha_max": {
+          "type": "number",
+          "const": 0.997,
+          "unit": "1"
+        },
+        "air_delta_min": {
+          "type": "number",
+          "const": 0.012,
+          "unit": "1"
+        },
+        "air_delta_max": {
+          "type": "number",
+          "const": 0.048,
+          "unit": "1"
+        },
+        "air_gamma_min": {
+          "type": "number",
+          "const": 0.041,
+          "unit": "1"
+        },
+        "air_gamma_max": {
+          "type": "number",
+          "const": 0.121,
+          "unit": "1"
+        }
+      },
+      "required": [
+        "implementation_id",
+        "air_correlation",
+        "liquid_correlation",
+        "air_reynolds_min",
+        "air_reynolds_max",
+        "liquid_reynolds_max_exclusive",
+        "air_alpha_min",
+        "air_alpha_max",
+        "air_delta_min",
+        "air_delta_max",
+        "air_gamma_min",
+        "air_gamma_max"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_id",
+    "parameters"
+  ],
+  "additionalProperties": false
+}

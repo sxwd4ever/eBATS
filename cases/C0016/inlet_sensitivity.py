@@ -7,7 +7,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from cases.C0016.park_validation import DATA, park, models, solve
+from cases.C0016.park_validation import DATA, DOC, park, models, solve
 
 
 def run():
@@ -41,7 +41,7 @@ def run():
     table = pd.DataFrame(results)
     for key in ['end_max','end_min','max_spread']:
         table['delta_'+key] = table[key]-table.inlet_C.map(table[table.model.eq('Student')].set_index('inlet_C')[key])
-    with pd.ExcelWriter(DATA/'C0016R02_inlet.xlsx',engine='openpyxl') as writer:
+    with pd.ExcelWriter(DOC/'C0016R02_inlet.xlsx',engine='openpyxl') as writer:
         for name, frame in [('Summary',table),('Columns',pd.DataFrame(columns))]:
             frame.to_excel(writer,sheet_name=name,index=False,freeze_panes=(1,3))
             for col in writer.sheets[name].columns:

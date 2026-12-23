@@ -1,6 +1,8 @@
 """Three-objective minimax with mass converted into incremental mission energy."""
 import hashlib
 import json
+
+from cases.C0037.mass_energy import sensitivity_summary
 from pathlib import Path
 import sys
 
@@ -47,7 +49,8 @@ def best(data):
 
 def run(reuse_geometry=False):
     OUT.mkdir(parents=True,exist_ok=True)
-    km=json.loads((ROOT/'out/C0037/summary.json').read_text())['km_kJ_kg']
+    sensitivity=sensitivity_summary()
+    km=sensitivity['km_kJ_kg']
     old=ROOT/'out/C0037/fixed_radiator'
     first=rank(pd.read_csv(old/'stage1.csv'),km)
     selected=best(first)
@@ -88,7 +91,7 @@ def run(reuse_geometry=False):
             for column in ws.columns:
                 from openpyxl.utils import get_column_letter
                 ws.column_dimensions[get_column_letter(column[0].column)].width=18
-    report=dict(km_kJ_kg=km,rule='Equal-weight minimax of Eeq, peak and cell-mean spread. All points retained.',
+    report=dict(km_kJ_kg=km,km_source=sensitivity,rule='Equal-weight minimax of Eeq, peak and cell-mean spread. All points retained.',
                 LC_heat='A2',AC_heat='Archived Matched, no AC/LC absolute-energy comparison',
                 choices={name:best(frame).to_dict() for name,frame in tables.items()},
                 samples={name:len(frame) for name,frame in tables.items()},
@@ -96,7 +99,9 @@ def run(reuse_geometry=False):
                 source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in
                                [old/'stage1.csv',ROOT/'data/C0004/C0004R07_all.xlsx',
                                 ROOT/'data/C0004/C0004R07_gap_MOO.xlsx',
-                                ROOT/'out/C0037/summary.json',Path(__file__)]})
+                                ROOT/'cases/C0037/case.json', ROOT/'cases/C0012/power_model.py',
+                                ROOT/'cases/C0037/mass_energy.py', ROOT/'data/C0012/power_source.json',
+                                ROOT/'data/missions/PARK25_1764s.xlsx', Path(__file__)]})
     (OUT/'summary.json').write_text(json.dumps(report,indent=2,default=str,allow_nan=False),encoding='utf8')
     print(json.dumps(report['choices'],indent=2,default=str))
 

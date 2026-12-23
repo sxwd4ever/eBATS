@@ -1,0 +1,43 @@
+{
+  "maintenance_frozen_files": 272,
+  "tests_first_round": {
+    "total": 17,
+    "passed": 16,
+    "failed": 1
+  },
+  "tests_notebook_round": {
+    "total": 24,
+    "passed": 22,
+    "failed": 2
+  },
+  "known_unresolved": [
+    {
+      "check": "C0024 design-load basis",
+      "actual_W": 1688.4505374016635,
+      "heat_based_W": 1709.5576513432375
+    },
+    {
+      "check": "C0009 A2 versus Matched expectation",
+      "detail": "Existing assertion expects different sources; np.allclose returned True."
+    },
+    {
+      "check": "Simulink historical heat reference",
+      "max_absolute_difference_W_cell": 0.17966442
+    }
+  ],
+  "scope": "Source tables reranked and selected liquid operating points replayed; not a fresh full thermal sweep.",
+  "fresh_liquid": {
+    "LC_stage1": {
+      "mass_kg": 0.0,
+      "total_kJ": -1.4210854715202004e-14,
+      "peak_C": 0.0,
+      "mean_spread_K": 0.0
+    },
+    "LC_stage2": {
+      "mass_kg": 0.0,
+      "total_kJ": -1.4210854715202004e-14,
+      "peak_C": 0.0,
+      "mean_spread_K": 0.0
+    }
+  }
+}

@@ -2,6 +2,8 @@
 import hashlib
 import json
 
+from cases.C0037.mass_energy import sensitivity_summary
+
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
@@ -125,8 +127,6 @@ def separate_labels(fig,ax,annotations):
 def plot(data,case,stage,title,points):
     target=ROOT/'out'/case
     target.mkdir(parents=True,exist_ok=True)
-    asset=ROOT/'doc'/case/'assets'
-    asset.mkdir(parents=True,exist_ok=True)
     fig,(left,right)=plt.subplots(1,2,figsize=(14,6.5))
     fig.subplots_adjust(left=.055,right=.965,bottom=.30,top=.86,wspace=.24)
     fig.suptitle(title,fontsize=15,y=.97)
@@ -184,8 +184,7 @@ def plot(data,case,stage,title,points):
     separate_labels(fig,left,annotations)
     stem='equivalent_energy_'+stage
     membership.to_csv(target/(stem+'_groups.csv'),index=False)
-    for folder in [target,asset]:
-        fig.savefig(folder/(stem+'.png'),dpi=180)
+    fig.savefig(target/(stem+'.png'),dpi=180)
     fig.savefig(target/(stem+'.pdf'))
     plt.close(fig)
 
@@ -197,7 +196,8 @@ def run():
     assert baseline.num_channel==20 and baseline.T_water==25
     reference=evaluate(load_liquid_loop_case(ROOT/'cases/C0024/case.json'),
                        8,3,380,baseline.num_channel,baseline.m_dot_total)
-    km=json.loads((ROOT/'out/C0037/summary.json').read_text())['km_kJ_kg']
+    sensitivity=sensitivity_summary()
+    km=sensitivity['km_kJ_kg']
     for name,case,stage,title in [
         ('LC_stage1','C0003','operating','C0003 / 36 operating points / Three-objective minimax'),
         ('LC_stage2','C0003','geometry','C0003 / 28 channels, 70 g/s / 100 geometries / Three-objective minimax'),
@@ -213,6 +213,7 @@ def run():
             points.to_excel(writer,sheet_name='Highlights',index=False)
         points.to_csv(target/('equivalent_energy_'+stage+'_highlights.csv'),index=False)
         sources[name]=dict(path=str(source.relative_to(ROOT)),sha256=hashlib.sha256(source.read_bytes()).hexdigest())
+    sources['mass_sensitivity']=sensitivity
     sources['EPS_NTU']=dict(geometry_mm=[8,3,380],channels=20,flow_kg_s=baseline.m_dot_total,
                             source='cases/C0001/C0001R01_PARK25_LC_EPSNTU_SIZ.ipynb',
                             source_sha256=hashlib.sha256((ROOT/'cases/C0001/C0001R01_PARK25_LC_EPSNTU_SIZ.ipynb').read_bytes()).hexdigest(),

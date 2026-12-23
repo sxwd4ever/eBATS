@@ -69,7 +69,7 @@ def run():
     for ax in axes:
         ax.grid(axis='y',alpha=.15)
         ax.set_axisbelow(True)
-    target=ROOT/'doc/C0037/assets'
+    target=out
     target.mkdir(parents=True,exist_ok=True)
     fig.savefig(target/'C0037_power_validation.png',dpi=180)
     fig.savefig(out/'power_validation.pdf')

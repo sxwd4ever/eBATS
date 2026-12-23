@@ -1,0 +1,13 @@
+{
+  "candidate": "D:\\Workspace\\eBATS\\workspace\\C0037\\R01",
+  "verified_files": 151,
+  "replay_project": "D:\\Workspace\\eBATS\\out\\C0037\\review_R01\\project",
+  "max_absolute_table_differences": {
+    "LC_stage1": 0.0,
+    "LC_stage2": 0.0,
+    "AC_49": 0.0
+  },
+  "selected_designs_unchanged": true,
+  "km_kJ_kg": 126.36930625392121,
+  "scope": "Saved thermal tables reranked; power and EPS-NTU reference recomputed. Not a full thermal sweep."
+}

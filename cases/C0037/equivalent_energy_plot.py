@@ -40,7 +40,7 @@ def run():
             ax.grid(alpha=.15)
             ax.set_axisbelow(True)
     fig.suptitle('Equal-weight three-objective minimax   /   k = 126.369 kJ/kg',fontsize=15)
-    asset=ROOT/'doc/C0037/assets'
+    asset=OUT
     asset.mkdir(parents=True,exist_ok=True)
     fig.savefig(asset/'equivalent_energy.png',dpi=180)
     fig.savefig(OUT/'pareto.pdf')

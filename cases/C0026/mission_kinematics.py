@@ -9,6 +9,7 @@ import pandas as pd
 
 
 DOC = Path(__file__).resolve().parents[2] / "doc/C0026"
+OUT = Path(__file__).resolve().parents[2] / 'out/C0026'
 P = SimpleNamespace(**json.loads(Path(__file__).with_name("settings.json").read_text()))
 V = np.array(P.horizontal_kmh)
 VX = (V[:-1] + V[1:]) / 2
@@ -79,11 +80,12 @@ def run():
     axes[1].axhline(0, color="grey", ls="--")
     axes[1].set(xlabel="Stage", ylabel="Cumulative demand minus Fig. 10 bars (kWh)")
     axes[0].legend(fontsize=8)
-    fig.savefig(DOC / "C0026_kinematics.png", dpi=170)
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT / "C0026_kinematics.png", dpi=170)
     plt.close(fig)
 
     summary = pd.DataFrame(rows)
-    with pd.ExcelWriter(DOC / "C0026_kinematics.xlsx", engine="openpyxl") as writer:
+    with pd.ExcelWriter(OUT / "C0026_kinematics.xlsx", engine="openpyxl") as writer:
         summary.to_excel(writer, sheet_name="Summary", index=False)
         pd.concat(stages).to_excel(writer, sheet_name="Stages", index=False)
         for sheet in writer.sheets.values():

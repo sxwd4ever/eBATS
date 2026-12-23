@@ -163,8 +163,8 @@ Thumbs.db*
 
 ## Generated if empty string is given at "Please type another file name for
 output:"
-*.pdf
-!doc/C0004/assets/C0004R05_maps.pdf
+# Fixed figures, candidates and archived PDFs are versioned; temporary PDFs live in out/.
+# No global *.pdf rule: it silently drops review deliverables.
 
 ## Bibliography auxiliary files (bibtex/biblatex/biber):
 *.bbl

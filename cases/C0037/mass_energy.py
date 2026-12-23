@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 
 
-def run():
+def calculate_sensitivity():
+    """Compute k_m from pinned model inputs, independently of ranking tables."""
     p = SimpleNamespace(**json.loads((HERE / 'case.json').read_text()))
     source = ROOT / 'data/C0012/power_source.json'
     stages = pd.read_excel(ROOT / 'data/missions/PARK25_1764s.xlsx', sheet_name='Stages')
@@ -34,7 +35,28 @@ def run():
         checks.append(dict(step_kg=step,km_kJ_kg=km))
     km = checks[1]['km_kJ_kg']
     np.testing.assert_allclose([c['km_kJ_kg'] for c in checks], km, rtol=1e-4)
-    sources = ROOT / 'doc/C0003/C0003R08_C0004R07_objectives.xlsx'
+    summary = dict(km_kJ_kg=km, approximate_energy_kWh=float(stages.estimate_kWh.sum()),
+                   park_demand_kWh=float(stages.demand_kWh.sum()),
+                   reference_scaled_km_kJ_kg=float(stages.demand_kWh.sum()*3600/p.mass_kg),
+                   model="C0012 source-reviewed Python replay, no MATLAB time-history comparison",
+                   trajectory="1764 s fixed stage-linear horizontal speed and integrated vertical speed",
+                   source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                   input_sha256={str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+                                 for path in [HERE/'case.json', ROOT/'cases/C0012/power_model.py',
+                                              source, ROOT/'data/missions/PARK25_1764s.xlsx', Path(__file__)]})
+    return summary, stages, trace, checks
+
+
+def sensitivity_summary():
+    """Recompute instead of treating an ignored out/summary.json as an input."""
+    return calculate_sensitivity()[0]
+
+
+def run():
+    summary, stages, trace, checks = calculate_sensitivity()
+    km = summary['km_kJ_kg']
+    p = SimpleNamespace(**json.loads((HERE / 'case.json').read_text()))
+    sources = ROOT / 'doc/shared/C0003R08_C0004R07_objectives.xlsx'
     groups = {'AC_49': ['plate_kg', 'total_kJ', 'peak_C', 'cell_spread_K'],
               'LC_stage1': ['mass_kg', 'pump_J', 'peak_C', 'mean_spread_K'],
               'LC_28x70': ['mass_kg', 'pump_J', 'peak_C', 'mean_spread_K'],
@@ -70,16 +92,8 @@ def run():
                                   winner=str(data.iloc[0,0]),J=float(data.iloc[0].J_weighted),
                                   reference_lambda=reference_coefficient,
                                   reference_winner=str(data.loc[data.J_reference.idxmin()].iloc[0])))
-    summary = dict(km_kJ_kg=km,approximate_energy_kWh=float(stages.estimate_kWh.sum()),
-                   park_demand_kWh=float(stages.demand_kWh.sum()),
-                   reference_scaled_km_kJ_kg=float(stages.demand_kWh.sum()*3600/p.mass_kg),
-                   model="C0012 source-reviewed Python replay, no MATLAB time-history comparison",
-                   trajectory="1764 s fixed stage-linear horizontal speed and integrated vertical speed",
-                   source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
-                   input_sha256={str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-                                 for path in [HERE/'case.json', ROOT/'cases/C0012/power_model.py',
-                                              ROOT/'data/missions/PARK25_1764s.xlsx', sources]},
-                   groups=summaries)
+    summary['input_sha256'][str(sources.relative_to(ROOT))] = hashlib.sha256(sources.read_bytes()).hexdigest()
+    summary['groups'] = summaries
     (out / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf8')
     print(json.dumps(summary, indent=2))
     return summary

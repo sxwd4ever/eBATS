@@ -1,0 +1,12 @@
+{
+  "executable": "C:\\Users\\admin\\.conda\\envs\\pgnn\\python.exe",
+  "python": "3.11.14 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 18:30:03) [MSC v.1929 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.8",
+    "openpyxl": "3.1.5",
+    "CoolProp": "7.2.0"
+  }
+}

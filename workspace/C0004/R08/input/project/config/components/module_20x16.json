@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "object_type": "module_layout",
+  "object_id": "LC20x16-R01",
+  "parameters": {
+    "flow_segments": 20,
+    "transverse_cells": 16
+  }
+}

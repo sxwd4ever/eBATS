@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "object_type": "fluid_reference",
+  "object_id": "Air-25C-C0024R01",
+  "parameters": {
+    "fluid": "Air",
+    "reference_temperature_C": 25.0,
+    "pressure_Pa": 101325.0,
+    "density_kg_m3": 1.184,
+    "viscosity_Pa_s": 1.849e-05,
+    "specific_heat_J_kg_K": 1006.0,
+    "conductivity_W_m_K": 0.0263,
+    "source": "C0024 fixed reference air properties"
+  }
+}

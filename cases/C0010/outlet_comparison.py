@@ -56,7 +56,8 @@ def compare_systems():
     limits = objects.evaluation
     module = objects.air_module
     history = load_case(ROOT, 'cases/C0010/history_R02.json')
-    folder = ROOT / 'data/C0010'
+    folder = ROOT / 'out/C0010'
+    folder.mkdir(parents=True, exist_ok=True)
     profiles = mission_profiles(base, history, folder)
     candidates = pd.read_excel(ROOT / 'data/C0004/C0004R07_gap_MOO.xlsx', sheet_name='2.25 m_s')
     selected = candidates.loc[candidates['rank'].eq(1)].squeeze()

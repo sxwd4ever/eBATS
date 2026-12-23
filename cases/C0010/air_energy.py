@@ -50,7 +50,9 @@ def update_energy():
                          velocity_m_s=module.velocity_m_s,
                          change_J=fan['E_fan_cumulative_J'] - pair.E_aux_J_AC_R02))
     result = pd.DataFrame(rows)
-    result.to_csv(folder / 'C0010R05_AC_LC_components.csv', index=False)
+    output = ROOT / 'out/C0010'
+    output.mkdir(parents=True, exist_ok=True)
+    result.to_csv(output / 'C0010R05_AC_LC_components.csv', index=False)
     return result
 
 

@@ -159,7 +159,7 @@ def review_supply():
     out = ROOT/'out/C0024'
     out.mkdir(parents=True, exist_ok=True)
     result.to_csv(out/'fixed_core_speed.csv', index=False)
-    result.to_csv(ROOT/'data/C0024/C0024R03_speed.csv', index=False)
+    result.to_csv(out/'C0024R03_speed.csv', index=False)
 
 
 if __name__ == '__main__':

@@ -66,7 +66,9 @@ def scan():
     diameter = profile.objects.battery.diameter_m
     gaps = sorted(set(settings.s_gap_mm_list) | {round(250 * diameter, 9)})
     table = sweep(profile, gaps, settings.V_air_list, settings.T_air_list)
-    export(table, ROOT / 'data/C0004/C0004R07_all.xlsx')
+    output = ROOT / 'out/C0004/C0004R07_all.xlsx'
+    output.parent.mkdir(parents=True, exist_ok=True)
+    export(table, output)
     return table
 
 

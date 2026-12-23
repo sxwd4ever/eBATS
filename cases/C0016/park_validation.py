@@ -14,7 +14,8 @@ from lib.mission_io import load_excel_mission
 from lib.BTMS_model import select_correction_factor, zukauskas_nusellet
 
 DATA = ROOT / 'data/C0016'
-DOC = ROOT / 'doc/C0016'
+DOC = ROOT / 'out/C0016'
+DOC.mkdir(parents=True, exist_ok=True)
 CFD = ROOT / 'data/HP02E030113A2  result_T_peak_avg per bat cell_air cooling_CFD_Liu_20260625'
 profile = load_case(ROOT, 'cases/C0016/case.json')
 obj = profile.objects
@@ -198,7 +199,7 @@ def run():
         'E',['end_mean','end_low','spread','end_spread']].values
     for key, value in [('peak',49.3),('mean_end',47.7),('spread_end',3.2)]:
         park_models['delta_'+key] = park_models[key]-value
-    with pd.ExcelWriter(DATA/'C0016R01_Park.xlsx',engine='openpyxl') as writer:
+    with pd.ExcelWriter(DOC/'C0016R01_Park.xlsx',engine='openpyxl') as writer:
         for title, table in dict(Summary=summary, Errors=metrics, CFD=ref.reset_index(),
                                  Balance=pd.DataFrame(balance), Fig10=park_models.reset_index(),
                                  **{k:v.reset_index() for k,v in detail.items()}).items():

@@ -33,7 +33,7 @@ eBATS 是热设计的权威来源。对 C0003、C0009、C0024 及其他热设计
 ### C0024 输入与发布接口
 
 - 共享热设计对象在 `config/` 维护，案例通过 `case.json` 引用，只允许显式许可的覆盖项。已评审的历史设计应保留其对象版本；需要变更该对象时新建对象版本，不覆盖历史定义。对象版本、交换格式版本和案例 RevID 相互独立，前两者变化不触发案例升版。
-- 原始任务剖面采样保留在 Excel。C0024 的 `task.definition_file` 指向 `data/missions/PARK25_1920s.json`，该文件描述 Excel 读取方式及速度阶段。不得将完整任务数组嵌入 `thermal_case.json`。同步时一并核对和传递引用源及其哈希，不改写 eBATS 的 `data/`。
+- 原始任务剖面采样保留在 Excel。C0024 的 `task.definition_file` 指向 `data/missions/PARK25_1764s.json`，该文件描述 Excel 读取方式及速度阶段。不得将完整任务数组嵌入 `thermal_case.json`。同步时一并核对和传递引用源及其哈希，不改写 eBATS 的 `data/`。
 - `cases/C0024/exchange/` 是受控的跨项目发布接口，不是试算、送审或正式归档目录。发布时按 Exchange format 3 解析并发布完整数据依赖图，包括数据、schema 和 SHA-256 清单。保留交换 JSON 的 Git `-text` 属性，防止换行转换改变字节。
 - eBATSC 通过 `freeze_c0024_inputs` 接收逐字节一致的副本。核验清单及源、目标文件；不得手改 MATLAB 端副本或派生 MAT 快照。不得借同步操作覆盖归档、绕过送审或写入未授权路径。
 
@@ -58,4 +58,4 @@ eBATS 是热设计的权威来源。对 C0003、C0009、C0024 及其他热设计
 - 候选 README 记录实际命令、环境、程序提交及未提交差异、输入和结果。保留可追溯的版本信息，不虚构提交号或校验值。未经授权不提交或推送 Git。
 - 按案例报告：CaseID、目标号（如有）、变更位置、验证结果、未决事项、候选快照或待提交状态。涉及跨仓库工作时另报冻结来源、哈希核对结果、数值差异和未完成的同步。自检通过只表示可交人工审核。
 
-配套规范：`SX02P07b_Case_Management.md`、`SX02P07c_Project_Directory_Convention.md`。如仓库提供副本，执行前查阅相关条款。发现冲突时暂停受影响的操作并说明，不自行放宽权限。
+配套规范：[SX02P07a Case Management](<doc/SX02P07a Case Management.md>)、[SX02P07b Project Directory Convention](<doc/SX02P07b Project Directory Convention.md>)。如仓库提供副本，执行前查阅相关条款。发现冲突时暂停受影响的操作并说明，不自行放宽权限。
