@@ -1,0 +1,69 @@
+{
+  "ProjectID": "HP02",
+  "CaseID": "C0015",
+  "RevID": "R02",
+  "Owner": "Liu Mingxin",
+  "reviewer": "Xin",
+  "review_commit": "08ba72fee5990349b22a60702b4adbae4c2f9566",
+  "approval_basis": "User explicitly approved archival of the submitted results in conversation",
+  "archived_at": "2026-12-23T21:42:06.424004+08:00",
+  "semantics": "AC: two cell volume means; LC: four end-face area means. Not complete global extrema or validation dataset.",
+  "source_workspace": "workspace/C0015/R02",
+  "files": {
+    "input/boundary_schedule.csv": {
+      "bytes": 132742,
+      "sha256": "a3f6bcd9398047ebac1c96776924cf37b0add6718dbcc76208b643823c8cef78",
+      "submitted_sha256": "a3f6bcd9398047ebac1c96776924cf37b0add6718dbcc76208b643823c8cef78"
+    },
+    "input/input_specification.json": {
+      "bytes": 1282,
+      "sha256": "a650ae446698fc22e1e5ee818dac9f2b2a85315fdd186b7cc78757773545fee7",
+      "submitted_sha256": "a650ae446698fc22e1e5ee818dac9f2b2a85315fdd186b7cc78757773545fee7"
+    },
+    "input/manifest.json": {
+      "bytes": 692,
+      "sha256": "909c69408b29d0befe1ff9447f3f43155cb61b516f5e68c7fefe9b8c3c08a22e",
+      "submitted_sha256": "909c69408b29d0befe1ff9447f3f43155cb61b516f5e68c7fefe9b8c3c08a22e"
+    },
+    "input/reference_1d.csv": {
+      "bytes": 834364,
+      "sha256": "c1959d254ecc9d69c52588a97ce4894ad45f442508dbfcc935c1154659423a20",
+      "submitted_sha256": "c1959d254ecc9d69c52588a97ce4894ad45f442508dbfcc935c1154659423a20"
+    },
+    "input/source_release.json": {
+      "bytes": 551,
+      "sha256": "617d5df7d676e22710091b61d3165b4f2c6b43c52b2375c50a26bf093503ab2c",
+      "submitted_sha256": "617d5df7d676e22710091b61d3165b4f2c6b43c52b2375c50a26bf093503ab2c"
+    },
+    "README.md": {
+      "bytes": 3890,
+      "sha256": "9ad2bee1a06b91e5b2b7ca3f4f6b81360c59f279e16cd12168286b058ac04e41",
+      "submitted_sha256": "ebcf3268840f24b5baeded21ce7772b4918a117e1b2a5e4c20fce3f93cef3f8f"
+    },
+    "results/bat3max-rfile.out": {
+      "bytes": 47070,
+      "sha256": "c9133a692da0084e9442fc228eb7e2bc7f27fec84eace02c5faca7bc11bc6848",
+      "submitted_sha256": "c9133a692da0084e9442fc228eb7e2bc7f27fec84eace02c5faca7bc11bc6848"
+    },
+    "results/bat3min-rfile.out": {
+      "bytes": 47064,
+      "sha256": "35dec6d418904ebd44ef6d08f777c186fff8d121e2fc892da3201c29fc01ef8b",
+      "submitted_sha256": "35dec6d418904ebd44ef6d08f777c186fff8d121e2fc892da3201c29fc01ef8b"
+    },
+    "results/bat79max-rfile.out": {
+      "bytes": 47056,
+      "sha256": "30a0dc91100d3ff3abc793e28bdb228bd2cb2bb750fab2cac0a3b0b885351e4f",
+      "submitted_sha256": "30a0dc91100d3ff3abc793e28bdb228bd2cb2bb750fab2cac0a3b0b885351e4f"
+    },
+    "results/bat79min-rfile.out": {
+      "bytes": 47078,
+      "sha256": "9e8eeb2c8e3d75e7d79fa8465dceccbaab118cd1e550ebdf27dd0eb3aeb00f7d",
+      "submitted_sha256": "9e8eeb2c8e3d75e7d79fa8465dceccbaab118cd1e550ebdf27dd0eb3aeb00f7d"
+    },
+    "results/cell_endface_temperatures_bat3_bat79.csv": {
+      "bytes": 119629,
+      "sha256": "13195169d29693b7a46dc080df91e660c555f441d1f0b3b2a9705f0e2ca025b8",
+      "submitted_sha256": "13195169d29693b7a46dc080df91e660c555f441d1f0b3b2a9705f0e2ca025b8"
+    }
+  }
+}

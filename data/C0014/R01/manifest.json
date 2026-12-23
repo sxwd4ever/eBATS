@@ -1,0 +1,59 @@
+{
+  "ProjectID": "HP02",
+  "CaseID": "C0014",
+  "RevID": "R01",
+  "Owner": "Liu Mingxin",
+  "reviewer": "Xin",
+  "review_commit": "08ba72fee5990349b22a60702b4adbae4c2f9566",
+  "approval_basis": "User explicitly approved archival of the submitted results in conversation",
+  "archived_at": "2026-12-23T21:42:06.094317+08:00",
+  "semantics": "AC: two cell volume means; LC: four end-face area means. Not complete global extrema or validation dataset.",
+  "source_workspace": "workspace/C0014/R01",
+  "files": {
+    "input/boundary_schedule.csv": {
+      "bytes": 141607,
+      "sha256": "101f83d236bfa657ebe3239727e8fb2bd044d8b7552bc74bff3d9591410e85ff",
+      "submitted_sha256": "101f83d236bfa657ebe3239727e8fb2bd044d8b7552bc74bff3d9591410e85ff"
+    },
+    "input/input_specification.json": {
+      "bytes": 1086,
+      "sha256": "809bcd4406c5992f8611795e6f16d968989089d0c4a6693caa18df1b711487ab",
+      "submitted_sha256": "809bcd4406c5992f8611795e6f16d968989089d0c4a6693caa18df1b711487ab"
+    },
+    "input/manifest.json": {
+      "bytes": 692,
+      "sha256": "760aff5050280a1a700f52831b68f75541b922a47e1178755b0fa95ce02b8b9f",
+      "submitted_sha256": "760aff5050280a1a700f52831b68f75541b922a47e1178755b0fa95ce02b8b9f"
+    },
+    "input/reference_1d.csv": {
+      "bytes": 111928,
+      "sha256": "40db7725a058b5440b29b40a030c1cb8b4370c372143affa5722e43f475d0abd",
+      "submitted_sha256": "40db7725a058b5440b29b40a030c1cb8b4370c372143affa5722e43f475d0abd"
+    },
+    "input/source_release.json": {
+      "bytes": 551,
+      "sha256": "697fbb17dae4ce4c84afeaa521da93701d77b5657399394d55ef0e31629f86ea",
+      "submitted_sha256": "697fbb17dae4ce4c84afeaa521da93701d77b5657399394d55ef0e31629f86ea"
+    },
+    "README.md": {
+      "bytes": 3230,
+      "sha256": "c04fb7dd460ce619a4445759f38ebbfbca6aff2aba92a0073a0b30dc708999ab",
+      "submitted_sha256": "a0b46cb94ffdae94461f22b54d532c3dfebd196b28434b61af243bce71ef1eaf"
+    },
+    "results/cell_mean_temperatures_bat1_bat30.csv": {
+      "bytes": 87828,
+      "sha256": "cd215cb310ea5d8d3c9d0adb1735c688da5c0f92dc567e318c3556f68a188718",
+      "submitted_sha256": "cd215cb310ea5d8d3c9d0adb1735c688da5c0f92dc567e318c3556f68a188718"
+    },
+    "results/max.out": {
+      "bytes": 47254,
+      "sha256": "71f85e5936d04f66b27aea70fdbdc92c34ddadc3964064950c631e18d56b1bae",
+      "submitted_sha256": "71f85e5936d04f66b27aea70fdbdc92c34ddadc3964064950c631e18d56b1bae"
+    },
+    "results/min.out": {
+      "bytes": 47247,
+      "sha256": "e629062eb1de12f2f48cd4f34cf6c54139c3da2700c30a16cb67d7c858e3e221",
+      "submitted_sha256": "e629062eb1de12f2f48cd4f34cf6c54139c3da2700c30a16cb67d7c858e3e221"
+    }
+  }
+}
