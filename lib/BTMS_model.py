@@ -5,7 +5,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 import scipy.optimize as opt
 import copy
-import CoolProp.CoolProp as CP
 
 # Žukauskas Nusellet correlation for natural convection from a horizontal cylinder, which uses air as working fluid. 
 # eps is the correction factor for the Nusselt number, which can be selected based on the battery arrangement (in terms of number of columns) and Reynolds number using the select_correction_factor function defined below.

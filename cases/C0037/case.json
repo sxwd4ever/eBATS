@@ -1,0 +1,16 @@
+{
+  "case_id": "C0037",
+  "model": "C0012 shared Power library equations",
+  "mass_kg": 3175,
+  "lift_motor_efficiency": 0.92,
+  "lift_esc_efficiency": 0.95,
+  "propulsion_efficiency": 0.749075,
+  "integration_step_s": 0.25,
+  "perturbation_kg": [
+    0.1,
+    1,
+    5,
+    10
+  ],
+  "note": "Library coefficients. Report motor efficiency 0.95 evaluated separately. Fixed 1764 s trajectory, no changes to thermal inputs."
+}

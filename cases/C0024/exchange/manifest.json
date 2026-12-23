@@ -248,11 +248,7 @@
     },
     {
       "file": "data/missions/PARK25_1764s.json",
-      "sha256": "708767a64cb69d2be741aacfd02a21b45b0c245919c2ad8671e443b3cadb261d"
-    },
-    {
-      "file": "data/missions/PARK25_1764s.xlsx",
-      "sha256": "fd0741b7f019629b866398fc13e305ada6ee4c50546356e7b860da3c633567ae"
+      "sha256": "a2ffc8e5eb4dff95fd992fa4e9ad422d1620bb33baeeec60323adab0182dd3c1"
     },
     {
       "file": "data/missions/PARK25_1764s_CFD.json",

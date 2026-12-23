@@ -11,7 +11,6 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from cases.C0003.C0003_pareto import nondominated_mask
-from cases.C0004.outlet_scan import sweep
 from lib.config_io import load_case
 
 DATA = ROOT / 'data/C0004'
@@ -19,14 +18,17 @@ FIELDS = ['plate_kg', 'total_kJ', 'Tmax_C', 'spread_K']
 NAMES = ['Mass', 'Energy', 'Peak', 'Spread']
 
 
-def score(table, limits, energy='total_kJ'):
-    if table.V_air_m_s.nunique() != 1 or table.T_air_in_C.nunique() != 1:
+def score(table, limits, energy='total_kJ', *, screen=True, joint=False):
+    """Keep the thermal flags for reporting even when all designs are ranked."""
+    if (not joint and table.V_air_m_s.nunique() != 1) or table.T_air_in_C.nunique() != 1:
         raise ValueError('Compare only one velocity and inlet temperature')
-    result = table.copy().set_index('s_gap_mm', verify_integrity=True).sort_index()
+    index = ['V_air_m_s', 's_gap_mm'] if joint else 's_gap_mm'
+    result = table.copy().set_index(index, verify_integrity=True).sort_index()
     columns = ['plate_kg', energy, 'Tmax_C', 'spread_K']
     valid = ((result.Tmax_C <= limits.maximum_temperature_C + 1e-9)
              & (result.spread_K <= limits.maximum_spread_K + 1e-9))
-    values = result.loc[valid, columns].to_numpy(float)
+    selected = valid if screen else pd.Series(True, index=result.index)
+    values = result.loc[selected, columns].to_numpy(float)
     if not len(values):
         result['feasible'] = valid
         result['pareto'] = False
@@ -39,15 +41,18 @@ def score(table, limits, energy='total_kJ'):
     z = (values - values.min(axis=0)) / span
     result['feasible'] = valid
     result['pareto'] = False
-    result.loc[valid, 'pareto'] = front
-    result.loc[valid, ['z_' + name for name in NAMES]] = z
-    result.loc[valid, 'worst'] = np.array(NAMES)[z.argmax(axis=1)]
+    result['J'] = np.nan
+    result.loc[selected, 'pareto'] = front
+    result.loc[selected, ['z_' + name for name in NAMES]] = z
+    result.loc[selected, 'worst'] = np.array(NAMES)[z.argmax(axis=1)]
     result.loc[result.pareto, 'J'] = z[front].max(axis=1)
     result['rank'] = result.J.rank(method='min')
     return result
 
 
 def evaluate():
+    from cases.C0004.outlet_scan import sweep
+
     profile = load_case(ROOT, 'cases/C0004/case.json')
     limits = profile.objects.evaluation
     bank = profile.objects.air_module
@@ -85,6 +90,8 @@ def evaluate():
             thresholds.append(dict(s_gap_mm=gap, status='No matched outlet at upper bracket'))
     required = pd.DataFrame(thresholds)
     print(extension[FIELDS + ['rank','J']])
+    plot_pareto(extension, 'C0004 R07     /     1764 s     /     25 °C     /     2.25 m/s     /     Equal-weight minimax',
+                ROOT / 'out/C0004/C0004R07_pareto')
     print(required[['s_gap_mm','V_air_m_s','Tmax_C','total_kJ']])
     with pd.ExcelWriter(DATA / 'C0004R07_gap_MOO.xlsx', engine='openpyxl') as writer:
         required.to_excel(writer, sheet_name='Minimum velocity', index=False)
@@ -103,6 +110,39 @@ def evaluate():
                     if isinstance(cell.value, float):
                         cell.number_format = '0.000E+00' if 'residual' in cells[0].value else '0.000000'
     return catalogue, dense
+
+
+def plot_pareto(table, title, path):
+    """Show a single velocity's feasible front and its minimax scores."""
+    front = table.loc[table.pareto].sort_values('J')
+    if front.empty:
+        raise ValueError('No feasible Pareto candidates')
+    fig, (left, right) = plt.subplots(1, 2, figsize=(13, 5), layout='constrained')
+    fig.suptitle(title, fontsize=16)
+    colors = ['#c44712', '#1759ac', '#0c806f']
+    for i, (gap, row) in enumerate(front.iterrows()):
+        highlight = i < 3
+        color = colors[i] if highlight else '#94a8b5'
+        level = 5 if highlight else 2
+        left.scatter(row.plate_kg, row.total_kJ, s=75, color=color)
+        left.annotate(f'{gap:g} mm', (row.plate_kg, row.total_kJ),
+                      xytext=(7, 6), textcoords='offset points', color=color)
+        values = [row['z_' + name] for name in NAMES]
+        label = f'{gap:g} mm    J = {row.J:.4f}' if highlight else None
+        right.plot(range(4), values, 'o-', label=label, color=color, zorder=level,
+                   lw=2 if highlight else 1, alpha=1 if highlight else .55)
+    left.margins(x=.17, y=.13)
+    left.set(title='Pareto designs by cell gap', xlabel='Base plate mass (kg)',
+             ylabel='Fan + additional propulsion energy (kJ per module)')
+    right.set_xticks(range(4), ['Mass', 'Energy', 'Peak', 'Cell spread'])
+    right.set(title='Normalized objectives (lower is better)', ylim=(-.06, 1.06))
+    right.legend(loc='upper center', fontsize=9, framealpha=1)
+    for axis in (left, right):
+        axis.grid(axis='y', alpha=.18)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for suffix in ['.png', '.pdf']:
+        fig.savefig(path.with_suffix(suffix), dpi=175)
+    plt.close(fig)
 
 
 def plot(catalogue, dense):
