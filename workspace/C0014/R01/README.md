@@ -2,7 +2,11 @@
 
 Owner: Liu Mingxin；截止日期：2026-12-24。执行任务卡见 [任务卡](../../../doc/C0014/C0014R01_task.md)。
 
-当前仅由 Codex 按管理员要求准备 input，不存在新 CFD 结果，尚未送审；本目录不得当作完成候选。学生从此处只读输入，计算过程放在 out/C0014，完成后在同一目标目录补齐任务卡 RequiredFiles 并交 Xin 审核，不另建版本。
+本目录已补充 C0014R01 风冷 CFD 的电芯均温结果，尚未送审。`results/` 收录 `max.out`、`min.out` 和 `cell_mean_temperatures_bat1_bat30.csv`。两份 Fluent 报告分别对应 `bat.30` 和 `bat.1` 的体积平均温度，覆盖 0–1764 s，每秒一个点。原始报告使用 K，整理后的 CSV 使用 °C。
+
+与原始报告一同提供的 Fluent case（new.cas.h5）记录入口固定 2.0 m/s、25 °C，使用原电热 UDF。该 case 内保存的 1764 s 监视值与本次两份报告各差 0.50 K，配套 case/data 来源待核对。
+
+学生从此处只读输入，计算过程放在 `out/C0014/`。完成后在同一目标目录补齐任务卡 RequiredFiles 并交 Xin 审核。
 
 上游 C0004R08 正待 Xin 审核，SourceCandidates 不等同正式 SourceResults。正式 CFD 运行和正式对比须等待上游获批归档并核对输入校验值；前期可检查 CAD、网格、边界加载和监视器，相关试算必须标注为未审输入试算。
 

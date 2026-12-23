@@ -2,7 +2,9 @@
 
 Owner: Liu Mingxin；截止日期：2026-12-24。执行任务卡见 [任务卡](../../../doc/C0015/C0015R02_task.md)。
 
-当前仅由 Codex 按管理员要求准备 input，不存在新 CFD 结果，尚未送审；本目录不得当作完成候选。学生从此处只读输入，计算过程放在 out/C0015，完成后在同一目标目录补齐任务卡 RequiredFiles 并交 Xin 审核，不另建版本。
+本目录已补充 C0015R02 液冷 CFD 的端面温度结果，尚未送审。`results/` 收录 3 号和 79 号电芯的四份 Fluent 原始报告，以及整理后的 `cell_endface_temperatures_bat3_bat79.csv`。温度为顶面和底部垫片接触面的面积平均值，覆盖 0–1764 s。原始报告使用 K，CSV 使用 °C。
+
+学生从此处只读输入，计算过程放在 `out/C0015/`。完成后在同一目标目录补齐任务卡 RequiredFiles 并交 Xin 审核。
 
 上游 C0003R09 正待 Xin 审核，SourceCandidates 不等同正式 SourceResults。正式 CFD 运行和正式对比须等待上游获批归档并核对输入校验值；前期可检查 CAD、网格、边界加载和监视器，相关试算必须标注为未审输入试算。
 
