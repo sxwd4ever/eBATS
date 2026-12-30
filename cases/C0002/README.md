@@ -11,3 +11,27 @@
 - [C0002R01_Plot.ipynb](C0002R01_Plot.ipynb)
 
 规则见[项目入口](../../README.md)及[历史路径映射](../../doc/shared/历史路径映射.md)。固定文档和图只按授权更新；试算不写 data，不发布 exchange，不创建目标版本。
+
+## Axial-node sensitivity
+
+Owner for this task: Sui Xin. Assigned TargetRevID: R02.
+
+```powershell
+python -m cases.C0002.node_sensitivity --target-rev R02 --owner "Sui Xin"
+```
+
+Run from the eBATS root using conda `pgnn`. Results are written only to
+`workspace/C0002/R02/node_sensitivity/` for review, not to `data/`.
+Use `--trial` instead of `--target-rev` for validation under `out/C0002/node_sensitivity/`.
+`--overwrite` explicitly replaces an existing local result set; do not use it on a fixed submitted snapshot.
+
+The independent `lib/node_sensitivity.py` runs the case callback at 4, 8, 16, 32,
+64 and 128 nodes and compares the complete hot-end, cold-end and simultaneous
+temperature-difference histories. All three changes must be below 0.1 K when
+doubling a node count. This does not verify time-step independence or radial resolution.
+
+Outputs: `summary.csv`, `histories.csv`, `refinement.csv`, `metadata.json`, `README.md`.
+The metadata includes geometry, input/source hashes, environment, actual command
+and Git state. Plotting is handled by `Paper_eBATS/Python/node_sensitivity.ipynb`.
+
+This sweep retains the C0002R01 380 mm channel and 1920 s heat profile. It does not verify the manuscript's 533.17 mm channel.

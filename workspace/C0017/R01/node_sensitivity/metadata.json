@@ -1,0 +1,131 @@
+{
+  "case_id": "C0017",
+  "label": "LC-ZHANG",
+  "project_root": "D:\\Workspace\\eBATS",
+  "dt_s": 1.0,
+  "duration_s": 1200.0,
+  "inlet_C": 25.0,
+  "mass_flow_kg_s": 0.0039928,
+  "heat_sum_J_per_cell": 1526.1792821968506,
+  "coldplate": {
+    "cellMass": 0.047,
+    "cellSpecificHeat": 877.24,
+    "cellDiameter": 0.018,
+    "cellHeight": 0.065,
+    "cellAxialConductivity": 32.557,
+    "coolantSpecificHeat": 4182.0,
+    "segmentCellIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      9,
+      8,
+      7,
+      6,
+      5,
+      5,
+      6,
+      7,
+      8,
+      9,
+      14,
+      13,
+      12,
+      11,
+      10
+    ]
+  },
+  "channel_diameter_m": 0.004,
+  "channel_length_m": 0.576,
+  "pass_length_m": 0.144,
+  "plate_thickness_m": 0.008,
+  "plate_conductivity_W_mK": 202.4,
+  "tim_thickness_m": 0.0,
+  "correlation": "Shared liquid_nusselt_number, pass-entry length, existing 1.20 correction; not recalibrated",
+  "sources": [
+    {
+      "path": "D:\\Workspace\\eBATS\\data\\HP02E030111A1  result_Q_liquid cooling_18650FAC.xlsx",
+      "sha256": "571253f3f984423141fc0b2103658a2d948e8cb6d801f83a84981e21b813e3f0"
+    },
+    {
+      "path": "D:\\Workspace\\eBATS\\cases\\C0017\\node_sensitivity.py",
+      "sha256": "94083da987c59b958d357cbbff62b6f203066dd3df3c7f1d99fc3a544c6e0ea6"
+    },
+    {
+      "path": "D:\\Workspace\\eBATS\\lib\\node_sensitivity.py",
+      "sha256": "b8a54714f927c2cf12a86002715e8bc67b0ed8519aad2f974a93d02c49d2abb9"
+    },
+    {
+      "path": "D:\\Workspace\\eBATS\\lib\\BTMS_model.py",
+      "sha256": "51ebd0c74b2c7894c58e31b1d83d2cd7a9469bc7469b06dffb31238b3bb73755"
+    },
+    {
+      "path": "D:\\Workspace\\eBATS\\cases\\C0017\\C0017R00_ZHANG24_LC_THERM_1D_VAL.ipynb",
+      "sha256": "73156eced764d829a94a45046f5086a42f4b8831910090b507134d10767c10fd"
+    }
+  ],
+  "owner": "Sui Xin",
+  "target_revision": "R01",
+  "command": [
+    "C:\\Users\\admin\\.conda\\envs\\pgnn\\python.exe",
+    "-m",
+    "cases.C0017.node_sensitivity",
+    "--target-rev",
+    "R01",
+    "--owner",
+    "Sui Xin"
+  ],
+  "created_utc": "2026-12-29T10:36:42.228215+00:00",
+  "environment": {
+    "python": "3.11.14",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "CoolProp": "7.2.0"
+  },
+  "git_head": "f21909344c8f14630f1956991032398315ec3456",
+  "git_worktree_status": [
+    " M AGENTS.md",
+    " D SUAVE/eVTOL_design.ipynb",
+    " M cases/C0002/README.md",
+    " M cases/C0003/C0003.md",
+    " M cases/C0008/C0008.md",
+    " M cases/C0008/C0008_PARK25_AC_1D_EVAL.ipynb",
+    " M cases/C0008/C0008_plot.ipynb",
+    " M cases/C0009/C0009.md",
+    " M cases/C0009/C0009_PARK25_LC_1D_EVAL.ipynb",
+    " M cases/C0009/C0009_plot.ipynb",
+    " M cases/C0017/README.md",
+    " M cases/C0024/C0024.md",
+    " M cases/C0024/review_radiator.py",
+    " M cases/C0026/README.md",
+    " M doc/C0016/C0016R04_review.md",
+    " M \"doc/C0024/\\346\\266\\262\\346\\260\\224\\346\\225\\243\\347\\203\\255\\345\\231\\250\\346\\233\\264\\346\\226\\260\\344\\270\\216\\350\\267\\250\\350\\257\\255\\350\\250\\200\\345\\220\\214\\346\\255\\245.md\"",
+    " M \"doc/C0024/\\346\\266\\262\\346\\260\\224\\346\\225\\243\\347\\203\\255\\345\\231\\250\\347\\273\\223\\346\\236\\204\\346\\233\\264\\346\\226\\260_C0024R01_20261210.md\"",
+    " M doc/C0025/C0025R00_review.md",
+    " M doc/C0025/C0025R01_review.md",
+    " M doc/C0025/C0025R02_review.md",
+    " M doc/C0026/C0026R02_review.md",
+    " M doc/README.md",
+    "?? cases/C0002/node_sensitivity.py",
+    "?? cases/C0008/compare_cfd.py",
+    "?? cases/C0009/compare_cfd.py",
+    "?? cases/C0017/node_sensitivity.py",
+    "?? doc/C0008/",
+    "?? doc/C0009/",
+    "?? doc/C0024/history/",
+    "?? lib/node_sensitivity.py",
+    "?? lib/selected_validation.py",
+    "?? lib/validation_plot_style.py",
+    "?? test/test_node_sensitivity.py",
+    "?? test/test_selected_validation.py",
+    "?? workspace/C0002/",
+    "?? workspace/C0017/"
+  ],
+  "tolerance_K": 0.1,
+  "selected_nodes": 64,
+  "criterion": "max_t abs(X_Nz(t)-X_2Nz(t)) < tolerance for hot, cold and their simultaneous difference",
+  "temperature_basis": "extrema over all cell node centers; no end extrapolation"
+}

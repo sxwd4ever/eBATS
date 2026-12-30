@@ -83,7 +83,7 @@ def review():
     return report
 
 
-def axial_trace(case, s):
+def axial_trace(case, s, return_cell_means=False):
     c = case.config
     mission = case.mission
     dt = np.diff(mission.time)
@@ -99,12 +99,17 @@ def axial_trace(case, s):
     T = np.full((axial.nodes_per_cell, b.numSegments), float(c.initialTemperature))
     mix = c.initialTemperature
     peaks = []
+    cell_means = []
     for k, step in enumerate(dt):
         T, water = coldplate_axial_step(T, mission.heat[k], c.liquidFlow, mix, c)
         r = radiator_step(water[-1], s.air_inlet_temperature_C[k], c.liquidFlow,
                           s.air_mass_flow_kg_s[k], c)
         mix += step*c.liquidFlow*(r.liquidOut-mix)/c.coolantInventory
         peaks.append([T.max(), np.ptp(T.mean(axis=0)), np.ptp(T)])
+        if return_cell_means:
+            cell_means.append(T.mean(axis=0).copy())
+    if return_cell_means:
+        return np.array(peaks), np.array(cell_means)
     return np.array(peaks)
 
 

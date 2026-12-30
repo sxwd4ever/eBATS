@@ -1,0 +1,113 @@
+{
+  "case_id": "C0002",
+  "label": "LC-PARK (380 mm baseline)",
+  "project_root": "D:\\Workspace\\eBATS",
+  "dt_s": 1.0,
+  "duration_s": 1920.0,
+  "inlet_C": 25.0,
+  "mass_flow_kg_s": 0.06106836,
+  "coldplate": {
+    "numSegments": 20,
+    "transverseCells": 16,
+    "numParallelChannels": 20,
+    "cellMass": 0.048,
+    "cellSpecificHeat": 830.0,
+    "cellDiameter": 0.018,
+    "cellHeight": 0.065,
+    "cellAxialConductivity": 35.0,
+    "timThickness": 0.00051,
+    "timConductivity": 3.2,
+    "channelWidth": 0.008,
+    "channelHeight": 0.003,
+    "channelLength": 0.38,
+    "plateThickness": 0.002,
+    "plateConductivity": 200.0,
+    "coolantSpecificHeat": 4180.0,
+    "coolantConductivity": 0.606
+  },
+  "scope": "C0002R01 baseline, not the 533.17 mm geometry in the manuscript table",
+  "heat_sum_J_per_cell": 1290.2285968307942,
+  "sources": [
+    {
+      "path": "D:\\Workspace\\eBATS\\data\\MD05E070207A1  data_power gen_single cell_Liu_20260421.xlsx",
+      "sha256": "fce495285b46ca7e2d775152769400ffda086db6409a4f6cb75ad7c3a7ea4d79"
+    },
+    {
+      "path": "D:\\Workspace\\eBATS\\cases\\C0002\\node_sensitivity.py",
+      "sha256": "76cd9c3b4998783d0dcc4cd7a0a25cd9ce9c89852e5266ff092113c893b696b6"
+    },
+    {
+      "path": "D:\\Workspace\\eBATS\\lib\\node_sensitivity.py",
+      "sha256": "b8a54714f927c2cf12a86002715e8bc67b0ed8519aad2f974a93d02c49d2abb9"
+    },
+    {
+      "path": "D:\\Workspace\\eBATS\\lib\\BTMS_model.py",
+      "sha256": "51ebd0c74b2c7894c58e31b1d83d2cd7a9469bc7469b06dffb31238b3bb73755"
+    },
+    {
+      "path": "D:\\Workspace\\eBATS\\cases\\C0002\\C0002R01_PARK25_LC_1D_VAL.ipynb",
+      "sha256": "c6f4d9c688a6c1696159bc3f38e065d377acd48bfcb02f6d341644f681f71916"
+    }
+  ],
+  "owner": "Sui Xin",
+  "target_revision": "R02",
+  "command": [
+    "C:\\Users\\admin\\.conda\\envs\\pgnn\\python.exe",
+    "-m",
+    "cases.C0002.node_sensitivity",
+    "--target-rev",
+    "R02",
+    "--owner",
+    "Sui Xin"
+  ],
+  "created_utc": "2026-12-29T10:36:41.009406+00:00",
+  "environment": {
+    "python": "3.11.14",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "CoolProp": "7.2.0"
+  },
+  "git_head": "f21909344c8f14630f1956991032398315ec3456",
+  "git_worktree_status": [
+    " M AGENTS.md",
+    " D SUAVE/eVTOL_design.ipynb",
+    " M cases/C0002/README.md",
+    " M cases/C0003/C0003.md",
+    " M cases/C0008/C0008.md",
+    " M cases/C0008/C0008_PARK25_AC_1D_EVAL.ipynb",
+    " M cases/C0008/C0008_plot.ipynb",
+    " M cases/C0009/C0009.md",
+    " M cases/C0009/C0009_PARK25_LC_1D_EVAL.ipynb",
+    " M cases/C0009/C0009_plot.ipynb",
+    " M cases/C0017/README.md",
+    " M cases/C0024/C0024.md",
+    " M cases/C0024/review_radiator.py",
+    " M cases/C0026/README.md",
+    " M doc/C0016/C0016R04_review.md",
+    " M \"doc/C0024/\\346\\266\\262\\346\\260\\224\\346\\225\\243\\347\\203\\255\\345\\231\\250\\346\\233\\264\\346\\226\\260\\344\\270\\216\\350\\267\\250\\350\\257\\255\\350\\250\\200\\345\\220\\214\\346\\255\\245.md\"",
+    " M \"doc/C0024/\\346\\266\\262\\346\\260\\224\\346\\225\\243\\347\\203\\255\\345\\231\\250\\347\\273\\223\\346\\236\\204\\346\\233\\264\\346\\226\\260_C0024R01_20261210.md\"",
+    " M doc/C0025/C0025R00_review.md",
+    " M doc/C0025/C0025R01_review.md",
+    " M doc/C0025/C0025R02_review.md",
+    " M doc/C0026/C0026R02_review.md",
+    " M doc/README.md",
+    "?? cases/C0002/node_sensitivity.py",
+    "?? cases/C0008/compare_cfd.py",
+    "?? cases/C0009/compare_cfd.py",
+    "?? cases/C0017/node_sensitivity.py",
+    "?? doc/C0008/",
+    "?? doc/C0009/",
+    "?? doc/C0024/history/",
+    "?? lib/node_sensitivity.py",
+    "?? lib/selected_validation.py",
+    "?? lib/validation_plot_style.py",
+    "?? test/test_node_sensitivity.py",
+    "?? test/test_selected_validation.py",
+    "?? workspace/C0002/"
+  ],
+  "tolerance_K": 0.1,
+  "selected_nodes": 64,
+  "criterion": "max_t abs(X_Nz(t)-X_2Nz(t)) < tolerance for hot, cold and their simultaneous difference",
+  "temperature_basis": "extrema over all cell node centers; no end extrapolation"
+}

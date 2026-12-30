@@ -10,3 +10,27 @@
 - [C0017R00_ZHANG24_LC_THERM_1D_VAL.ipynb](C0017R00_ZHANG24_LC_THERM_1D_VAL.ipynb)
 
 规则见[项目入口](../../README.md)及[历史路径映射](../../doc/shared/历史路径映射.md)。固定文档和图只按授权更新；试算不写 data，不发布 exchange，不创建目标版本。
+
+## Axial-node sensitivity
+
+Owner for this task: Sui Xin. Assigned TargetRevID: R01.
+
+```powershell
+python -m cases.C0017.node_sensitivity --target-rev R01 --owner "Sui Xin"
+```
+
+Run from the eBATS root using conda `pgnn`. Results are written only to
+`workspace/C0017/R01/node_sensitivity/` for review, not to `data/`.
+Use `--trial` instead of `--target-rev` for validation under `out/C0017/node_sensitivity/`.
+`--overwrite` explicitly replaces an existing local result set; do not use it on a fixed submitted snapshot.
+
+The independent `lib/node_sensitivity.py` runs the case callback at 4, 8, 16, 32,
+64 and 128 nodes and compares the complete hot-end, cold-end and simultaneous
+temperature-difference histories. All three changes must be below 0.1 K when
+doubling a node count. This does not verify time-step independence or radial resolution.
+
+Outputs: `summary.csv`, `histories.csv`, `refinement.csv`, `metadata.json`, `README.md`.
+The metadata includes geometry, input/source hashes, environment, actual command
+and Git state. Plotting is handled by `Paper_eBATS/Python/node_sensitivity.ipynb`.
+
+This sweep retains the original 15-cell/20-segment map, 1200 s heat profile, direct contact and pass-entry correlation with its existing 1.20 correction.
