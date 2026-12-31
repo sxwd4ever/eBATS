@@ -35,3 +35,11 @@ The metadata includes geometry, input/source hashes, environment, actual command
 and Git state. Plotting is handled by `Paper_eBATS/Python/node_sensitivity.ipynb`.
 
 This sweep retains the C0002R01 380 mm channel and 1920 s heat profile. It does not verify the manuscript's 533.17 mm channel.
+
+## Park-1764s calculation and plotting
+
+Configuration object: cases/C0002/plot_settings.json. It references the shared mission definition, stage/layout/evaluation objects, result paths and appearance settings.
+
+Run C0002R01_PARK25_LC_1D_VAL.ipynb first, then C0002R01_Plot.ipynb, using the pgnn environment. The calculation now loads PARK25_1764s via lib.mission_io and writes a mission-specific TIM_64N workbook under out/C0002. The plot verifies mission coverage and the heat-source hash against both LC and AC input manifests. It uses all LC axial nodes for extrema and derives stage boundaries from the shared stage object.
+
+The historical 1920 s workbook under data/C0002 and the existing R02 node-sensitivity candidate are unchanged. No cropping or rescaling of the historical LC timeline is used. The new 1764 s calculation is a trial output, not an archived result.

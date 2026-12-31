@@ -1,0 +1,12 @@
+{
+  "mission_definition_file": "data/missions/PARK25_1764s.json",
+  "stages_object_file": "config/missions/park25_1764s_stages.json",
+  "layout_object_file": "config/components/module_20x16.json",
+  "evaluation_object_file": "config/evaluation/thermal_limits_45C_5K.json",
+  "axial_nodes": 64,
+  "liquid_result_file": "out/C0002/C0002_PARK25_1764s_LC_1D_VAL_TIM_64N.xlsx",
+  "air_result_file": "data/C0016/C0016R00_PARK25_AC_THERM_1D_VAL.xlsx",
+  "air_temperature_column_template": "T_bat {i}",
+  "figure_file": "out/C0002/C0002R01_PARK25_LC_1D_VAL.pdf",
+  "paper_figure_file": "D:/Workspace/Paper_eBATS/images/C0002R01_PARK25_LC_1D_VAL.pdf"
+}
