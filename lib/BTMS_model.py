@@ -28,9 +28,9 @@ def zukauskas_nusellet(Re, Pr, *args):
     elif Re >= 500 and Re < 1000:
         Nu = eps * 0.71 * (Re ** 0.5) * (Pr ** 0.36) * (Pr / Pr_s) ** 0.25
     elif Re >= 1000 and Re < 2e5:
-        Nu = eps * 0.193 * (Re ** 0.62) * (Pr ** 0.36) * (Pr / Pr_s) ** 0.25
+        Nu = eps * 0.35 * (Re ** 0.6) * (Pr ** 0.36) * (Pr / Pr_s)**0.25 * (2.0 / np.sqrt(3.0))**0.2
     else:
-        Nu = eps * 0.027 * (Re ** 0.8) * (Pr ** 0.36) * (Pr / Pr_s) ** 0.25
+        raise ValueError(f"Re={Re:g} is outside the Park correlation range (0, 2e5).")
         
     return Nu
 
