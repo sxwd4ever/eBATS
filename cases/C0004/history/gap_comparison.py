@@ -1,9 +1,9 @@
-"""Run python -m cases.C0004.gap_comparison on the archived R06/R07 scans."""
+"""Run python -m cases.C0004.history.gap_comparison on the archived R06/R07 scans."""
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from cases.C0004.gap_moo import DATA, ROOT, FIELDS, load_case, plot_pareto, score
+from cases.C0004.history.gap_moo import DATA, ROOT, FIELDS, load_case, plot_pareto, score
 
 OUT = ROOT / 'out/C0004'
 PREFIX = OUT / 'C0004R07_unscreened'
@@ -108,7 +108,7 @@ def joint_pareto(joint):
     save(fig, 'surface')
 
 
-def compare():
+def compare(surface_only=False):
     OUT.mkdir(parents=True, exist_ok=True)
     limits = load_case(ROOT, 'cases/C0004/case.json').objects.evaluation
     tables = {}
@@ -123,6 +123,9 @@ def compare():
     grid = pd.read_excel(DATA / 'C0004R07_all.xlsx')
     data = pd.concat([grid.loc[grid.T_air_in_C == 25, COLS], tables['fast'].reset_index()[COLS]])
     tables['joint'] = score(data, limits, screen=False, joint=True)
+    if surface_only:
+        joint_pareto(tables['joint'])
+        return
     with pd.ExcelWriter(PREFIX.with_suffix('.xlsx'), engine='openpyxl') as writer:
         for name, frame in tables.items():
             ranked = frame.reset_index().sort_values(['rank', 's_gap_mm'])
@@ -142,4 +145,8 @@ def compare():
 
 
 if __name__ == '__main__':
-    compare()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--surface-only', action='store_true',
+                        help='Write only the historical joint Pareto PDF and PNG.')
+    compare(surface_only=parser.parse_args().surface_only)
