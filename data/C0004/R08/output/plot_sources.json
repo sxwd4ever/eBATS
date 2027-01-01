@@ -1,0 +1,8 @@
+{
+  "source": "D:\\Workspace\\eBATS\\out\\C0004\\R08\\AC_49_evaluated.csv",
+  "source_sha256": "fc4513fc2877a03463e3b7e8815e9725cfd1060c22f7c29a7c059286a877e95a",
+  "entry": "cases/C0004/plot.ipynb",
+  "renderer": "lib/design_pareto_plot.py::plot",
+  "renderer_sha256": "a9ff969d7ab7025c61104340347cba46c080fd168f056ffdf784df1ed88195e9",
+  "scope": "Plot only; input ranking and numerical results unchanged."
+}

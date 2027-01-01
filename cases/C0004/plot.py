@@ -48,5 +48,5 @@ def run(source=SOURCE):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path, default=SOURCE,
-                        help='Explicit scored CSV; defaults to archived R08, never latest out.')
+                        help='Explicit scored CSV; defaults to the approved R08 archive.')
     run(parser.parse_args().input)

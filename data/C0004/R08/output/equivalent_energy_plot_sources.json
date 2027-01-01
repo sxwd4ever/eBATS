@@ -1,15 +1,7 @@
 {
-  "LC_stage1": {
-    "path": "out\\C0037\\equivalent_energy\\LC_stage1.csv",
-    "sha256": "d3c27c0ed13830f54d7dcc6babc44ac9b37a5cc4610301f234425d932b70d47c"
-  },
-  "LC_stage2": {
-    "path": "out\\C0037\\equivalent_energy\\LC_stage2.csv",
-    "sha256": "41bbf0c7618039341e5a3db2914cef07f168f21e47a06e7ba3bfc1f48c076ec8"
-  },
   "AC_49": {
-    "path": "out\\C0037\\equivalent_energy\\AC_49.csv",
-    "sha256": "4224c149331ae8729313a9aa4c2a95236f942cfdd85ab959edaccdef438e9e4d"
+    "path": "data/C0004/R08/output/AC_49.csv",
+    "sha256": "fc4513fc2877a03463e3b7e8815e9725cfd1060c22f7c29a7c059286a877e95a"
   },
   "mass_sensitivity": {
     "km_kJ_kg": 126.36930625392121,
@@ -27,36 +19,6 @@
       "cases\\C0037\\mass_energy.py": "3fae3294020c31047d50370d3c2655041dfa15eb4a4fa19df1fd916d6a813ca1"
     }
   },
-  "EPS_NTU": {
-    "geometry_mm": [
-      8,
-      3,
-      380
-    ],
-    "channels": 20,
-    "flow_kg_s": 0.06106836,
-    "source": "cases/C0001/C0001R01_PARK25_LC_EPSNTU_SIZ.ipynb",
-    "source_sha256": "79d0b20fafe88f51bf8c0a3d3126f5ed20a52529c597a249d65154b5275acc0f",
-    "evaluated_on": "C0024R03 fixed radiator, A2 heat, 25 C, 1764 s",
-    "values": {
-      "design": "G8x3x380",
-      "channels": 20,
-      "flow_kg_s": 0.06106836,
-      "plate_wet_kg": 1.1737526889450873,
-      "mass_kg": 3.358396605505072,
-      "pump_kJ": 1.6060297844389761,
-      "fan_kJ": 29.054385255222762,
-      "propulsion_kJ": 33.64235021296746,
-      "total_kJ": 64.3027652526292,
-      "peak_C": 44.351937658738365,
-      "mean_spread_K": 0.8764923250116752,
-      "global_spread_K": 6.618557080022157,
-      "cooling_capacity_W": 1659.5767757752626,
-      "design_load_W": 1688.4505374016635,
-      "fan_max_fraction": 0.7125599299275037,
-      "switches_s": "29.0 1556.0",
-      "thermal_pass": true
-    },
-    "normalization": "existing candidate bounds; excluded from ranking"
-  }
+  "mass_sensitivity_frozen_from": "3722151f7039643c3571f821bfe2bb5bba04725c:data/C0004/R08/output/equivalent_energy_plot_sources.json",
+  "scope": "AC only; new Park Nu, A2 heat; previous LC/EPS-NTU references do not apply"
 }

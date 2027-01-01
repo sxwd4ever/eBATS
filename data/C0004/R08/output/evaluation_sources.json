@@ -1,0 +1,9 @@
+{
+  "source": "D:\\Workspace\\eBATS\\out\\C0004\\R08\\AC_49_scanned.csv",
+  "source_sha256": "96f0c550e647dbf7e7164104a356760502b21e9a69133d6a81486e2b036d1b88",
+  "sensitivity_source": "data\\C0004\\R08\\output\\equivalent_energy_plot_sources.json",
+  "sensitivity_sha256": "f4d66e1bd083b56b11d1f1f1a1988b946c6de86c982f32130e220c8aab08274b",
+  "km_kJ_kg": 126.36930625392121,
+  "implementation_sha256": "ec61e91cf0867819f8dc2a1ae5931932f9e631052270c75806f96cf4d6ca4728",
+  "scope": "Ranking only; thermal and operating-energy data from the explicitly selected input retained."
+}

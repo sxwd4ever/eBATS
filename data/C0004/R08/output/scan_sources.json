@@ -1,0 +1,15 @@
+{
+  "scope": "New scan; no archived data overwritten",
+  "samples": 245,
+  "ranking_samples": 49,
+  "nu": "Current lib.BTMS_model.zukauskas_nusellet",
+  "source_sha256": {
+    "cases/C0004/case.json": "9324f6e7207caecaf16772ef56a5efed23981f753452ebd7c07a63dfe20dfe4b",
+    "cases/C0024/case.json": "0243b4f6b7c71ad8f9e9298177110990a728b4b9a5972a5a053e5ff5e82ccc61",
+    "lib/BTMS_model.py": "fbace89e9c6f6f0c2b5411b2bd63ca90b8377030ef90ac1869b3ec276e32ebd3",
+    "lib/air_outlet.py": "1cf8edcc64128778d3153b3d6371861b286ffda3a050e08a660645b70eeac10d",
+    "cases/C0004/outlet_scan.py": "35f4dd44fbe576b2c7ce132230ce670db13d90fc8aacd65caa1fa0ccfc3bbcb7",
+    "data\\missions\\PARK25_1764s.json": "a2ffc8e5eb4dff95fd992fa4e9ad422d1620bb33baeeec60323adab0182dd3c1",
+    "data\\MD05E070207A2  data_power gen_single cell_Liu_20261217.xlsx": "9df7d43ad7197ed9070d6c7aba17ddbf605ae6b3b66678905950c249b16c603b"
+  }
+}

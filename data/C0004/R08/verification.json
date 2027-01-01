@@ -1,13 +1,23 @@
 {
-  "candidate": "D:\\Workspace\\eBATS\\workspace\\C0004\\R08",
-  "verified_files": 151,
-  "replay_project": "D:\\Workspace\\eBATS\\out\\C0004\\review_R08\\project",
-  "max_absolute_table_differences": {
-    "LC_stage1": 0.0,
-    "LC_stage2": 0.0,
-    "AC_49": 0.0
+  "scope": "245-point full thermal scan, 49-point ranking, archive copy verification",
+  "copied_files": {
+    "AC_49.csv": "fc4513fc2877a03463e3b7e8815e9725cfd1060c22f7c29a7c059286a877e95a",
+    "AC_49_scanned.csv": "96f0c550e647dbf7e7164104a356760502b21e9a69133d6a81486e2b036d1b88",
+    "scan.xlsx": "857a1db7b843d5302fd57a651c885cafa3d4b616991df8992a16517788a4e592",
+    "scan.csv": "61bfe02b286c46b9c18be44dab4e719730e5b41f80d85953910288d5096dbfc1",
+    "scan_sources.json": "a6244241acc555c8a8cd3d7003be03edcb062b538a459bdf7beb32f4262081fd",
+    "evaluation_sources.json": "9d022c716b17bc475ab91c5f1f148ca0bc150d70b7caaf4c64ef87295a85ede7",
+    "plot_sources.json": "2a4dd2dca159694560df5166758536308c9377e25d49bf39bf7a65a4366c3e81",
+    "equivalent_energy_air.pdf": "9ceee2aea31928abc85c07a6dc85513dd4840c9a4644dc067825e1140e693765",
+    "equivalent_energy_air.png": "7f32040de27856c501b3c8121d034577a2f4db794b5b0e16164bb8bb78245e6d",
+    "equivalent_energy_air_groups.csv": "76a94f0bba230743ae3a0e1e22fbe383151ea2266bf4c5fcef85efef4f871087",
+    "equivalent_energy_air_highlights.csv": "f02014716fe1efc6c828ad855429ee7b877f770bdd6f9b29c5e91439166da0a2",
+    "ranking_comparison.csv": "e1532250c3cde700818e4adb9347ca1ae8fbf0063ba3d4f4103e1b88a657bca3",
+    "nusselt_impact.json": "6f02d2691bad5bb8e6869ede38b7ce897df1dbcc5b9477bc649498934f76016d"
   },
-  "selected_designs_unchanged": true,
-  "km_kJ_kg": 126.36930625392121,
-  "scope": "Saved thermal tables reranked; power and EPS-NTU reference recomputed. Not a full thermal sweep."
+  "old_archive_retrievable_from": "3722151f7039643c3571f821bfe2bb5bba04725c",
+  "numeric_verification": "Default archived-input re-score matches all 49 archived rows within 1e-12; Pareto flags identical",
+  "workbook_verification": "Candidates match AC_49.csv; scan.xlsx contains 245 points",
+  "default_plot_input": "data/C0004/R08/output/AC_49.csv",
+  "default_score_input": "data/C0004/R08/output/AC_49_scanned.csv"
 }

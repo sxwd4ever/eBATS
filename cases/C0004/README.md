@@ -4,13 +4,18 @@
 
 ## 1. 研究主线
 
+**热源默认约定：Park-1764 s 采用 A2。** 除非用户明确指定，不再使用 Matched 进行新扫描或优选；本轮报告中的 Matched 计算仅用于隔离 Nu 修正影响的历史对照，不作为后续默认输入。
+
 在 Park 任务下比较入口风速与电芯间距，按峰温、电芯均温差、等效能耗三个目标筛选。当前正式结果为 **R08：49 个样本，2 m/s、6 mm 折中点**。历史 R07 四目标结果仅作对照，不替代当前三目标结论。
+
+本轮已按 Xin 指令将 A2＋新 Nu 结果覆盖归档至 R08。旧 Nu / Matched 结果从 Git 提交 `3722151f7039643c3571f821bfe2bb5bba04725c` 追溯，不另存一套正式版本。默认绘图和评分读取 data；outlet_scan 重算只写 out，采用新扫描时必须显式传入新表。详见 [Nu 更新影响报告](../../doc/C0004/C0004R08_Nu_impact.md)。
 
 当前主线为：**明确版本的热性能/能耗表 → 等效能耗与三目标评分 → Pareto 图和优选对照 → 案例报告**。只改图可直接读已评分归档表，不必执行前面的计算。
 
 ## 2. 案例结果报告
 
-- [当前三目标结果报告](../../doc/C0004/C0004_equivalent_energy_results.md)：当前研究结论。
+- [当前 R08 新 Nu＋A2 结果报告](../../doc/C0004/C0004R08_Nu_impact.md)：本次归档结果及排序变化。
+- [此前三目标结果报告](../../doc/C0004/C0004_equivalent_energy_results.md)：旧 Nu 历史结论，仅供溯源。
 - [R08 正式归档说明](../../data/C0004/R08/README.md)：审批来源、结果范围与复现限制。
 - [历史 R07 评估报告](../../doc/C0004/C0004R07_review.md)：历史四目标及联合扫描分析。
 - [本轮架构审核说明](../../doc/C0004/architecture_review.md)：程序拆分和数值核验；待人工审核。
@@ -21,11 +26,11 @@
 |---|---|
 | [case.json](case.json) | 新热扫描参数；引用电池、20×16布局、空气物性、边界、评价限值、任务和空冷组件 |
 | `config/components/air_module_C0004R07.json`、`config/models/air_module_PARK25.json` | 空冷组件与模型设置，由 case.json 引用 |
-| `settings.SCAN_VALUES` | 当前为六档风速、五档温度、六档间距；outlet_scan 另补入 pitch=1.25 对应间距 |
+| `settings.SCAN_VALUES` | 当前为七档风速、五档温度、七档间距，共245点；25°C切片49点用于主线排名 |
 | `data/C0004/R08/configuration/resolved_cases.json` | 正式结果的配置快照；与当前可编辑配置分别识别 |
 | `data/C0004/R08/source_inputs.json` | 正式输入的路径、哈希与 Git 提交，完整历史复现以此为准 |
 
-**当前 case.json 不等于 R08 的49点全复现配置。** 归档空冷热性能对应既有 Matched 热源；当前任务定义指向 A2 Excel，不能无说明地用新扫描替换旧结果。
+**归档 R08 与本轮重算输入不同，不能混淆。** 旧 Nu 归档曾采用 Matched；本次已按明确授权覆盖为新 Nu＋A2，旧输入仍可通过指定 Git 提交追溯。
 
 ## 4. 与主线配套的程序集
 
@@ -49,28 +54,31 @@ C0037 的 `equivalent_energy.py`、`case_pareto_results.py` 继续调用同一�
 在项目根目录执行：
 
 ```powershell
-# 直接重绘正式三目标结果
+# 重绘本轮 R08 已生成的三目标结果
 python -m cases.C0004.plot
 
-# 读取正式热表重新评分；不重跑热模型
+# 对本轮 R08 扫描表评分；不重新运行热模型
 python -m cases.C0004.evaluate
 
+# 使用刚重算的新表时，必须显式指定
+python -m cases.C0004.evaluate --input out/C0004/R08/AC_49_scanned.csv
+
 # 明确选用试算评分表重绘；不会自动寻找最新 out
-python -m cases.C0004.plot --input out/C0004/AC_49_evaluated.csv
+python -m cases.C0004.plot --input out/C0004/R08/AC_49_evaluated.csv
 
 # 新热扫描：必须先确认配置、热源与网格
 python -m cases.C0004.outlet_scan
 ```
 
-`evaluate --km-kj-kg 数值` 可显式试算质量敏感度，单位 kJ/kg。未指定时读取归档值。
+`evaluate --km-kj-kg 数值` 可显式试算质量敏感度，单位 kJ/kg。未指定时读取归档冻结 k_m；默认热性能来自归档的新 Nu＋A2切片；新扫描需显式传入。
 
 ## 5. 计算所需输入与跨案例引用
 
 | 计算任务 | 必需输入 | 跨案例关系及限制 |
 |---|---|---|
-| 当前默认重绘 | `data/C0004/R08/output/AC_49.csv` | 已含49点热性能、运行能耗、质量、等效能耗、归一化值和排名；不读其他案例的结果表 |
+| 当前默认重绘 | `data/C0004/R08/output/AC_49.csv` | 已归档的新 Nu＋A2 49点评分表；试算图需显式指定 --input |
 | 试算表重绘 | `--input` 指定的已评分 CSV | 必须有49个唯一 design 以及绘图所需指标/评分列；由调用者明确选择 |
-| 当前重评分 | 上述 R08 AC_49.csv，加 `data/C0004/R08/output/equivalent_energy_plot_sources.json` | 只读取来源记录中的 `mass_sensitivity.km_kJ_kg=126.36930625392121`；该系数源于 C0037/C0012 飞机功率模型，不重新运行它们。JSON 中的 LC 与 EPS-NTU 条目不参与本入口 |
+| 当前重评分 | `data/C0004/R08/output/AC_49_scanned.csv`（或 --input 显式输入），加 `data/C0004/R08/output/equivalent_energy_plot_sources.json` | 只读取来源记录中的 `mass_sensitivity.km_kJ_kg=126.36930625392121`；该系数源于 C0037/C0012 飞机功率模型，不重新运行它们。JSON 中的 LC 与 EPS-NTU 条目不参与本入口 |
 | 新热扫描 | `cases/C0004/case.json` 引用的配置，**另读取** `cases/C0024/case.json` 及其系统、任务对象 | C0024 提供任务 time/heat/speed 和共用供风/出口参数；因此不是只靠 C0004 配置即可完整定义。C0004 的扫描温度、风速、间距来自本案配置 |
 | 当前任务源文件 | `data/missions/PARK25_1764s.json` → `data/MD05E070207A2  data_power gen_single cell_Liu_20261217.xlsx` 的 `Sheet1/Qbat(W)` | Excel 为单电芯热源；速度阶段由任务 JSON 指定；实际新扫描随 C0024 选择的任务解析，不应仅凭此处文件名假定输入未变 |
 | 历史 R07 联合图 | `data/C0004/C0004R06_gap_MOO.xlsx`、`C0004R07_gap_MOO.xlsx`、`C0004R07_all.xlsx`；当前 case.json 中的评价限值 | 前两表读取 Seven gaps、Step 0.01 mm 等指定 sheet；R07 另读 2.25 m_s、2.25 dense。旧表不自动换成本地最新 out |
@@ -79,7 +87,7 @@ R08 的审核快照提交见 [正式归档说明](../../data/C0004/R08/README.md
 
 ## 6. 实际输出及生成程序
 
-以下本地输出均位于 `out/C0004/`。标为“已核验”的文件在架构整改时实际生成并检查；其他条目按程序代码列出，不表示本轮重新运行。已有同名 out 文件不自动获得正式身份。
+本轮主线输出均位于 `out/C0004/R08/`；历史输出仍在 `out/C0004/`。新扫描生成 `scan.xlsx`、`scan.csv`（245点）、`AC_49_scanned.csv`（25°C49点）、`scan_sources.json` 和 `resolved_inputs.json`。标为“已核验”的文件在架构整改时实际生成并检查；其他条目按程序代码列出，不表示本轮重新运行。已有同名 out 文件不自动获得正式身份。
 
 | 输出文件 | 生成程序／函数 | 状态与用途 |
 |---|---|---|
@@ -88,12 +96,12 @@ R08 的审核快照提交见 [正式归档说明](../../data/C0004/R08/README.md
 | `equivalent_energy_air_highlights.csv` | `plot.ipynb` / `plot.py` → `highlights`、`export_figure` | 已核验；极值、minimax、Park对照 |
 | `plot_sources.json` | `plot.py::export_figure` | 已核验；明确输入哈希、入口与绘图实现哈希 |
 | `AC_49_evaluated.csv`、`evaluation_sources.json` | `evaluate.py::evaluate` | 已核验；重新评分及系数/输入来源；不改变热性能 |
-| `C0004R07_all.xlsx` | `outlet_scan.py::scan/export` | 新热扫描产物；沿用历史文件名，不表示创建新交付版本；本轮未重算 |
+| `scan.xlsx`、`scan.csv`、`AC_49_scanned.csv` | `outlet_scan.py::scan/export` | 本轮已重算；归档表不覆盖 |
 | `C0004R07_unscreened_surface.pdf`、`.png` | `history/gap_comparison.py::joint_pareto/save` | 已核验；历史四目标图；用 `--surface-only` 只生成此两文件 |
 | `C0004R07_unscreened.xlsx`、`..._front.pdf/.png`、`..._performance.pdf/.png` | `history/gap_comparison.py::compare`、`gap_moo.plot_pareto`、`performance` | 完整历史入口还生成这些表/图；本轮未重新生成全部文件 |
 | `architecture_validation.json` | 本轮独立命令核对 | 已核验；记录49点评分与归档一致、k_m=0极限和共用函数核查；不是固定生产程序的常规输出 |
 
-正式 R08 文件在 `data/C0004/R08/output/`，包括 AC_49.csv、三目标 PDF/PNG、highlights/groups CSV、Excel 及来源记录。**当前 plot.py 不生成 Excel**；归档 `equivalent_energy_air.xlsx` 来自 C0037 原跨案例 `case_pareto_results.py::run`，不能把该归档 Excel 当作当前重绘新产物。
+正式 R08 文件在 `data/C0004/R08/output/`，现包含新 Nu＋A2的245点扫描、49点评分、图件及来源。归档 Excel 在本次明确授权归档时由当前新表和突出点表汇总，包含 Candidates、Highlights、All_245；日常 plot.py 仍只重绘，不更新归档 Excel。
 
 修改历史 surface 的字体、坐标轴、图例和标记：定位 `history/gap_comparison.py::joint_pareto()`；分辨率定位 `save()`。修改当前三目标图：定位 `lib/design_pareto_plot.py::plot()`。
 
@@ -112,3 +120,5 @@ R08 的审核快照提交见 [正式归档说明](../../data/C0004/R08/README.md
 数据流遵守 `data 只读 → out 本地生成 → workspace 送审 → 明确批准后归档`。目录与文档改造不升版、不改写正式结果；对应开发规则已写入项目 AGENTS.md，其他案例仅在后续新建或修订程序时按规则整理。
 
 历史程序迁移前后的名称及命令见 [history/README.md](history/README.md)；临时程序约定见 [scratch/README.md](scratch/README.md)。旧报告中的旧路径保留其历史语境，不增加兼容包装脚本。
+
+本轮可复现 Nu/热源对照：`python -m cases.C0004.nusselt_impact`。程序取归档提交中的旧 Nu 函数，并分别复算旧/新 Nu 与 Matched/A2 条件；输出 `out/C0004/R08/oldNu_A2.csv`、`oldNu_Matched.csv`、`newNu_Matched.csv`、`ranking_comparison.csv` 和 `nusselt_impact.json`。仅在该进程内临时替换旧 Nu，结束后恢复当前函数，不改写公共代码或物理边界。
