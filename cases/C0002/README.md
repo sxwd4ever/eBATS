@@ -43,3 +43,7 @@ Configuration object: cases/C0002/plot_settings.json. It references the shared m
 Run C0002R01_PARK25_LC_1D_VAL.ipynb first, then C0002R01_Plot.ipynb, using the pgnn environment. The calculation now loads PARK25_1764s via lib.mission_io and writes a mission-specific TIM_64N workbook under out/C0002. The plot verifies mission coverage and the heat-source hash against both LC and AC input manifests. It uses all LC axial nodes for extrema and derives stage boundaries from the shared stage object.
 
 The historical 1920 s workbook under data/C0002 and the existing R02 node-sensitivity candidate are unchanged. No cropping or rescaling of the historical LC timeline is used. The new 1764 s calculation is a trial output, not an archived result.
+
+## 当前归档输入
+
+已按2027-01-01授权将本次节点敏感性数据归档至 `data/C0002/R02/node_sensitivity/`。正式绘图/分析读取该目录；重新试算请使用 `python -m cases.C0002.node_sensitivity --trial`，不自动重建已归档目标的workspace包。当前卡片版本和任务状态仅在Obsidian维护。

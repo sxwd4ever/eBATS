@@ -1,11 +1,17 @@
-# C0014 CFD 更新任务入口
+# C0014：优选空冷方案的CFD数据
 
-执行卡：[HP02-C0014R01](../../doc/C0014/C0014R01_task.md)。Owner 为 Liu Mingxin，截止 2026-12-24。按任务卡准备、计算并交 Xin 审核；案例版本由管理员指定，不根据历史目录猜测审批状态。
+当前正式结果为 [C0014R01](../../data/C0014/R01/README.md)，对应 C0004R08 新Nu/A2优选点：2 m/s、6 mm、初温/入口25°C、Park-1764s、单列周期域。max/min为最高/最低电芯体积均温，个别电芯ID与原生Fluent设置未提交，不沿用旧30电芯域及bat.1/bat.30标识。
 
-下发输入见 [workspace/C0014/R01/input](../../data/C0014/R01/input)。目前仅为输入准备区，尚无新 CFD 结果。正式计算等待上游通过审核归档及输入核对；前期几何/网格准备可先行。
+## 输入与结果
 
-输入导出实现为 `python tools/prepare_cfd_task_inputs.py C0014`，从冻结的 1D 候选读取并校验，在 out/C0014/task_inputs 重算边界与参考，不写 workspace；下发 input 快照不得由学生静默覆盖。Fluent 开发文件/journal/UDF 放本目录，临时输出放 out/C0014，按卡片 RequiredFiles 交同一目标目录。
+- [参数说明](../../data/C0014/R01/input/input_specification.json)及[1D参考](../../data/C0014/R01/input/reference_1d.csv)：当前已知工况与C0008重现的参考曲线；1D两档供风与CFD固定入口的差别见比较报告。
+- [结果目录](../../data/C0014/R01/results)：原始max.out/min.out及无虚构电芯ID的cell_mean_temperatures.csv。
+- 上游归档：data/C0004/R08；热源为C0024任务定义引用的A2。
 
-## 本轮 CFD 已审核归档
+## 程序与复查
 
-C0014R01 已由 Xin 明确批准归档，正式文件见 [归档说明](../../data/C0014/R01/README.md)。原文下发时的 workspace 路径和待补记录保留其历史含义；当前读取正式 data 版本。程序 `python tools/compare_selected_cfd.py` 可重建与新选 1D 的诊断对照，只写 out/C0009/selected_cfd_comparison。监测量的物理定义、实际工况差异及未提供原件的限制随归档保留。
+- 当前主线比较：`python -m cases.C0008.compare_cfd`，写out/C0008，详见[C0008说明](../C0008/README.md)。
+- 汇总诊断：`python tools/compare_selected_cfd.py`，只写out/C0009/selected_cfd_comparison，已更新为当前C0014数据列与观测定义。
+- 输入重建工具：`python tools/prepare_cfd_task_inputs.py C0014`，按归档哈希检查后仅写out/C0014/task_inputs；不覆盖现有CFD，不将1D可变供风重标为CFD固定入口。
+
+旧同版本R01包应通过归档说明所列Git提交整体取回，不能与当前CFD拼接。案例管理、任务状态和审核登记统一在Obsidian Case Cards；本目录仅保存技术实现与复现说明。

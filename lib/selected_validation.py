@@ -37,6 +37,8 @@ def read_report(path, expected_time):
 def run(case_id, plots=True, temperature_basis='nodes'):
     if case_id not in ('C0008', 'C0009'):
         raise ValueError(case_id)
+    if case_id == 'C0008':
+        raise ValueError('The legacy Matched/30-cell AC comparison is retired. Use cases.C0008.compare_cfd for current A2/C0014R01, or restore the complete historical Git snapshot.')
     ac = case_id == 'C0008'
     if temperature_basis not in ('nodes', 'cell_mean') or (ac and temperature_basis != 'nodes'):
         raise ValueError('Unsupported temperature basis')

@@ -1,0 +1,23 @@
+{
+  "source_commit": "918662f615b470ebc1eb443a0b8db7078914767f",
+  "archive_code_version": "Commit containing this archive and path updates",
+  "sources": {
+    "workspace\\C0014\\C0014R01.md": {
+      "sha256": "a04b95a0e9ce88c4150df9e46aef3a27b23ada735a667cf0ea1f820ee4377ff8",
+      "bytes": 638
+    },
+    "workspace\\C0014\\max.out": {
+      "sha256": "a044e40d78a6423c2de52e192640dbb71928516ee90acb045adc5cc9c29016fa",
+      "bytes": 47066
+    },
+    "workspace\\C0014\\min.out": {
+      "sha256": "4eb6c61fcf972e8f4cc6260506911d56258ccb2707d8e87978ec9f310022d63a",
+      "bytes": 47045
+    }
+  },
+  "archive_authority": "Xin explicit instruction to archive workspace and update Case Cards on 2027-01-01",
+  "scope": "New single-column A2 CFD monitor data replacing the old same-revision package",
+  "limitations": [
+    "Native model/mesh/UDF evidence and numeric cell IDs not submitted"
+  ]
+}

@@ -2,11 +2,11 @@
 
 ## 1. 研究主线
 
-对 C0004R08 新 Nu＋A2 优选点（2 m/s、6 mm、25°C、Park-1764s）重算1D，并比较 workspace 中 C0014 新 CFD。Xin 已确认 max/min 为最高、最低电芯体积均温，热源为 A2；不是全域节点极值。原 C0008.md 为旧管理/研究记录，不作为本轮数值配置。
+对 C0004R08 新 Nu＋A2 优选点（2 m/s、6 mm、25°C、Park-1764s）重算1D，并比较 data/C0014/R01 中已归档的新 CFD。Xin 已确认 max/min 为最高、最低电芯体积均温，热源为 A2；不是全域节点极值。原 C0008.md 为旧管理/研究记录，不作为本轮数值配置。
 
 ## 2. 结果报告
 
-[本轮技术报告](../../doc/C0008/C0008_new_C0014_comparison.md)；输出在 out/C0008，CFD仍为候选，不修改data或登记验收状态。
+[本轮技术报告](../../doc/C0008/C0008_new_C0014_comparison.md)；输出在 out/C0008，CFD已归档，C0008R02比较结果仍为out试算，不修改data或登记验收状态。
 
 ## 3. 参数配置
 
@@ -27,12 +27,12 @@ python -m cases.C0008.compare_cfd
 python -m cases.C0008.compare_cfd --no-plots
 ```
 
-可用 `--cfd-dir` 显式指定同结构的候选目录；必须包含max.out、min.out和C0014R01.md，不自动选择最新文件或回退旧归档。
+可用 `--cfd-dir` 显式指定同结构的候选目录；可使用归档根目录（results下的报告）或显式候选目录；须有max.out、min.out及C0014R01.md，不自动选择最新文件或回退旧归档。
 
 ## 5. 输入与跨案例引用
 
 - `data/C0004/R08/manifest.json`、`output/AC_49.csv`：新Nu/A2已归档最优点，先检查归档哈希再重算核对峰温和温差。
-- `workspace/C0014/max.out`、`min.out`、`C0014R01.md`：本次候选CFD，1765行、0–1764s；K转°C，使用共同整秒，不平移或补造曲线。
+- `data/C0014/R01/results/max.out`、`min.out`及上级`C0014R01.md`：本次正式CFD，1765行、0–1764s；K转°C，使用共同整秒，不平移或补造曲线。
 - `cases/C0024/case.json`解析任务Excel、速度及供风策略；实际原Excel为A2，不用Matched。source JSON记录任务定义和热源哈希。
 - BASE仅作同任务同A2下1.5m/s、5mm对照，不直接复用旧1920s温度历史。
 

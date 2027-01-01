@@ -1,0 +1,29 @@
+{
+  "source_commit": "918662f615b470ebc1eb443a0b8db7078914767f",
+  "archive_code_version": "Commit containing this archive and path updates",
+  "sources": {
+    "workspace\\C0002\\R02\\node_sensitivity\\histories.csv": {
+      "sha256": "8bf284c2a92bee6dccbd28c4dc162af7ac8342f1146c7a95fda6664e0bb18474",
+      "bytes": 762408
+    },
+    "workspace\\C0002\\R02\\node_sensitivity\\metadata.json": {
+      "sha256": "5d79d6da25a6e4008c213a951cecf03cdbd183f4d2e4a7fcb5da906f8ab265c2",
+      "bytes": 4153
+    },
+    "workspace\\C0002\\R02\\node_sensitivity\\README.md": {
+      "sha256": "671721fd316e3348b0960f40782f32ef4c32bdc735cfbccc1e2b69a0683ad5d7",
+      "bytes": 704
+    },
+    "workspace\\C0002\\R02\\node_sensitivity\\refinement.csv": {
+      "sha256": "f6afee2165852df7b472c2d9e519d7a6b74a0d07748104bce1cf1554946e256e",
+      "bytes": 479
+    },
+    "workspace\\C0002\\R02\\node_sensitivity\\summary.csv": {
+      "sha256": "0b277f7647137ed069c5c250ec1692263ad9d082a331887cba919db1b6520ad6",
+      "bytes": 782
+    }
+  },
+  "archive_authority": "Xin explicit instruction to archive workspace and update Case Cards on 2027-01-01",
+  "scope": "Submitted axial-node sensitivity results only",
+  "limitations": []
+}

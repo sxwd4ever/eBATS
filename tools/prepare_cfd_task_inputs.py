@@ -28,7 +28,8 @@ def run(case_id):
     for name, record in provenance['inputs'].items():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != record['sha256']:
             raise ValueError(f'Input differs from approved computation: {name}')
-    for name, expected in provenance['runtime_sources'].items():
+    runtime_sources = provenance['runtime_sources'] if 'runtime_sources' in provenance else provenance['code_sha256']
+    for name, expected in runtime_sources.items():
         if name.startswith('lib/') and hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f'Thermal implementation changed: {name}')
     sys.path.insert(0, str(project))
@@ -50,7 +51,7 @@ def run(case_id):
         source = candidate / 'output/AC_49.csv'
         selected = pd.read_csv(source).query('rank3==1').iloc[0]
         objects = load_case(project, 'cases/C0004/case.json').objects
-        heat = pd.read_excel(project / 'data/missions/PARK25_1764s.xlsx', sheet_name='Matched').q_W.to_numpy()
+        heat = mission.heat[:-1]
         model = AirOutlet(objects, loop, selected.V_air_m_s, selected.s_gap_mm / 1000, 25)
         data = model.simulate(mission.speed[:-1], heat)
         boundary = pd.DataFrame(dict(**common, heat_W_cell=heat, heat_W_m3=heat / volume,
@@ -65,7 +66,7 @@ def run(case_id):
                         note='CFD inlet plane must match the model face area; a different plenum needs area/mass-flow mapping.')
         peak = reference.peak_C.max()
         spread = reference.cell_mean_spread_K.max()
-        heat_label = 'Archived Matched, PARK25_1764s.xlsx / Matched / q_W'
+        heat_label = 'A2 Excel referenced by PARK25_1764s.json'
     else:
         source = candidate / 'output/LC_stage2.csv'
         selected = pd.read_csv(source).query('rank3==1').iloc[0]

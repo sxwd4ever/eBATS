@@ -1,0 +1,23 @@
+{
+  "ProjectID": "HP02",
+  "CaseID": "C0016",
+  "RevID": "R05",
+  "archived_at": "2027-01-01T19:00:03.253941+08:00",
+  "approved_by": "Xin",
+  "approval_scope": "Archive the actual submitted data; does not certify missing deliverables",
+  "source_commit": "918662f615b470ebc1eb443a0b8db7078914767f",
+  "files": {
+    "output/C0016R05_PARK25_AC_THERM_1D_VAL.xlsx": {
+      "bytes": 728434,
+      "sha256": "2c78d5b04a3ccaee7cafdef5e3626acd4f9b0643ed3812e00ba3414272e2e851"
+    },
+    "README.md": {
+      "bytes": 1048,
+      "sha256": "c8dc4ad3f9d1852e78b88ac3efe57e4898520ec266bf5d2ba06f80b62742fd52"
+    },
+    "source_inputs.json": {
+      "bytes": 786,
+      "sha256": "3c46559459e62aa12235062030fcd5fa8dbf974cab9b12954c5ca8de2fb28cf7"
+    }
+  }
+}

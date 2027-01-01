@@ -1,32 +1,7 @@
-# C0014R01 风冷 CFD 结果交付说明
+# C0014R01 updated selected AC CFD
 
-项目 HP02，提交人 Liu Mingxin，审核人 Xin，截止日期 2026-12-24。本次整理的是 1,764 s PARK25 任务的两条电芯体积均温曲线，当前为本地候选成果。见 [C0014R01 执行卡](../../../doc/C0014/C0014R01_task.md)。
+Replaces old R01 under Xin's 2027-01-01 explicit archive instruction; old package recoverable from Git 918662f615b470ebc1eb443a0b8db7078914767f:data/C0014/R01 and local out/archive_update_20270101/C0014R01_before. Current workspace reports are copied byte-identically.
 
-## 本次实际工况
+2m/s,6mm,initial/inlet25°C,1764s,A2,single-column periodic domain. Hottest/coldest cell volume means confirmed by Xin; cell IDs and full Fluent native settings not submitted. Old 30-cell setup, old monitor IDs, old CSV and old input manifests are not attributed to this new run. Peak high43.387169°C, low40.129617°C; monitored mean-spread max3.275137K.
 
-- Fluent case 为 `new.cas.h5`。文件由 Fluent 22.1 Build 10213 保存，瞬态时间步长为 1 s，计算域包含 30 个电芯固体域，网格共 800,766 个单元。
-- 空气入口全程固定为 2.0 m/s 和 25 °C。电芯能量源挂接原电热 UDF `battery_heat_source`，源文件为 `PARK25_1764s_udf.c`。
-- 执行卡下发的 1D 对照采用逐秒变化的入口风速和 Matched 发热曲线。在当前工况下，CFD 与该 1D 对照有这两项输入差异，评估模型误差前需确认对照条件。
-- 正式上游为 `HP02-C0004R08`，归档位置为 `data/C0004/R08/`。下发输入的文件大小和 SHA-256 均已按 [输入清单](input/manifest.json) 核对，归档清单与 [上游发布说明](input/source_release.json) 一致。输入说明里的待审状态是准备时的记录。
-
-## 温度结果
-
-| 文件 | 内容 | 单位 |
-| --- | --- | --- |
-| [max.out](results/max.out) | `bat.30` 固体域的体积平均温度 | K |
-| [min.out](results/min.out) | `bat.1` 固体域的体积平均温度 | K |
-| [cell_mean_temperatures_bat1_bat30.csv](results/cell_mean_temperatures_bat1_bat30.csv) | 两个监测电芯的体积平均温度，按时刻和电芯编号记录 | °C |
-
-两份报告与原始导出逐字节一致。每条曲线均覆盖 0–1,764 s，共 1,765 个采样点，CSV 逐点与原报告的温度换算一致。原始报告中 `bat.30` 和 `bat.1` 的峰值均出现在 1,763 s，分别为 43.89 °C 和 40.63 °C。两条曲线只代表所监测的电芯。
-
-## 自检与待补
-
-- `new.cas.h5` 中两个监视器保存的 1,764 s 温度均比对应原始报告低 0.50 K。配套 case/data 的来源仍待核对。
-- 执行卡的 16 项 RequiredFiles 中，目录已具备 README 和 4 个下发输入文件。尚缺几何、求解设置、原件清单、全域温度和全部电芯均温、流动及守恒数据、数值检查、两张对照图和审核报告。两份原始监视报告及其 CSV 提供当前温度附件。
-- 实际运行机器、运行或启动命令、对应程序提交及原件的共享取回凭据待补。计算和复算的临时输出放在 `out/C0014/`。
-
-## 正式归档记录
-
-Xin 已在对话明确审核通过并授权归档。本版本由 Git Commit `08ba72fee5990349b22a60702b4adbae4c2f9566` 中的交付内容取回并核验，当前正式位置为 `data/C0014/R01/`。上文“候选”和“待补”反映提交时的原始说明；缺少原件/监视器或输入差异不会因归档自动消失。本次批准保存当前可得监测记录，不意味着完整数值独立性、守恒或严格同源模型验证已全部完成。原报告、CSV 及输入文件内容不作修改。
-
-配置和程序以该 Git 版本回溯，归档不增加程序副本。私人主卡登记由 Xin 完成。学生已提交内容清单与归档字节校验见 manifest.json；审核范围未覆盖尚未提供的 .cas/.dat/UDF 原件。
+results/ contains raw K reports and converted per-time cell-mean CSV. input/ describes known settings and current 1D reference, whose two-position air supply differs from fixed CFD inlet; C0008 provides a fixed2m/s thermal cross-check. This is data archival, not an assertion that missing full-domain/mesh/conservation evidence exists. Task progress is in the Obsidian card.

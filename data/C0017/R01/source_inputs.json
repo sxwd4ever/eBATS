@@ -1,0 +1,29 @@
+{
+  "source_commit": "918662f615b470ebc1eb443a0b8db7078914767f",
+  "archive_code_version": "Commit containing this archive and path updates",
+  "sources": {
+    "workspace\\C0017\\R01\\node_sensitivity\\histories.csv": {
+      "sha256": "27d41774d38f87583305e43a2295e9167d0373652f8094b44d98b99c1c64a3c2",
+      "bytes": 470155
+    },
+    "workspace\\C0017\\R01\\node_sensitivity\\metadata.json": {
+      "sha256": "2668c71b17b551a4dd0d57a41d86e06ebbf94679f872d51aab27f473efc3cc73",
+      "bytes": 4293
+    },
+    "workspace\\C0017\\R01\\node_sensitivity\\README.md": {
+      "sha256": "8a799977e7e3e136ecf9d4990112739819546890319db518cf41d93f6adfd0ee",
+      "bytes": 704
+    },
+    "workspace\\C0017\\R01\\node_sensitivity\\refinement.csv": {
+      "sha256": "873b60db1350f19fa7add77b22bdf81b19ee89b7d75580cb12e2b746ee4fe744",
+      "bytes": 479
+    },
+    "workspace\\C0017\\R01\\node_sensitivity\\summary.csv": {
+      "sha256": "dbc44c723d10b1808bcdeb41fe7f9e1a8fadc6bf84f250377294e2926cecf198",
+      "bytes": 788
+    }
+  },
+  "archive_authority": "Xin explicit instruction to archive workspace and update Case Cards on 2027-01-01",
+  "scope": "Submitted axial-node sensitivity results only",
+  "limitations": []
+}

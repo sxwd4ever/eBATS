@@ -1,0 +1,39 @@
+{
+  "ProjectID": "HP02",
+  "CaseID": "C0017",
+  "RevID": "R01",
+  "archived_at": "2027-01-01T19:00:03.253941+08:00",
+  "approved_by": "Xin",
+  "approval_scope": "Archive the actual submitted data; does not certify missing deliverables",
+  "source_commit": "918662f615b470ebc1eb443a0b8db7078914767f",
+  "files": {
+    "node_sensitivity/histories.csv": {
+      "bytes": 470155,
+      "sha256": "27d41774d38f87583305e43a2295e9167d0373652f8094b44d98b99c1c64a3c2"
+    },
+    "node_sensitivity/metadata.json": {
+      "bytes": 4293,
+      "sha256": "2668c71b17b551a4dd0d57a41d86e06ebbf94679f872d51aab27f473efc3cc73"
+    },
+    "node_sensitivity/README.md": {
+      "bytes": 748,
+      "sha256": "0fcca3654a4350eae93e2b221598df81bba6e6a86465dc3bed4d6500c4d4ce49"
+    },
+    "node_sensitivity/refinement.csv": {
+      "bytes": 479,
+      "sha256": "873b60db1350f19fa7add77b22bdf81b19ee89b7d75580cb12e2b746ee4fe744"
+    },
+    "node_sensitivity/summary.csv": {
+      "bytes": 788,
+      "sha256": "dbc44c723d10b1808bcdeb41fe7f9e1a8fadc6bf84f250377294e2926cecf198"
+    },
+    "README.md": {
+      "bytes": 350,
+      "sha256": "b2954dd4e6f60759c0c006a5923e9d853edb1ed3b8780fc68458b7e0285c5653"
+    },
+    "source_inputs.json": {
+      "bytes": 1249,
+      "sha256": "efd5121d0bbb59611f329b4b9dd39db1c0c947da26af78b3e3d5dfb2e9e11e2d"
+    }
+  }
+}

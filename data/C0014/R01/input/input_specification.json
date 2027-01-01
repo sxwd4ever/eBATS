@@ -1,28 +1,13 @@
 {
-  "CaseID": "C0014",
-  "upstream_candidate": "workspace/C0004/R08",
-  "upstream_manifest_sha256": "e2fdd2d6a5b7c237e7591a0e7c0b5222f0d985d067308ca505f066e6028a3c9f",
-  "upstream_approval": "pending; not an archived SourceResult",
-  "selected_sample_file": "workspace\\C0004\\R08\\input\\replay_tables\\equivalent_energy\\AC_49.csv",
-  "geometry": {
-    "inlet_design_velocity_m_s": 2.0,
-    "cell_gap_mm": 6.0,
-    "rows": 20,
-    "transverse_cells": 16,
-    "staggering": "triangular",
-    "cell_diameter_m": 0.018,
-    "cell_height_m": 0.065,
-    "note": "CFD inlet plane must match the model face area; a different plenum needs area/mass-flow mapping."
-  },
-  "heat_source": "Archived Matched, PARK25_1764s.xlsx / Matched / q_W",
+  "design_source": "HP02-C0004R08",
+  "heat_source": "A2",
   "duration_s": 1764,
-  "initial_temperature_C": 25.0,
-  "cell_volume_m3": 1.654048532115026e-05,
-  "sample_policy": "piecewise constant on [start_s,end_s)",
-  "reference_peak_C": 45.2587107219605,
-  "reference_spread_K": 3.145465998053737,
-  "export_minus_selected": {
-    "peak_C": 0.0,
-    "cell_mean_spread_K": 0.0
-  }
+  "face_velocity_m_s": 2.0,
+  "gap_mm": 6.0,
+  "initial_C": 25.0,
+  "inlet_C": 25.0,
+  "domain": "single-column periodic; precise count/mesh not supplied",
+  "monitor_definition": "hottest/coldest cell volume means, Xin confirmed in conversation",
+  "cell_ids": "not supplied; do not carry forward old bat.1/bat.30 identifiers",
+  "legacy_archive_git": "918662f615b470ebc1eb443a0b8db7078914767f"
 }

@@ -1,4 +1,4 @@
-"""Compare new workspace C0014 CFD against the archived new-Nu/A2 C0004 selection."""
+"""Compare archived C0014 CFD against the new-Nu/A2 C0004 selection."""
 import argparse
 import hashlib
 import inspect
@@ -20,9 +20,12 @@ OUT = ROOT / 'out/C0008'
 STEM = 'C0008R02_PARK25_AC_THERM_1D_EVAL'
 
 
-def run(plots=True, cfd_root=ROOT/'workspace/C0014'):
-    # Lock the design to the approved scan; candidate CFD remains explicitly identified.
+def run(plots=True, cfd_root=ROOT/'data/C0014/R01'):
+    # Lock the design to the approved scan and verify archived CFD when supplied.
     cfd_root = Path(cfd_root).resolve()
+    reports = cfd_root/'results' if (cfd_root/'results').is_dir() else cfd_root
+    if (cfd_root/'manifest.json').is_file():
+        checked_archive(cfd_root)
     design_root = ROOT/'data/C0004/R08'
     checked_archive(design_root)
     samples = pd.read_csv(design_root/'output/AC_49.csv')
@@ -34,8 +37,8 @@ def run(plots=True, cfd_root=ROOT/'workspace/C0014'):
     loop = load_liquid_loop_case(ROOT/'cases/C0024/case.json')
     time = loop.mission.time
     np.testing.assert_array_equal(time,np.arange(1765))
-    high = read_report(cfd_root/'max.out',time)
-    low = read_report(cfd_root/'min.out',time)
+    high = read_report(reports/'max.out',time)
+    low = read_report(reports/'min.out',time)
     if np.any(high<low-1e-9):
         raise ValueError('CFD high/low ordering is inconsistent.')
     np.testing.assert_allclose([high[0],low[0]],[25,25],atol=1e-8)
@@ -79,7 +82,7 @@ def run(plots=True, cfd_root=ROOT/'workspace/C0014'):
     for column in aligned.columns[1:]:
         stage[column]=np.interp(boundaries,time,aligned[column])
     stage.to_csv(OUT/f'{STEM}_stage_end.csv',index=False)
-    files=[cfd_root/'max.out',cfd_root/'min.out',cfd_root/'C0014R01.md',
+    files=[reports/'max.out',reports/'min.out',cfd_root/'C0014R01.md',
            design_root/'manifest.json',ROOT/'cases/C0008/case.json',
            ROOT/'config/components/air_module_C0008R02.json',
            ROOT/'cases/C0024/case.json',ROOT/'lib/air_outlet.py',
@@ -87,7 +90,7 @@ def run(plots=True, cfd_root=ROOT/'workspace/C0014'):
     loop_profile=load_case(ROOT,'cases/C0024/case.json')
     files.extend(mission_files(ROOT,to_plain(loop_profile.task)))
     metadata=dict(CaseID='C0008',source_design='C0004R08 new Nu / A2',
-        CFD_status='workspace candidate; not archived',CFD_source=str(cfd_root),
+        CFD_status=('archived' if (cfd_root/'manifest.json').is_file() else 'explicit candidate'),CFD_source=str(cfd_root),
         CFD_monitor_definition='Hottest/coldest cell volume-mean temperatures; confirmed by Xin in this conversation',
         CFD_heat_confirmation='Xin confirms A2, identical heat-source identity to C0004R08',
         heat='A2, current C0024 task; all-mission cooling, initial/inlet 25 C',
@@ -100,7 +103,7 @@ def run(plots=True, cfd_root=ROOT/'workspace/C0014'):
             heat_residual_J=float(trace.balance_J_per_lane.abs().max())))
     (OUT/f'{STEM}_sources.json').write_text(json.dumps(metadata,indent=2),encoding='utf8')
     if plots:
-        note='New Nu / A2; CFD hottest/coldest cell volume means; workspace candidate'
+        note='New Nu / A2; CFD hottest/coldest cell volume means; C0014R01'
         context=dict(baseline_h_end=stage.baseline_high_C.to_numpy(),baseline_c_end=stage.baseline_low_C.to_numpy(),
             selected_h_end=stage.one_d_high_C.to_numpy(),selected_c_end=stage.one_d_low_C.to_numpy(),
             cfd_h_end=stage.cfd_observed_high_C.to_numpy(),cfd_c_end=stage.cfd_observed_low_C.to_numpy(),
@@ -127,7 +130,7 @@ if __name__=='__main__':
     import matplotlib
     matplotlib.use('Agg')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--cfd-dir',type=Path,default=ROOT/'workspace/C0014')
+    parser.add_argument('--cfd-dir',type=Path,default=ROOT/'data/C0014/R01')
     parser.add_argument('--no-plots',action='store_true')
     args=parser.parse_args()
     run(plots=not args.no_plots,cfd_root=args.cfd_dir)

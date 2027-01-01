@@ -1,3 +1,5 @@
+> 历史技术实现说明；不是当前任务状态。当前程序与输入以案例README和Obsidian案例卡为准。
+
 # C0009R07 代码与绘图更新说明
 
 使用正式归档的选型结果和 CFD 报告，不修改 data 或已有物理模型。CLI 为 `python -m cases.C0009.compare_cfd`；原 EVAL/plot notebook 默认 `USE_ARCHIVED_COMPARISON=True`，从新增首个代码单元开始顺序运行。设为 False 执行保留的历史源代码，notebook 内已存输出仍属于原历史执行，未重标为新结果。

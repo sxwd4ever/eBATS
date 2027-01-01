@@ -34,3 +34,7 @@ The metadata includes geometry, input/source hashes, environment, actual command
 and Git state. Plotting is handled by `Paper_eBATS/Python/node_sensitivity.ipynb`.
 
 This sweep retains the original 15-cell/20-segment map, 1200 s heat profile, direct contact and pass-entry correlation with its existing 1.20 correction.
+
+## 当前归档输入
+
+已按2027-01-01授权将本次节点敏感性数据归档至 `data/C0017/R01/node_sensitivity/`。正式绘图/分析读取该目录；重新试算请使用 `python -m cases.C0017.node_sensitivity --trial`，不自动重建已归档目标的workspace包。当前卡片版本和任务状态仅在Obsidian维护。

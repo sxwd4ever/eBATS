@@ -1,0 +1,27 @@
+{
+  "source_commit": "918662f615b470ebc1eb443a0b8db7078914767f",
+  "archive_code_version": "Commit containing this archive and path updates",
+  "sources": {
+    "workspace\\C0011\\avg.out": {
+      "sha256": "69098d35b6c0fa55cbaed9c9bef9f155c9197e0f43424ad797a5a1cdf6451239",
+      "bytes": 47037
+    },
+    "workspace\\C0011\\C0011R02_task.md": {
+      "sha256": "e7a15aa1fdebd7378d7db55cdde396cd9a2f88874ed5c8dc44d71ff1de9aeccb",
+      "bytes": 6419
+    },
+    "workspace\\C0011\\max.out": {
+      "sha256": "849457d666c64f23b1251de1a87b77e65787af2664ae6d44ca4a0f57742157db",
+      "bytes": 47059
+    },
+    "workspace\\C0011\\min.out": {
+      "sha256": "3553e81b320b7d0c7bc33b45acc3230105b407c204890c671626a825a9a202c1",
+      "bytes": 47072
+    }
+  },
+  "archive_authority": "Xin explicit instruction to archive workspace and update Case Cards on 2027-01-01",
+  "scope": "Three corrected CFD monitor reports",
+  "limitations": [
+    "Native Fluent/UDF files and detailed monitor evidence not submitted; avg/high monitor scopes need distinction"
+  ]
+}

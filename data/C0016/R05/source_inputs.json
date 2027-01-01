@@ -1,0 +1,19 @@
+{
+  "source_commit": "918662f615b470ebc1eb443a0b8db7078914767f",
+  "archive_code_version": "Commit containing this archive and path updates",
+  "sources": {
+    "workspace\\C0016\\C0016R05_PARK25_AC_THERM_1D_VAL.xlsx": {
+      "sha256": "2c78d5b04a3ccaee7cafdef5e3626acd4f9b0643ed3812e00ba3414272e2e851",
+      "bytes": 728434
+    },
+    "workspace\\C0016\\C0016R05_task.md": {
+      "sha256": "e1be281314b19ed385532a5ce8269e36bc56817db97e5aa72274681507c20731",
+      "bytes": 7676
+    }
+  },
+  "archive_authority": "Xin explicit instruction to archive workspace and update Case Cards on 2027-01-01",
+  "scope": "Submitted new-Nu reference-task workbook only",
+  "limitations": [
+    "Full originally requested comparison/check bundle not present in workspace"
+  ]
+}
