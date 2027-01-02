@@ -43,8 +43,8 @@ assets保存人工报告引用图表的固定快照，随文档同步，不因�
 
 ## 管理规范与当前三目标结果
 
-- [案例管理规范](<SX02P07a Case Management.md>)
-- [项目目录规范](<SX02P07b Project Directory Convention.md>)
+- [案例管理规范](<shared/案例管理规范.md>)
+- [项目目录规范](<shared/目录规范.md>)
 - [跨案例说明与位置映射](shared/README.md)
 - [C0037 等效能耗与三目标评价](C0037/C0037_equivalent_energy_review.md)
 - [C0003 三目标 Pareto 结果](C0003/C0003_equivalent_energy_results.md)
@@ -53,3 +53,5 @@ assets保存人工报告引用图表的固定快照，随文档同步，不因�
 历史报告中“归档”“当前”等称呼反映其编写时语境，不能据此推定新流程下的审批状态。正式引用以案例主卡登记的 ResultID 和指定文件为准。程序运行产生的 out 文件不能替代已固定的文档或正式交付。
 
 项目与案例任务状态、负责人、目标版本、审核和归档登记统一在 Obsidian 的 Case Cards 管理。doc 仅保存技术报告、评估结果、实施说明和通用规范，不再维护开发日志或重复任务卡。
+
+当前交付规则：临时计算写out，成果直接放data指定版本，审核后原位冻结；data目录存在不表示通过审核。状态和批准快照以Obsidian主卡为准，详见[目录规范](<SX02P07b Project Directory Convention.md>)及[交付模板](shared/交付说明模板.md)。

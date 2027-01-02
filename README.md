@@ -1,12 +1,12 @@
 # eBATS
 
-eBATS 负责电池热管理系统的空冷、液冷冷板及液气散热器设计、验证和性能评价。eBATSC 接收冻结的热设计开展控制研究。项目简称为 eBATS；正式 ProjectID 以案例管理员下发的执行卡为准。
+eBATS 负责电池热管理系统的空冷、液冷冷板及液气散热器设计、验证和性能评价。eBATSC 接收冻结的热设计开展控制研究。项目简称为 eBATS；正式 ProjectID 以Obsidian主卡及案例管理员的离线任务摘要为准。
 
-Xin 为案例管理员、审核人及默认归档员。Xin、学生及 Codex 按授权开发；每案每轮由执行卡指定一名人类 Owner。个人 Vault 和主卡不存入本仓库。
+Xin负责目标、版本指定及人工审核；Xin、学生及Codex按授权开发，每轮指定一名人类Owner。Codex默认协助送审整理，并在获批后执行data原位冻结、引用核验及Obsidian主卡更新。个人Vault和主卡不复制到本仓库。
 
 ## 开始工作
 
-先读 [AGENTS.md](AGENTS.md)、[案例管理规范](<doc/SX02P07a Case Management.md>)和[目录规范](<doc/SX02P07b Project Directory Convention.md>)，再读[具体案例的说明](doc/shared/案例入口索引.md)和执行卡。代码提交不代表结果已审批、归档或升版。
+先读 [AGENTS.md](AGENTS.md)、[案例管理规范](<doc/SX02P07a Case Management.md>)和[目录规范](<doc/SX02P07b Project Directory Convention.md>)，再读[具体案例的说明](doc/shared/案例入口索引.md)和主卡／离线任务摘要。代码提交不代表结果已审批、归档或升版。
 
 | 位置 | 用途 |
 |---|---|
@@ -15,12 +15,15 @@ Xin 为案例管理员、审核人及默认归档员。Xin、学生及 Codex 按
 | [doc/](doc/README.md) | 人工报告、固定插图及规范 |
 | [doc/shared/](doc/shared/README.md) | 跨案例说明、历史位置映射和交付模板 |
 | `out/Cxxxx/` | 可重算输出，不纳入 Git，不能作为正式结果引用 |
-| [workspace/](workspace/README.md) | 按执行卡整理的待审交付，送审后固定快照 |
-| `data/` | 已有数据及正式归档；开发人员只读 |
+| `data/` | 指定目标版本原位送审，获批后冻结；已有公共输入和冻结版本默认只读，状态查Obsidian |
 | `demo/`、`test/`、`SUAVE/` | 示例、测试和原有飞机设计入口 |
 | `tools/` | 项目维护工具 |
 
-新交付使用 `workspace/{CaseID}/{TargetRevID}/`；批准、归档核验及主卡登记完成后才成为 `data/{CaseID}/{RevID}/`。不预建下一版本目录。旧平铺文件保留原路径，其编号不作为审批凭据，见[历史位置映射](doc/shared/历史路径映射.md)。
+新交付直接整理至`data/{CaseID}/{TargetRevID}/`；批准快照核验通过后在原位置冻结并登记主卡，不搬文件、不因审核改变路径。LatestRevID只指向已批准冻结版本，data目录存在不表示通过。workspace退出新流程，不预建下一版本目录。旧平铺文件保留原路径，其编号不作为审批凭据，见[历史位置映射](doc/shared/历史路径映射.md)。
+
+## 开发协调
+
+离线下发任务 → 开发者通过消息通知完成待审核（附提交SHA、data路径和清单）→ Xin审核 → Codex核对批准快照、原位冻结并更新主卡。代码在原开发目录由Git保存，不附程序快照；无需为每项文件更新单独建任务卡。模板见[离线任务与通知](doc/shared/交付说明模板.md)。未明确要求Git提交时，Codex准备改动供Xin提交，不自行推送。
 
 ## 环境与运行入口
 
