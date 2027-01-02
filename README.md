@@ -6,7 +6,7 @@ Xin负责目标、版本指定及人工审核；Xin、学生及Codex按授权开
 
 ## 开始工作
 
-先读 [AGENTS.md](AGENTS.md)、[案例管理规范](<doc/SX02P07a Case Management.md>)和[目录规范](<doc/SX02P07b Project Directory Convention.md>)，再读[具体案例的说明](doc/shared/案例入口索引.md)和主卡／离线任务摘要。代码提交不代表结果已审批、归档或升版。
+先读 [AGENTS.md](AGENTS.md)、[案例管理规范](<doc/shared/案例管理规范.md>)和[目录规范](<doc/shared/目录规范.md>)，再读[具体案例的说明](doc/shared/案例入口索引.md)和主卡／离线任务摘要。代码提交不代表结果已审批、归档或升版。
 
 | 位置 | 用途 |
 |---|---|
